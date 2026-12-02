@@ -1,9 +1,38 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.2
+-- https://www.phpmyadmin.net/
+--
+-- Host: localhost:3306
+-- Generation Time: Dec 02, 2026 at 10:48 AM
+-- Server version: 8.0.30
+-- PHP Version: 8.1.10
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `pharmacy_db`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `currency`
+--
+
 CREATE TABLE `currency` (
   `id` int NOT NULL,
   `currency_code` varchar(50) NOT NULL,
   `currency_name` varchar(50) NOT NULL,
   `currency_symbol` varchar(30) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `currency`
@@ -27,7 +56,7 @@ CREATE TABLE `customer` (
   `status` tinyint(1) NOT NULL DEFAULT '1',
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `customer`
@@ -39,7 +68,13 @@ INSERT INTO `customer` (`customer_id`, `customer_group_id`, `customer_name`, `ph
 (16, 3, 'ABC Diagnostic Center', '01711000005', 'Dhaka', 0, '2026-07-24 06:51:38', '2026-07-24 17:10:40'),
 (20, 1, 'Jahid Hasan', '01711000009', 'Khulna', 1, '2026-07-24 06:51:38', '2026-07-24 06:51:38'),
 (21, 2, 'kona123', '0191835567', 'Gazipur, Dhaka', 1, '2026-07-24 16:55:13', '2026-07-24 17:13:59'),
-(23, 1, 'Ayan', '011764434', 'Barishal', 1, '2026-07-24 17:20:02', '2026-07-24 17:20:02');
+(23, 1, 'Ayan', '011764434', 'Barishal', 1, '2026-07-24 17:20:02', '2026-07-24 17:20:02'),
+(24, NULL, 'ddsfsdf', '01913691185', 'ddd', 0, '2026-11-25 09:57:03', '2026-11-25 09:57:03'),
+(25, NULL, 'Faysal', '01913691185', 'ddddd', 0, '2026-11-25 10:03:13', '2026-11-25 10:03:13'),
+(26, NULL, 'Kabir Hossian', '01913691185', 'AFtabnagar', 0, '2026-11-25 10:05:39', '2026-11-25 10:05:39'),
+(27, NULL, 'retretre', 'ertret', 'ertre', 0, '2026-11-25 10:56:26', '2026-11-25 10:56:26'),
+(28, NULL, 'Sakifur rahman', '01923654478', 'Goran', 0, '2026-11-26 05:39:03', '2026-11-26 05:39:03'),
+(29, NULL, 'adasd', 'asdsad', 'asdsad', 0, '2026-11-30 08:15:12', '2026-11-30 08:15:12');
 
 -- --------------------------------------------------------
 
@@ -53,7 +88,7 @@ CREATE TABLE `customer_due` (
   `sales_id` bigint UNSIGNED NOT NULL,
   `due_amount` decimal(15,2) NOT NULL,
   `paid_amount` decimal(15,2) NOT NULL DEFAULT '0.00'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `customer_due`
@@ -64,7 +99,7 @@ INSERT INTO `customer_due` (`due_id`, `customer_id`, `sales_id`, `due_amount`, `
 (37, 15, 832, 0.48, 0.00),
 (38, 13, 833, 33.61, 0.00),
 (39, 15, 834, 364.12, 0.00),
-(40, 15, 836, 25.00, 0.00),
+(40, 15, 836, 25.00, 25.00),
 (41, 13, 838, 1198.00, 0.00),
 (42, 13, 839, 1080.00, 0.00),
 (43, 13, 840, 1200.00, 0.00),
@@ -72,7 +107,11 @@ INSERT INTO `customer_due` (`due_id`, `customer_id`, `sales_id`, `due_amount`, `
 (45, 13, 842, 1200.00, 0.00),
 (46, 15, 843, 10.00, 0.00),
 (47, 20, 845, 200.38, 0.00),
-(48, 13, 847, 20.00, 10.00);
+(48, 13, 847, 20.00, 10.00),
+(49, 13, 849, 0.00, 0.00),
+(50, 13, 850, 203.80, 0.00),
+(51, 13, 851, 11550.00, 0.00),
+(52, 15, 852, 3850.00, 0.00);
 
 -- --------------------------------------------------------
 
@@ -93,14 +132,15 @@ CREATE TABLE `customer_due_payment` (
   `received_by` int DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `customer_due_payment`
 --
 
 INSERT INTO `customer_due_payment` (`payment_id`, `due_id`, `sales_id`, `customer_id`, `payment_date`, `payment_amount`, `payment_method`, `reference_no`, `note`, `received_by`, `created_at`, `updated_at`) VALUES
-(10, 48, 847, 13, '2026-08-15 00:00:00', 10.00, 'Bkash', 'tst', 'test', 18, '2026-08-15 09:04:49', '2026-08-15 09:04:49');
+(10, 48, 847, 13, '2026-08-15 00:00:00', 10.00, 'Bkash', 'tst', 'test', 18, '2026-08-15 09:04:49', '2026-08-15 09:04:49'),
+(11, 40, 836, 15, '2026-08-16 00:00:00', 25.00, 'Cash', NULL, NULL, 18, '2026-08-16 04:50:36', '2026-08-16 04:50:36');
 
 -- --------------------------------------------------------
 
@@ -112,7 +152,7 @@ CREATE TABLE `customer_group` (
   `customer_group_id` bigint UNSIGNED NOT NULL,
   `group_name` varchar(50) NOT NULL,
   `discount_percent` decimal(5,2) NOT NULL DEFAULT '0.00'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `customer_group`
@@ -139,7 +179,7 @@ CREATE TABLE `expense` (
   `expense_note` text,
   `expense_date` date NOT NULL,
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `expense`
@@ -158,7 +198,7 @@ INSERT INTO `expense` (`expense_id`, `expense_ref_no`, `expense_category`, `expe
 CREATE TABLE `expense_category` (
   `expense_category_id` bigint NOT NULL,
   `expense_category_name` varchar(80) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `expense_category`
@@ -185,7 +225,7 @@ CREATE TABLE `expense_sub_category` (
   `expense_sub_category_id` bigint NOT NULL,
   `expense_category_id` bigint NOT NULL,
   `expense_sub_category_name` varchar(80) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `expense_sub_category`
@@ -222,7 +262,7 @@ CREATE TABLE `general_settings` (
   `company_phone` varchar(40) NOT NULL,
   `company_logo` varchar(200) DEFAULT NULL,
   `company_address` varchar(250) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `general_settings`
@@ -245,14 +285,7 @@ CREATE TABLE `held_sales` (
   `cart_data` longtext NOT NULL,
   `otherChargeOnTotalPrice` decimal(11,2) DEFAULT NULL,
   `created_at` varchar(20) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Dumping data for table `held_sales`
---
-
-INSERT INTO `held_sales` (`id`, `hold_id`, `seller_id`, `customer_id`, `cart_data`, `otherChargeOnTotalPrice`, `created_at`) VALUES
-(104, 'HLD260815075508195', 18, 0, '[{\"product_id\":\"12\",\"product_name\":\"eye\",\"product_image\":\"1786764838_1c4253c2e2c9c93372d5.jpg\",\"barcode\":\"sdfdsf\",\"alert_quantity\":\"22.00\",\"category_name\":\"Drops\",\"purchase_price_without_vat\":\"15.00\",\"purchase_price_with_vat\":\"15.00\",\"tax_type\":\"without_tax\",\"tax_id\":\"\",\"tax_percentage\":\"0.00\",\"tax_amount\":\"0.00\",\"profit_margin_percent\":\"1233.333333\",\"selling_price\":\"200.00\",\"selling_unit_price\":\"20.00\",\"quantity_per_pack\":\"10.00\",\"box_quantity\":\"1.00\",\"total_stock\":\"19.00\",\"average_purchase_price\":\"21.42857143\",\"quantity\":\"1\"},{\"product_id\":\"7\",\"product_name\":\"Napa\",\"product_image\":\"default-medicine.png\",\"barcode\":\"barcode-napa\",\"alert_quantity\":\"5.00\",\"category_name\":\"Tablet\",\"purchase_price_without_vat\":\"2.00\",\"purchase_price_with_vat\":\"2.00\",\"tax_type\":\"without_tax\",\"tax_id\":\"11\",\"tax_percentage\":\"0.00\",\"tax_amount\":\"0.00\",\"profit_margin_percent\":\"25.000000\",\"selling_price\":\"2.50\",\"selling_unit_price\":\"2.50\",\"quantity_per_pack\":\"1.00\",\"box_quantity\":\"1.00\",\"total_stock\":\"41.00\",\"average_purchase_price\":\"2.07467532\",\"quantity\":\"1\"}]', 0.00, '2026-08-15 07:55:08');
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- --------------------------------------------------------
 
@@ -264,7 +297,7 @@ CREATE TABLE `menu_id` (
   `id` int NOT NULL,
   `menu_name` varchar(50) NOT NULL,
   `menu_id` int NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `menu_id`
@@ -304,7 +337,37 @@ INSERT INTO `menu_id` (`id`, `menu_name`, `menu_id`) VALUES
 (31, 'customer_report', 31),
 (32, 'vat_tax_report', 32),
 (33, 'product_entry', 33),
-(34, 'customer_ac_stmt', 34);
+(34, 'customer_ac_stmt', 34),
+(35, 'purchase_report', 35);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `organizations`
+--
+
+CREATE TABLE `organizations` (
+  `organization_id` bigint UNSIGNED NOT NULL,
+  `organization_name` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `organization_code` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `owner_name` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `email` varchar(150) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `phone` varchar(30) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `address` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `logo` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `status` enum('active','inactive','suspended') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'active',
+  `subscription_status` enum('trial','active','expired','cancelled') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'trial',
+  `trial_ends_at` datetime DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `organizations`
+--
+
+INSERT INTO `organizations` (`organization_id`, `organization_name`, `organization_code`, `owner_name`, `email`, `phone`, `address`, `logo`, `status`, `subscription_status`, `trial_ends_at`, `created_at`, `updated_at`) VALUES
+(1, 'Default Pharmacy', 'PHARM001', NULL, NULL, NULL, NULL, NULL, 'active', 'active', NULL, '2026-08-25 08:34:29', '2026-08-25 08:34:29');
 
 -- --------------------------------------------------------
 
@@ -338,9 +401,10 @@ INSERT INTO `products` (`product_id`, `product_name`, `product_category`, `produ
 (8, 'hhh', 166, 69, 58, 23, 54, '', 'sds', 3.00, 'default-medicine.png', 'inactive', '2026-08-10 02:55:56', '2026-08-11 14:11:06'),
 (9, 'sdfsdfdsf', 134, 61, 38, 2, 22, 'aaa', 'bbb', 22.00, 'default-medicine.png', 'inactive', '2026-08-11 15:46:47', '2026-08-15 08:37:00'),
 (10, 'ssdasdsadsadas', 135, 40, 38, 2, 21, 'ss', 'aaa', 2.00, 'default-medicine.png', 'inactive', '2026-08-13 14:29:15', '2026-08-15 08:37:18'),
-(11, 'ANTANIL', 161, 78, 59, 5, 22, 'sku', 'barcode', 5.00, '1786673052_848bf9cda8de6aefe55e.webp', 'active', '2026-08-14 02:04:12', '2026-08-14 02:04:12'),
+(11, 'ANTANIL', 134, 74, 32, 0, 20, '', '', 5.00, '1786673052_848bf9cda8de6aefe55e.webp', 'active', '2026-08-14 02:04:12', '2026-08-19 07:07:50'),
 (12, 'eye', 137, 76, 42, 3, 21, 'sdfsf', 'sdfdsf', 22.00, '1786764838_1c4253c2e2c9c93372d5.jpg', 'active', '2026-08-15 03:33:58', '2026-08-15 03:33:58'),
-(13, 'walet', 170, 77, 42, 3, 22, 'asdsad', 'sdasdsad', 2.00, '1786776968_8e8a8d60c9f43ba4f7a8.jpg', 'active', '2026-08-15 06:56:08', '2026-08-15 06:56:08');
+(13, 'walet', 170, 77, 42, 3, 22, 'asdsad', 'sdasdsad', 2.00, '1786776968_8e8a8d60c9f43ba4f7a8.jpg', 'active', '2026-08-15 06:56:08', '2026-08-15 06:56:08'),
+(14, 'kitchen decor', 171, 80, 61, 6, 22, 'testst', 'sdfsdfsdfds', 5.00, '1795595936_bd802635dfa941d3ff1e.jpg', 'active', '2026-11-25 08:38:56', '2026-11-25 08:38:56');
 
 -- --------------------------------------------------------
 
@@ -353,7 +417,7 @@ CREATE TABLE `product_brand` (
   `product_brand_name` varchar(50) NOT NULL,
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `product_brand`
@@ -365,7 +429,8 @@ INSERT INTO `product_brand` (`brand_id`, `product_brand_name`, `created_at`, `up
 (76, 'jkhjkasdksad', '2026-08-13 11:04:04', '2026-08-13 11:04:04'),
 (77, 'wwww', '2026-08-13 11:04:30', '2026-08-13 11:04:30'),
 (78, 'IBN SIN', '2026-08-13 19:59:40', '2026-08-13 19:59:40'),
-(79, 'self', '2026-08-15 00:48:34', '2026-08-15 00:48:34');
+(79, 'self', '2026-08-15 00:48:34', '2026-08-15 00:48:34'),
+(80, 'deshi brand', '2026-11-25 02:37:20', '2026-11-25 02:37:20');
 
 -- --------------------------------------------------------
 
@@ -376,7 +441,7 @@ INSERT INTO `product_brand` (`brand_id`, `product_brand_name`, `created_at`, `up
 CREATE TABLE `product_category` (
   `product_category_id` bigint NOT NULL,
   `category_name` varchar(100) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `product_category`
@@ -405,7 +470,21 @@ INSERT INTO `product_category` (`product_category_id`, `category_name`) VALUES
 (167, 'Ambassador'),
 (168, 'chocklet'),
 (169, 'sss'),
-(170, 'personal');
+(170, 'personal'),
+(171, 'Kitchen item');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `product_description`
+--
+
+CREATE TABLE `product_description` (
+  `id` bigint NOT NULL,
+  `product_id` bigint NOT NULL,
+  `product_description` varchar(200) NOT NULL,
+  `entry_date` date NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- --------------------------------------------------------
 
@@ -416,7 +495,7 @@ INSERT INTO `product_category` (`product_category_id`, `category_name`) VALUES
 CREATE TABLE `product_group` (
   `product_group_id` bigint NOT NULL,
   `group_name` varchar(50) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `product_group`
@@ -443,7 +522,8 @@ INSERT INTO `product_group` (`product_group_id`, `group_name`) VALUES
 (57, 'test group'),
 (58, 'hdhdh'),
 (59, 'De Francie'),
-(60, 'person');
+(60, 'person'),
+(61, 'Rannaghor item');
 
 -- --------------------------------------------------------
 
@@ -480,7 +560,8 @@ CREATE TABLE `product_opening_stock` (
 INSERT INTO `product_opening_stock` (`opening_stock_id`, `product_id`, `supplier_id`, `quantity`, `bonus_quantity`, `tax_type`, `tax_id`, `tax_percentage`, `purchase_price_without_vat`, `tax_amount`, `purchase_price_with_vat`, `profit_margin_percent`, `selling_unit_price`, `stock_date`, `remarks`, `created_by`, `status`, `created_at`, `updated_at`) VALUES
 (13, 7, NULL, 35.00, 0.00, 'without_tax', 11, 0.00, 2.00, 0.00, 2.00, 25.00, 2.50, '2026-08-03', 'test', 18, 'active', '2026-08-03 15:17:11', '2026-08-03 15:17:11'),
 (14, 11, NULL, 20.00, 2.00, 'without_tax', 11, 0.00, 0.90, 0.00, 0.90, 44.44, 1.30, '2026-08-14', 'tesxt', 18, 'active', '2026-08-15 00:01:25', '2026-08-15 00:01:25'),
-(15, 13, NULL, 10.00, 2.00, 'without_tax', 8, 5.00, 120.00, 6.00, 126.00, 58.73, 200.00, '2026-08-15', 'eee', 18, 'active', '2026-08-15 07:44:33', '2026-08-15 07:44:33');
+(15, 13, NULL, 10.00, 2.00, 'without_tax', 8, 5.00, 120.00, 6.00, 126.00, 58.73, 200.00, '2026-08-15', 'eee', 18, 'active', '2026-08-15 07:44:33', '2026-08-15 07:44:33'),
+(16, 14, 134, 100.00, 0.00, 'without_tax', 14, 0.00, 3500.00, 0.00, 3500.00, 10.00, 3850.00, '2026-11-25', '', 18, 'active', '2026-11-25 08:49:48', '2026-11-25 08:49:48');
 
 -- --------------------------------------------------------
 
@@ -504,7 +585,7 @@ CREATE TABLE `product_purchase` (
   `status` enum('active','cancelled') NOT NULL DEFAULT 'active',
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `product_purchase`
@@ -525,7 +606,8 @@ INSERT INTO `product_purchase` (`purchase_id`, `purchase_invoice`, `payment_type
 (137, 'PUR-20260815015511', 'Due', 106, 150.00, 10.00, 14.00, 154.00, 0.00, 154.00, '2026-08-15 01:55:11', 18, 'active', '2026-08-14 19:55:11', '2026-08-14 19:55:11'),
 (139, 'PUR-20260815035757', 'Due', 106, 150.00, 0.00, 0.00, 150.00, 0.00, 150.00, '2026-08-15 03:57:57', 18, 'active', '2026-08-14 21:57:57', '2026-08-14 21:57:57'),
 (140, 'PUR-20260815061428', 'Due', 106, 150.00, 0.00, 0.00, 150.00, 0.00, 150.00, '2026-08-13 00:00:00', 18, 'active', '2026-08-15 00:14:28', '2026-08-15 00:14:28'),
-(141, 'PUR-20260815065855', 'Due', 106, 1000.00, 0.00, 0.00, 1000.00, 0.00, 1000.00, '2026-08-15 06:57:00', 18, 'active', '2026-08-15 00:58:55', '2026-08-15 00:58:55');
+(141, 'PUR-20260815065855', 'Due', 106, 1000.00, 0.00, 0.00, 1000.00, 0.00, 1000.00, '2026-08-15 06:57:00', 18, 'active', '2026-08-15 00:58:55', '2026-08-15 00:58:55'),
+(142, 'PUR-20260830052357', 'Due', 106, 15.00, 0.00, 0.00, 15.00, 0.00, 15.00, '2026-08-30 05:23:00', 18, 'active', '2026-08-29 23:23:57', '2026-08-29 23:23:57');
 
 -- --------------------------------------------------------
 
@@ -552,7 +634,7 @@ CREATE TABLE `product_purchase_details` (
   `line_total` decimal(14,2) NOT NULL DEFAULT '0.00',
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `product_purchase_details`
@@ -574,7 +656,8 @@ INSERT INTO `product_purchase_details` (`purchase_details_id`, `purchase_id`, `p
 (14, 137, 11, NULL, 100.00, 1.00, 0.00, 1.50, 11, 10.00, 14.00, 10.00, 0.00, 0.00, 1.65, 154.00, '2026-08-15 01:55:11', '2026-08-15 01:55:11'),
 (16, 139, 12, NULL, 10.00, 1.00, 0.00, 15.00, NULL, 0.00, 0.00, 0.00, 2000.00, 0.00, 15.00, 150.00, '2026-08-15 03:57:57', '2026-08-15 03:57:57'),
 (17, 140, 12, NULL, 10.00, 1.00, 0.00, 15.00, NULL, 0.00, 0.00, 0.00, 200.00, 20.00, 15.00, 150.00, '2026-08-15 06:14:28', '2026-08-15 06:14:28'),
-(18, 141, 13, NULL, 10.00, 1.00, 0.00, 100.00, NULL, 0.00, 0.00, 0.00, 1500.00, 150.00, 100.00, 1000.00, '2026-08-15 06:58:55', '2026-08-15 06:58:55');
+(18, 141, 13, NULL, 10.00, 1.00, 0.00, 100.00, NULL, 0.00, 0.00, 0.00, 1500.00, 150.00, 100.00, 1000.00, '2026-08-15 06:58:55', '2026-08-15 06:58:55'),
+(19, 142, 12, NULL, 1.00, 1.00, 0.00, 15.00, NULL, 0.00, 0.00, 0.00, 20.00, 20.00, 15.00, 15.00, '2026-08-30 05:23:57', '2026-08-30 05:23:57');
 
 -- --------------------------------------------------------
 
@@ -584,8 +667,8 @@ INSERT INTO `product_purchase_details` (`purchase_details_id`, `purchase_id`, `p
 
 CREATE TABLE `product_strength` (
   `strength_id` int NOT NULL,
-  `strength_name` varchar(80) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+  `strength_name` varchar(80) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `product_strength`
@@ -626,7 +709,7 @@ INSERT INTO `product_strength` (`strength_id`, `strength_name`) VALUES
 CREATE TABLE `product_unit` (
   `product_unit_id` bigint NOT NULL,
   `product_unit_name` varchar(50) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `product_unit`
@@ -669,7 +752,14 @@ CREATE TABLE `return_payment` (
   `remarks` text,
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `return_payment`
+--
+
+INSERT INTO `return_payment` (`id`, `return_id`, `payment_type`, `amount`, `payment_date`, `remarks`, `created_at`, `updated_at`) VALUES
+(1, 2, 'Cash', 20.00, '2026-08-17', 'Sales Return Refund - RET-20260817075518-F5C2BE', '2026-08-17 07:55:18', '2026-08-17 07:55:18');
 
 -- --------------------------------------------------------
 
@@ -688,7 +778,15 @@ CREATE TABLE `return_sales` (
   `return_by` int DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `return_sales`
+--
+
+INSERT INTO `return_sales` (`return_id`, `return_invoice`, `sales_id`, `return_date`, `return_type`, `total_return_amount`, `remarks`, `return_by`, `created_at`, `updated_at`) VALUES
+(2, 'RET-20260817075518-F5C2BE', 848, '2026-08-17 07:55:18', 'PARTIAL', 20.00, 'sdfdsfsf', 18, '2026-08-17 07:55:18', '2026-08-17 07:55:18'),
+(3, 'RET-20260817075542-A665BA', 849, '2026-08-17 07:55:42', 'FULL', 195.04, 'dsf', 18, '2026-08-17 07:55:42', '2026-08-17 07:55:42');
 
 -- --------------------------------------------------------
 
@@ -709,7 +807,18 @@ CREATE TABLE `return_sales_details` (
   `return_reason` varchar(255) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `return_sales_details`
+--
+
+INSERT INTO `return_sales_details` (`return_details_id`, `return_id`, `sales_details_id`, `product_id`, `sold_qty`, `return_qty`, `remaining_qty`, `unit_price`, `total_return_amount`, `return_reason`, `created_at`, `updated_at`) VALUES
+(2, 2, 1300, 12, 1.00, 1.00, 0.00, 20.00, 20.00, 'sdfdsfsf', '2026-08-17 07:55:18', '2026-08-17 07:55:18'),
+(3, 3, 1303, 12, 2.00, 2.00, 0.00, 20.00, 32.00, 'dsf', '2026-08-17 07:55:42', '2026-08-17 07:55:42'),
+(4, 3, 1304, 7, 1.00, 1.00, 0.00, 2.50, 2.00, 'dsf', '2026-08-17 07:55:42', '2026-08-17 07:55:42'),
+(5, 3, 1305, 13, 1.00, 1.00, 0.00, 200.00, 160.00, 'dsf', '2026-08-17 07:55:42', '2026-08-17 07:55:42'),
+(6, 3, 1306, 11, 1.00, 1.00, 0.00, 1.30, 1.04, 'dsf', '2026-08-17 07:55:42', '2026-08-17 07:55:42');
 
 -- --------------------------------------------------------
 
@@ -730,10 +839,10 @@ CREATE TABLE `sales` (
   `paid_amount` decimal(11,2) DEFAULT NULL,
   `payment_status` enum('Paid','Partial','Due') DEFAULT 'Paid',
   `seller_id` int DEFAULT NULL,
-  `return_status` enum('NO_RETURN','PARTIAL','FULL') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT 'NO_RETURN',
+  `return_status` enum('NO_RETURN','PARTIAL','FULL') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT 'NO_RETURN',
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `sales`
@@ -746,7 +855,7 @@ INSERT INTO `sales` (`sales_id`, `sales_invoice`, `customer_id`, `sales_date`, `
 (832, 'INV2621149E61', 15, '2026-07-30 02:24:04', 'Cash', 1.72, 0.00, 0.00, 84.48, 84.00, 'Partial', 18, 'NO_RETURN', '2026-07-30 08:24:04', '2026-07-30 08:24:04'),
 (833, 'INV2621132AF5', 13, '2026-07-30 02:28:45', 'Cash', 2.59, 0.00, 0.00, 83.61, 50.00, 'Partial', 18, 'NO_RETURN', '2026-07-30 08:28:45', '2026-07-30 08:28:45'),
 (834, 'INV26211910CF', 15, '2026-07-30 02:34:46', 'Cash', 7.08, 0.00, 0.00, 464.12, 100.00, 'Partial', 18, 'NO_RETURN', '2026-07-30 08:34:46', '2026-07-30 08:34:46'),
-(836, 'INV26215D1574', 15, '2026-08-03 00:45:49', 'Cash', 0.00, 0.00, 0.00, 25.00, 0.00, 'Due', 18, 'NO_RETURN', '2026-08-03 06:45:49', '2026-08-03 06:45:49'),
+(836, 'INV26215D1574', 15, '2026-08-03 00:45:49', 'Cash', 0.00, 0.00, 0.00, 25.00, 25.00, 'Paid', 18, 'NO_RETURN', '2026-08-03 06:45:49', '2026-08-16 04:50:36'),
 (837, 'INV26226519A6', NULL, '2026-08-13 19:55:24', 'Cash', 0.00, 0.00, 0.00, 0.00, 0.00, 'Paid', 18, 'NO_RETURN', '2026-08-14 01:55:24', '2026-08-14 01:55:24'),
 (838, 'INV262266F773', 13, '2026-08-14 00:12:41', 'Cash', 2.00, 0.00, 0.00, 1198.00, 0.00, 'Due', 18, 'NO_RETURN', '2026-08-14 06:12:41', '2026-08-14 06:12:41'),
 (839, 'INV2622641BC5', 13, '2026-08-14 07:58:55', 'Cash', 120.00, 0.00, 0.00, 1080.00, 0.00, 'Due', 18, 'NO_RETURN', '2026-08-14 13:58:55', '2026-08-14 13:58:55'),
@@ -758,7 +867,17 @@ INSERT INTO `sales` (`sales_id`, `sales_invoice`, `customer_id`, `sales_date`, `
 (845, 'INV26226BC0D3', 20, '2026-08-14 10:35:52', 'Cash', 2.62, 0.00, 0.00, 259.38, 59.00, 'Partial', 18, 'NO_RETURN', '2026-08-14 16:35:52', '2026-08-14 16:35:52'),
 (846, 'INV2622690704', NULL, '2026-08-14 11:09:57', 'Cash', 0.00, 0.00, 0.00, 7.40, 7.00, 'Partial', 18, 'NO_RETURN', '2026-08-14 17:09:57', '2026-08-14 17:09:57'),
 (847, 'INV2622705104', 13, '2026-08-15 00:32:22', 'Cash', 0.00, 0.00, 0.00, 20.00, 10.00, 'Partial', 18, 'NO_RETURN', '2026-08-15 06:32:22', '2026-08-15 09:04:49'),
-(848, 'INV26227710B1', NULL, '2026-08-15 00:47:30', 'Cash', 0.00, 0.00, 0.00, 23.80, 24.00, 'Paid', 18, 'NO_RETURN', '2026-08-15 06:47:30', '2026-08-15 06:47:30');
+(848, 'INV26227710B1', NULL, '2026-08-15 00:47:30', 'Cash', 0.00, 0.00, 0.00, 23.80, 24.00, 'Paid', 18, 'PARTIAL', '2026-08-15 06:47:30', '2026-08-17 07:55:18'),
+(849, 'INV2622812D32', 13, '2026-08-16 03:04:57', 'Cash', 48.76, 0.00, 0.00, 195.04, 0.00, 'Due', 18, 'FULL', '2026-08-16 09:04:57', '2026-08-17 07:55:43'),
+(850, 'INV263285BCC9', 13, '2026-11-24 03:25:53', 'Cash', 0.00, 0.00, 0.00, 203.80, 0.00, 'Due', 18, 'NO_RETURN', '2026-11-24 09:25:53', '2026-11-24 09:25:53'),
+(851, 'INV263291256C', 13, '2026-11-25 03:06:54', 'Cash', 0.00, 0.00, 0.00, 11550.00, 0.00, 'Due', 18, 'NO_RETURN', '2026-11-25 09:06:54', '2026-11-25 09:06:54'),
+(852, 'INV26329A8000', 15, '2026-11-25 03:13:57', 'Cash', 0.00, 0.00, 0.00, 3850.00, 0.00, 'Due', 18, 'NO_RETURN', '2026-11-25 09:13:57', '2026-11-25 09:13:57'),
+(853, 'WEB20261125095703203', 24, '2026-11-25 03:57:03', 'Cash', 0.00, 0.00, 0.00, 40.00, 0.00, 'Due', NULL, 'NO_RETURN', '2026-11-25 09:57:03', '2026-11-25 09:57:03'),
+(854, 'WEB20261125100313921', 25, '2026-11-25 04:03:13', 'Cash', 0.00, 0.00, 0.00, 3850.00, 0.00, 'Due', NULL, 'NO_RETURN', '2026-11-25 10:03:13', '2026-11-25 10:03:13'),
+(855, 'WEB20261125100539408', 26, '2026-11-25 04:05:39', 'Cash', 0.00, 0.00, 0.00, 20.00, 0.00, 'Due', NULL, 'NO_RETURN', '2026-11-25 10:05:39', '2026-11-25 10:05:39'),
+(856, 'WEB20261125105626165', 27, '2026-11-25 04:56:26', 'Cash', 0.00, 0.00, 0.00, 19578.90, 0.00, 'Due', NULL, 'NO_RETURN', '2026-11-25 10:56:26', '2026-11-25 10:56:26'),
+(857, 'WEB20261126053903380', 28, '2026-11-25 23:39:03', 'Cash', 0.00, 0.00, 0.00, 3873.80, 0.00, 'Due', NULL, 'NO_RETURN', '2026-11-26 05:39:03', '2026-11-26 05:39:03'),
+(858, 'WEB20261130081512802', 29, '2026-11-30 02:15:12', 'Cash', 0.00, 0.00, 0.00, 7705.00, 0.00, 'Due', NULL, 'NO_RETURN', '2026-11-30 08:15:12', '2026-11-30 08:15:12');
 
 -- --------------------------------------------------------
 
@@ -777,7 +896,7 @@ CREATE TABLE `sales_details` (
   `total_buy_price` decimal(18,2) NOT NULL DEFAULT '0.00',
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `sales_details`
@@ -818,9 +937,32 @@ INSERT INTO `sales_details` (`sales_details_id`, `sales_id`, `product_id`, `prod
 (1297, 846, 11, 2.00, 0.00, 1.20, 2.40, 1.80, '2026-08-14 17:09:57', '2026-08-14 17:09:57'),
 (1298, 846, 9, 1.00, 0.00, 0.00, 0.00, 10.00, '2026-08-14 17:09:57', '2026-08-14 17:09:57'),
 (1299, 847, 12, 1.00, 0.00, 20.00, 20.00, 15.00, '2026-08-15 06:32:22', '2026-08-15 06:32:22'),
-(1300, 848, 12, 1.00, 0.00, 20.00, 20.00, 15.00, '2026-08-15 06:47:30', '2026-08-15 06:47:30'),
+(1300, 848, 12, 1.00, 1.00, 20.00, 20.00, 15.00, '2026-08-15 06:47:30', '2026-08-17 07:55:18'),
 (1301, 848, 7, 1.00, 0.00, 2.50, 2.50, 2.00, '2026-08-15 06:47:30', '2026-08-15 06:47:30'),
-(1302, 848, 11, 1.00, 0.00, 1.30, 1.30, 0.90, '2026-08-15 06:47:30', '2026-08-15 06:47:30');
+(1302, 848, 11, 1.00, 0.00, 1.30, 1.30, 0.90, '2026-08-15 06:47:30', '2026-08-15 06:47:30'),
+(1303, 849, 12, 2.00, 2.00, 20.00, 40.00, 30.00, '2026-08-16 09:04:57', '2026-08-17 07:55:42'),
+(1304, 849, 7, 1.00, 1.00, 2.50, 2.50, 2.00, '2026-08-16 09:04:57', '2026-08-17 07:55:42'),
+(1305, 849, 13, 1.00, 1.00, 200.00, 200.00, 120.00, '2026-08-16 09:04:57', '2026-08-17 07:55:42'),
+(1306, 849, 11, 1.00, 1.00, 1.30, 1.30, 0.90, '2026-08-16 09:04:57', '2026-08-17 07:55:42'),
+(1307, 850, 7, 1.00, 0.00, 2.50, 2.50, 2.00, '2026-11-24 09:25:54', '2026-11-24 09:25:54'),
+(1308, 850, 13, 1.00, 0.00, 200.00, 200.00, 120.00, '2026-11-24 09:25:54', '2026-11-24 09:25:54'),
+(1309, 850, 11, 1.00, 0.00, 1.30, 1.30, 0.90, '2026-11-24 09:25:54', '2026-11-24 09:25:54'),
+(1310, 851, 14, 3.00, 0.00, 3850.00, 11550.00, 10500.00, '2026-11-25 09:06:54', '2026-11-25 09:06:54'),
+(1311, 852, 14, 1.00, 0.00, 3850.00, 3850.00, 3500.00, '2026-11-25 09:13:57', '2026-11-25 09:13:57'),
+(1312, 853, 12, 2.00, 0.00, 20.00, 40.00, 0.00, '2026-11-25 09:57:03', '2026-11-25 09:57:03'),
+(1313, 854, 14, 1.00, 0.00, 3850.00, 3850.00, 0.00, '2026-11-25 10:03:13', '2026-11-25 10:03:13'),
+(1314, 855, 12, 1.00, 0.00, 20.00, 20.00, 0.00, '2026-11-25 10:05:39', '2026-11-25 10:05:39'),
+(1315, 856, 7, 2.00, 0.00, 2.50, 5.00, 0.00, '2026-11-25 10:56:26', '2026-11-25 10:56:26'),
+(1316, 856, 11, 3.00, 0.00, 1.30, 3.90, 0.00, '2026-11-25 10:56:26', '2026-11-25 10:56:26'),
+(1317, 856, 12, 6.00, 0.00, 20.00, 120.00, 0.00, '2026-11-25 10:56:26', '2026-11-25 10:56:26'),
+(1318, 856, 13, 1.00, 0.00, 200.00, 200.00, 0.00, '2026-11-25 10:56:26', '2026-11-25 10:56:26'),
+(1319, 856, 14, 5.00, 0.00, 3850.00, 19250.00, 0.00, '2026-11-25 10:56:26', '2026-11-25 10:56:26'),
+(1320, 857, 7, 1.00, 0.00, 2.50, 2.50, 0.00, '2026-11-26 05:39:03', '2026-11-26 05:39:03'),
+(1321, 857, 11, 1.00, 0.00, 1.30, 1.30, 0.00, '2026-11-26 05:39:03', '2026-11-26 05:39:03'),
+(1322, 857, 12, 1.00, 0.00, 20.00, 20.00, 0.00, '2026-11-26 05:39:03', '2026-11-26 05:39:03'),
+(1323, 857, 14, 1.00, 0.00, 3850.00, 3850.00, 0.00, '2026-11-26 05:39:03', '2026-11-26 05:39:03'),
+(1324, 858, 7, 2.00, 0.00, 2.50, 5.00, 0.00, '2026-11-30 08:15:12', '2026-11-30 08:15:12'),
+(1325, 858, 14, 2.00, 0.00, 3850.00, 7700.00, 0.00, '2026-11-30 08:15:12', '2026-11-30 08:15:12');
 
 -- --------------------------------------------------------
 
@@ -832,7 +974,7 @@ CREATE TABLE `stock_adjustment` (
   `adjustment_id` bigint NOT NULL,
   `adjustment_no` varchar(30) NOT NULL,
   `adjustment_date` date NOT NULL,
-  `adjustment_type` enum('stock_in','stock_out') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `adjustment_type` enum('stock_in','stock_out') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   `reason` varchar(100) DEFAULT NULL,
   `reference_no` varchar(100) DEFAULT NULL,
   `remarks` text,
@@ -842,7 +984,7 @@ CREATE TABLE `stock_adjustment` (
   `status` enum('Draft','Approved','Cancelled') NOT NULL DEFAULT 'Approved',
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `stock_adjustment`
@@ -869,7 +1011,7 @@ CREATE TABLE `stock_adjustment_details` (
   `unit_cost` decimal(15,2) NOT NULL DEFAULT '0.00',
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `remarks` varchar(255) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `stock_adjustment_details`
@@ -891,7 +1033,7 @@ INSERT INTO `stock_adjustment_details` (`id`, `adjustment_id`, `product_id`, `ad
 CREATE TABLE `stock_ledger` (
   `stock_ledger_id` bigint UNSIGNED NOT NULL,
   `product_id` bigint UNSIGNED NOT NULL,
-  `transaction_type` enum('OPENING','PURCHASE','SALE','SALE_RETURN','PURCHASE_RETURN','STOCK_IN','STOCK_OUT') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `transaction_type` enum('OPENING','PURCHASE','SALE','SALE_RETURN','PURCHASE_RETURN','STOCK_IN','STOCK_OUT') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
   `reference_id` bigint UNSIGNED DEFAULT NULL,
   `qty_in` decimal(18,2) DEFAULT '0.00',
   `qty_out` decimal(18,2) DEFAULT '0.00',
@@ -900,7 +1042,7 @@ CREATE TABLE `stock_ledger` (
   `transaction_date` datetime DEFAULT CURRENT_TIMESTAMP,
   `remarks` varchar(100) NOT NULL,
   `created_by` bigint UNSIGNED NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `stock_ledger`
@@ -946,7 +1088,23 @@ INSERT INTO `stock_ledger` (`stock_ledger_id`, `product_id`, `transaction_type`,
 (62, 11, 'SALE', 848, 0.00, 1.00, 140.00, 0.90, '2026-08-15 06:47:30', 'Sales Invoice : INV26227710B1', 18),
 (63, 13, 'PURCHASE', 141, 10.00, 0.00, 10.00, 100.00, '2026-08-15 06:58:55', 'Purchase Invoice : PUR-20260815065855', 18),
 (64, 13, 'OPENING', 15, 12.00, 0.00, 12.00, 126.00, '2026-08-15 00:00:00', 'Opening Stock', 18),
-(65, 13, 'STOCK_IN', 14, 0.00, 3.00, 19.00, 0.00, '2026-08-15 00:00:00', 'Physical Count', 18);
+(65, 13, 'STOCK_IN', 14, 0.00, 3.00, 19.00, 0.00, '2026-08-15 00:00:00', 'Physical Count', 18),
+(66, 12, 'SALE', 849, 0.00, 2.00, 17.00, 15.00, '2026-08-16 09:04:57', 'Sales Invoice : INV2622812D32', 18),
+(67, 7, 'SALE', 849, 0.00, 1.00, 40.00, 2.00, '2026-08-16 09:04:57', 'Sales Invoice : INV2622812D32', 18),
+(68, 13, 'SALE', 849, 0.00, 1.00, 18.00, 120.00, '2026-08-16 09:04:57', 'Sales Invoice : INV2622812D32', 18),
+(69, 11, 'SALE', 849, 0.00, 1.00, 139.00, 0.90, '2026-08-16 09:04:57', 'Sales Invoice : INV2622812D32', 18),
+(71, 12, 'SALE_RETURN', 2, 1.00, 0.00, 18.00, 15.00, '2026-08-17 07:55:18', 'Sales Return : RET-20260817075518-F5C2BE', 18),
+(72, 12, 'SALE_RETURN', 3, 2.00, 0.00, 20.00, 15.00, '2026-08-17 07:55:42', 'Sales Return : RET-20260817075542-A665BA', 18),
+(73, 7, 'SALE_RETURN', 3, 1.00, 0.00, 41.00, 2.00, '2026-08-17 07:55:42', 'Sales Return : RET-20260817075542-A665BA', 18),
+(74, 13, 'SALE_RETURN', 3, 1.00, 0.00, 19.00, 120.00, '2026-08-17 07:55:42', 'Sales Return : RET-20260817075542-A665BA', 18),
+(75, 11, 'SALE_RETURN', 3, 1.00, 0.00, 140.00, 0.90, '2026-08-17 07:55:42', 'Sales Return : RET-20260817075542-A665BA', 18),
+(76, 12, 'PURCHASE', 142, 1.00, 0.00, 21.00, 15.00, '2026-08-30 05:23:57', 'Purchase Invoice : PUR-20260830052357', 18),
+(77, 7, 'SALE', 850, 0.00, 1.00, 40.00, 2.00, '2026-11-24 09:25:54', 'Sales Invoice : INV263285BCC9', 18),
+(78, 13, 'SALE', 850, 0.00, 1.00, 18.00, 120.00, '2026-11-24 09:25:54', 'Sales Invoice : INV263285BCC9', 18),
+(79, 11, 'SALE', 850, 0.00, 1.00, 139.00, 0.90, '2026-11-24 09:25:54', 'Sales Invoice : INV263285BCC9', 18),
+(80, 14, 'OPENING', 16, 100.00, 0.00, 100.00, 3500.00, '2026-11-25 00:00:00', 'Opening Stock', 18),
+(81, 14, 'SALE', 851, 0.00, 3.00, 97.00, 3500.00, '2026-11-25 09:06:54', 'Sales Invoice : INV263291256C', 18),
+(82, 14, 'SALE', 852, 0.00, 1.00, 96.00, 3500.00, '2026-11-25 09:13:57', 'Sales Invoice : INV26329A8000', 18);
 
 -- --------------------------------------------------------
 
@@ -962,15 +1120,20 @@ CREATE TABLE `supplier` (
   `supplier_email` varchar(100) NOT NULL,
   `supplier_address` varchar(150) NOT NULL,
   `supplier_entry_date` varchar(50) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `supplier`
 --
 
 INSERT INTO `supplier` (`supplier_id`, `supplier_name`, `business_name`, `contact_number`, `supplier_email`, `supplier_address`, `supplier_entry_date`) VALUES
-(106, 'Sumonor Rahman', 'Cloths Business', '01952368875', 'sumon@gmail.com', 'Aftabnagar', '12/01/2022'),
-(124, 'Sakifur Rahman', 'Safif&Tailers', '01913691187', 'sakif@gmail.com', 'Bashabo, Dhaka', '17/02/2026');
+(106, 'Sumonor Rahman', 'Cloths Business', '01952368875', 'sumon@gmail.com', 'Aftabnagar', '30/08/2026'),
+(124, 'Sakifur Rahman123', 'Safif&Tailers', '01913691187', 'sakif@gmail.com', 'Bashabo, Dhaka', '25/08/2026'),
+(134, 'Faysal', 'Faysal@company', '01254786654', 'abc@gmail.com', 'Dhaka', '30/08/2026'),
+(135, 'kabir', 'hello and me', '0123654', 'ad@gmail.com', 'dhaka', '23/08/2026'),
+(136, 'monir', 'monir and company', '01236548895', 'adc@gmail.com', 'yearl', '23/08/2026'),
+(137, 'supplier', 'supplier company', '0142586666', 'supplier@gmail.com', 'dhaka', '23/08/2026'),
+(138, 'sdfdsf', 'sdfdsfds', '3333', 'dfdsfsd@gmail.com', 'sdfsdf', '30/08/2026');
 
 -- --------------------------------------------------------
 
@@ -982,7 +1145,7 @@ CREATE TABLE `tax` (
   `tax_id` bigint UNSIGNED NOT NULL,
   `tax_name` varchar(80) NOT NULL,
   `tax_percentage` decimal(5,2) NOT NULL DEFAULT '0.00'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `tax`
@@ -1009,7 +1172,7 @@ CREATE TABLE `user` (
   `login_id` varchar(80) NOT NULL,
   `login_password` varchar(255) NOT NULL,
   `user_role_id` int NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `user`
@@ -1030,14 +1193,14 @@ CREATE TABLE `user_role` (
   `user_role_id` int NOT NULL,
   `role_holder` varchar(100) NOT NULL,
   `user_previlege` varchar(500) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `user_role`
 --
 
 INSERT INTO `user_role` (`user_role_id`, `role_holder`, `user_previlege`) VALUES
-(46, 'Administrator', '1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34'),
+(46, 'Administrator', '1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35'),
 (47, 'Sales Man', '1,2,0,4,5,0,7,8,0,10,11,0,13,14,0,16,17,0,19,20,0,22,23,0,25,26,0,28,29,0,31,32'),
 (48, 'user', '1,2,0,4,5,0,7,8,9,0,11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0'),
 (49, 'test', '1,0,0,0,0,0,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0');
@@ -1124,6 +1287,13 @@ ALTER TABLE `menu_id`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `organizations`
+--
+ALTER TABLE `organizations`
+  ADD PRIMARY KEY (`organization_id`),
+  ADD UNIQUE KEY `uk_organization_code` (`organization_code`);
+
+--
 -- Indexes for table `products`
 --
 ALTER TABLE `products`
@@ -1149,6 +1319,12 @@ ALTER TABLE `product_brand`
 --
 ALTER TABLE `product_category`
   ADD PRIMARY KEY (`product_category_id`);
+
+--
+-- Indexes for table `product_description`
+--
+ALTER TABLE `product_description`
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indexes for table `product_group`
@@ -1301,19 +1477,19 @@ ALTER TABLE `currency`
 -- AUTO_INCREMENT for table `customer`
 --
 ALTER TABLE `customer`
-  MODIFY `customer_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
+  MODIFY `customer_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
 
 --
 -- AUTO_INCREMENT for table `customer_due`
 --
 ALTER TABLE `customer_due`
-  MODIFY `due_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=49;
+  MODIFY `due_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=53;
 
 --
 -- AUTO_INCREMENT for table `customer_due_payment`
 --
 ALTER TABLE `customer_due_payment`
-  MODIFY `payment_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `payment_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `customer_group`
@@ -1355,49 +1531,61 @@ ALTER TABLE `held_sales`
 -- AUTO_INCREMENT for table `menu_id`
 --
 ALTER TABLE `menu_id`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=35;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=36;
+
+--
+-- AUTO_INCREMENT for table `organizations`
+--
+ALTER TABLE `organizations`
+  MODIFY `organization_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `products`
 --
 ALTER TABLE `products`
-  MODIFY `product_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `product_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT for table `product_brand`
 --
 ALTER TABLE `product_brand`
-  MODIFY `brand_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=80;
+  MODIFY `brand_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=81;
 
 --
 -- AUTO_INCREMENT for table `product_category`
 --
 ALTER TABLE `product_category`
-  MODIFY `product_category_id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=171;
+  MODIFY `product_category_id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=172;
+
+--
+-- AUTO_INCREMENT for table `product_description`
+--
+ALTER TABLE `product_description`
+  MODIFY `id` bigint NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `product_group`
 --
 ALTER TABLE `product_group`
-  MODIFY `product_group_id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=61;
+  MODIFY `product_group_id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=62;
 
 --
 -- AUTO_INCREMENT for table `product_opening_stock`
 --
 ALTER TABLE `product_opening_stock`
-  MODIFY `opening_stock_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `opening_stock_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 --
 -- AUTO_INCREMENT for table `product_purchase`
 --
 ALTER TABLE `product_purchase`
-  MODIFY `purchase_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=142;
+  MODIFY `purchase_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=143;
 
 --
 -- AUTO_INCREMENT for table `product_purchase_details`
 --
 ALTER TABLE `product_purchase_details`
-  MODIFY `purchase_details_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
+  MODIFY `purchase_details_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
 
 --
 -- AUTO_INCREMENT for table `product_strength`
@@ -1415,31 +1603,31 @@ ALTER TABLE `product_unit`
 -- AUTO_INCREMENT for table `return_payment`
 --
 ALTER TABLE `return_payment`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `return_sales`
 --
 ALTER TABLE `return_sales`
-  MODIFY `return_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `return_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `return_sales_details`
 --
 ALTER TABLE `return_sales_details`
-  MODIFY `return_details_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `return_details_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `sales`
 --
 ALTER TABLE `sales`
-  MODIFY `sales_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=849;
+  MODIFY `sales_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=859;
 
 --
 -- AUTO_INCREMENT for table `sales_details`
 --
 ALTER TABLE `sales_details`
-  MODIFY `sales_details_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1303;
+  MODIFY `sales_details_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1326;
 
 --
 -- AUTO_INCREMENT for table `stock_adjustment`
@@ -1457,13 +1645,13 @@ ALTER TABLE `stock_adjustment_details`
 -- AUTO_INCREMENT for table `stock_ledger`
 --
 ALTER TABLE `stock_ledger`
-  MODIFY `stock_ledger_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=66;
+  MODIFY `stock_ledger_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=83;
 
 --
 -- AUTO_INCREMENT for table `supplier`
 --
 ALTER TABLE `supplier`
-  MODIFY `supplier_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=125;
+  MODIFY `supplier_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=139;
 
 --
 -- AUTO_INCREMENT for table `tax`
