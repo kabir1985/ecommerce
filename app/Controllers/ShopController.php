@@ -78,7 +78,9 @@ class ShopController extends BaseController
             ->get()
             ->getResultArray();
 
-            return view('shop/index',  $data);
+          //  return view('shop/index',  $data);
+
+            return view('shopDashboard', $data);
     }
 
 

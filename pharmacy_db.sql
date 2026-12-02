@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 02, 2026 at 10:48 AM
+-- Generation Time: Dec 02, 2026 at 11:47 AM
 -- Server version: 8.0.30
 -- PHP Version: 8.1.10
 
@@ -397,14 +397,15 @@ CREATE TABLE `products` (
 --
 
 INSERT INTO `products` (`product_id`, `product_name`, `product_category`, `product_brand`, `product_group`, `product_strength`, `product_unit`, `sku`, `barcode`, `alert_quantity`, `product_image`, `status`, `created_at`, `updated_at`) VALUES
-(7, 'Napa', 161, 60, 46, 1, 22, 'sku-napa', 'barcode-napa', 5.00, 'default-medicine.png', 'active', '2026-08-01 02:30:55', '2026-08-01 02:30:55'),
+(7, 'Napa', 161, 60, 46, 1, 22, 'sku-napa', 'barcode-napa', 5.00, 'default-medicine.png', 'inactive', '2026-08-01 02:30:55', '2026-12-02 11:01:46'),
 (8, 'hhh', 166, 69, 58, 23, 54, '', 'sds', 3.00, 'default-medicine.png', 'inactive', '2026-08-10 02:55:56', '2026-08-11 14:11:06'),
 (9, 'sdfsdfdsf', 134, 61, 38, 2, 22, 'aaa', 'bbb', 22.00, 'default-medicine.png', 'inactive', '2026-08-11 15:46:47', '2026-08-15 08:37:00'),
 (10, 'ssdasdsadsadas', 135, 40, 38, 2, 21, 'ss', 'aaa', 2.00, 'default-medicine.png', 'inactive', '2026-08-13 14:29:15', '2026-08-15 08:37:18'),
-(11, 'ANTANIL', 134, 74, 32, 0, 20, '', '', 5.00, '1786673052_848bf9cda8de6aefe55e.webp', 'active', '2026-08-14 02:04:12', '2026-08-19 07:07:50'),
-(12, 'eye', 137, 76, 42, 3, 21, 'sdfsf', 'sdfdsf', 22.00, '1786764838_1c4253c2e2c9c93372d5.jpg', 'active', '2026-08-15 03:33:58', '2026-08-15 03:33:58'),
-(13, 'walet', 170, 77, 42, 3, 22, 'asdsad', 'sdasdsad', 2.00, '1786776968_8e8a8d60c9f43ba4f7a8.jpg', 'active', '2026-08-15 06:56:08', '2026-08-15 06:56:08'),
-(14, 'kitchen decor', 171, 80, 61, 6, 22, 'testst', 'sdfsdfsdfds', 5.00, '1795595936_bd802635dfa941d3ff1e.jpg', 'active', '2026-11-25 08:38:56', '2026-11-25 08:38:56');
+(11, 'ANTANIL', 134, 74, 32, 0, 20, '', '', 5.00, '1786673052_848bf9cda8de6aefe55e.webp', 'inactive', '2026-08-14 02:04:12', '2026-12-02 11:01:34'),
+(12, 'eye', 137, 76, 42, 3, 21, 'sdfsf', 'sdfdsf', 22.00, '1786764838_1c4253c2e2c9c93372d5.jpg', 'inactive', '2026-08-15 03:33:58', '2026-12-02 11:01:37'),
+(13, 'walet', 170, 77, 42, 3, 22, 'asdsad', 'sdasdsad', 2.00, '1786776968_8e8a8d60c9f43ba4f7a8.jpg', 'inactive', '2026-08-15 06:56:08', '2026-12-02 11:01:49'),
+(14, 'kitchen decor', 171, 80, 61, 6, 22, 'testst', 'sdfsdfsdfds', 5.00, '1795595936_bd802635dfa941d3ff1e.jpg', 'inactive', '2026-11-25 08:38:56', '2026-12-02 11:01:42'),
+(15, 'Baby Item', 174, 83, 64, 1, 22, 'sku-baby-item', 'test123', 10.00, '1796210476_613dbdfd668f693c7974.png', 'active', '2026-12-02 11:21:16', '2026-12-02 11:21:16');
 
 -- --------------------------------------------------------
 
@@ -424,13 +425,9 @@ CREATE TABLE `product_brand` (
 --
 
 INSERT INTO `product_brand` (`brand_id`, `product_brand_name`, `created_at`, `updated_at`) VALUES
-(74, 'Reneta', '2026-08-13 10:35:27', '2026-08-13 10:36:47'),
-(75, 'test', '2026-08-13 11:03:41', '2026-08-13 11:03:41'),
-(76, 'jkhjkasdksad', '2026-08-13 11:04:04', '2026-08-13 11:04:04'),
-(77, 'wwww', '2026-08-13 11:04:30', '2026-08-13 11:04:30'),
-(78, 'IBN SIN', '2026-08-13 19:59:40', '2026-08-13 19:59:40'),
-(79, 'self', '2026-08-15 00:48:34', '2026-08-15 00:48:34'),
-(80, 'deshi brand', '2026-11-25 02:37:20', '2026-11-25 02:37:20');
+(81, 'ADOR', '2026-12-02 05:13:33', '2026-12-02 05:13:33'),
+(82, 'SHONA BABY', '2026-12-02 05:13:56', '2026-12-02 05:13:56'),
+(83, 'KIDS CORNER', '2026-12-02 05:14:11', '2026-12-02 05:14:11');
 
 -- --------------------------------------------------------
 
@@ -448,30 +445,12 @@ CREATE TABLE `product_category` (
 --
 
 INSERT INTO `product_category` (`product_category_id`, `category_name`) VALUES
-(134, 'Injections'),
-(135, 'Gels & Lotions'),
-(136, 'Suppositories 123'),
-(137, 'Drops'),
-(138, 'Capsule'),
-(153, 'sdfdsfdsf'),
-(154, 'hello category'),
-(155, 'sdfdsfd'),
-(156, 'dd2222'),
-(157, 'sdfdsf'),
-(158, 'testcategory'),
-(159, 'Fruits'),
-(160, 'Electric Item'),
-(161, 'Tablet'),
-(162, 'test category'),
-(163, 'sdfdsfsfs'),
-(164, 'hhh'),
-(165, 'Mollar category'),
-(166, 'sdfsfsdf'),
-(167, 'Ambassador'),
-(168, 'chocklet'),
-(169, 'sss'),
-(170, 'personal'),
-(171, 'Kitchen item');
+(172, 'Kitchen & Dining'),
+(173, 'Home Appliances'),
+(174, 'Baby & Kids'),
+(175, 'Home Decor & Living'),
+(176, 'Beauty & Personal Care'),
+(177, 'Stationery & Lifestyle');
 
 -- --------------------------------------------------------
 
@@ -502,28 +481,12 @@ CREATE TABLE `product_group` (
 --
 
 INSERT INTO `product_group` (`product_group_id`, `group_name`) VALUES
-(32, 'Fexofenadine'),
-(38, 'Vitamin C'),
-(42, 'Ciprofloxacin'),
-(43, 'Diclofenac Diethylamine'),
-(44, 'Surgical Items'),
-(45, 'Nutritional Products'),
-(46, 'Paracetamol'),
-(47, 'Omeprazole'),
-(48, 'Lotion'),
-(49, 'Cefixime'),
-(50, 'gggg'),
-(51, 'tstgroup'),
-(52, 'Chapai'),
-(53, 'Hangeri'),
-(54, 'sdfsfs'),
-(55, 'gggg'),
-(56, 'tttttttest group'),
-(57, 'test group'),
-(58, 'hdhdh'),
-(59, 'De Francie'),
-(60, 'person'),
-(61, 'Rannaghor item');
+(62, 'Baby Clothing'),
+(63, 'Baby Feeding'),
+(64, 'Baby Bath & Care'),
+(65, 'Baby Bedding & Nursery'),
+(66, 'Baby Toys & Learning'),
+(67, 'Kids School & Stationery');
 
 -- --------------------------------------------------------
 
@@ -561,7 +524,8 @@ INSERT INTO `product_opening_stock` (`opening_stock_id`, `product_id`, `supplier
 (13, 7, NULL, 35.00, 0.00, 'without_tax', 11, 0.00, 2.00, 0.00, 2.00, 25.00, 2.50, '2026-08-03', 'test', 18, 'active', '2026-08-03 15:17:11', '2026-08-03 15:17:11'),
 (14, 11, NULL, 20.00, 2.00, 'without_tax', 11, 0.00, 0.90, 0.00, 0.90, 44.44, 1.30, '2026-08-14', 'tesxt', 18, 'active', '2026-08-15 00:01:25', '2026-08-15 00:01:25'),
 (15, 13, NULL, 10.00, 2.00, 'without_tax', 8, 5.00, 120.00, 6.00, 126.00, 58.73, 200.00, '2026-08-15', 'eee', 18, 'active', '2026-08-15 07:44:33', '2026-08-15 07:44:33'),
-(16, 14, 134, 100.00, 0.00, 'without_tax', 14, 0.00, 3500.00, 0.00, 3500.00, 10.00, 3850.00, '2026-11-25', '', 18, 'active', '2026-11-25 08:49:48', '2026-11-25 08:49:48');
+(16, 14, 134, 100.00, 0.00, 'without_tax', 14, 0.00, 3500.00, 0.00, 3500.00, 10.00, 3850.00, '2026-11-25', '', 18, 'active', '2026-11-25 08:49:48', '2026-11-25 08:49:48'),
+(17, 15, 135, 90.00, 0.00, 'without_tax', 14, 0.00, 10.00, 0.00, 10.00, 0.00, 10.00, '2026-12-02', '', 18, 'active', '2026-12-02 11:22:29', '2026-12-02 11:22:29');
 
 -- --------------------------------------------------------
 
@@ -716,26 +680,9 @@ CREATE TABLE `product_unit` (
 --
 
 INSERT INTO `product_unit` (`product_unit_id`, `product_unit_name`) VALUES
-(20, 'Tablet (Tab)'),
-(21, 'Capsule (Cap)'),
 (22, 'Piece (Pcs)'),
-(23, 'Strip (e.g., 10 tablets per strip)'),
-(26, 'Bottle11'),
-(28, 'Ampoule'),
 (29, 'mg (Milligram)'),
-(30, 'g (Gram)111'),
-(31, 'kg (Kilogram)'),
-(34, 'Pair (for gloves)'),
-(36, 'kg'),
-(41, 'Tube'),
-(48, 'dasdsad'),
-(49, 'tstunit'),
-(50, 'piece'),
-(51, 'ggg'),
-(52, 'hhh'),
-(53, 'kg/m'),
-(54, 'asdasd'),
-(55, 'piecse');
+(31, 'kg (Kilogram)');
 
 -- --------------------------------------------------------
 
@@ -1104,7 +1051,8 @@ INSERT INTO `stock_ledger` (`stock_ledger_id`, `product_id`, `transaction_type`,
 (79, 11, 'SALE', 850, 0.00, 1.00, 139.00, 0.90, '2026-11-24 09:25:54', 'Sales Invoice : INV263285BCC9', 18),
 (80, 14, 'OPENING', 16, 100.00, 0.00, 100.00, 3500.00, '2026-11-25 00:00:00', 'Opening Stock', 18),
 (81, 14, 'SALE', 851, 0.00, 3.00, 97.00, 3500.00, '2026-11-25 09:06:54', 'Sales Invoice : INV263291256C', 18),
-(82, 14, 'SALE', 852, 0.00, 1.00, 96.00, 3500.00, '2026-11-25 09:13:57', 'Sales Invoice : INV26329A8000', 18);
+(82, 14, 'SALE', 852, 0.00, 1.00, 96.00, 3500.00, '2026-11-25 09:13:57', 'Sales Invoice : INV26329A8000', 18),
+(83, 15, 'OPENING', 17, 90.00, 0.00, 90.00, 10.00, '2026-12-02 00:00:00', 'Opening Stock', 18);
 
 -- --------------------------------------------------------
 
@@ -1543,19 +1491,19 @@ ALTER TABLE `organizations`
 -- AUTO_INCREMENT for table `products`
 --
 ALTER TABLE `products`
-  MODIFY `product_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `product_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- AUTO_INCREMENT for table `product_brand`
 --
 ALTER TABLE `product_brand`
-  MODIFY `brand_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=81;
+  MODIFY `brand_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=84;
 
 --
 -- AUTO_INCREMENT for table `product_category`
 --
 ALTER TABLE `product_category`
-  MODIFY `product_category_id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=172;
+  MODIFY `product_category_id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=178;
 
 --
 -- AUTO_INCREMENT for table `product_description`
@@ -1567,13 +1515,13 @@ ALTER TABLE `product_description`
 -- AUTO_INCREMENT for table `product_group`
 --
 ALTER TABLE `product_group`
-  MODIFY `product_group_id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=62;
+  MODIFY `product_group_id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=68;
 
 --
 -- AUTO_INCREMENT for table `product_opening_stock`
 --
 ALTER TABLE `product_opening_stock`
-  MODIFY `opening_stock_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
+  MODIFY `opening_stock_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 
 --
 -- AUTO_INCREMENT for table `product_purchase`
@@ -1645,7 +1593,7 @@ ALTER TABLE `stock_adjustment_details`
 -- AUTO_INCREMENT for table `stock_ledger`
 --
 ALTER TABLE `stock_ledger`
-  MODIFY `stock_ledger_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=83;
+  MODIFY `stock_ledger_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=84;
 
 --
 -- AUTO_INCREMENT for table `supplier`
