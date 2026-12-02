@@ -15369,8 +15369,8 @@ be a descendant of the grid when it is being dragged.
     display: block;
     position: absolute;
     top: 0;
-    left: 50px;
-    min-width: 180px;
+    left: 38px;
+    min-width: 182px;
     padding: 12px 5px 12px 20px;
     margin-left: -3px;
     line-height: 1;

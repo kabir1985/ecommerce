@@ -332,9 +332,16 @@ class Menu extends BaseConfig
             'children' => [
 
                 [
-                    'label'      => 'Stock / Purchase',
+                    'label'      => 'Stock Report',
                     'url'        => 'reports/stock',
                     'privileges' => ['stock_report']
+                ],
+
+
+                [
+                    'label'      => 'Purchase Report',
+                    'url'        => 'reports/purchase',
+                    'privileges' => ['purchase_report']
                 ],
 
                 [

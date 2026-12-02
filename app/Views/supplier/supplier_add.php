@@ -3,25 +3,41 @@ echo $this->extend('layout');
 echo $this->section('content');
 ?>
 
-<div class='app-title'>
+<div class="app-title">
     <div>
-        <h1><i class='fa fa-th-list'></i> Supplier List, Edit, Delete & Add Section</h1>
+        <h1>
+            <i class="fa fa-th-list"></i>
+            Supplier List, Edit, Delete & Add Section
+        </h1>
     </div>
 
-    <!-- Button trigger modal -->
-    <button type='button' class='btn btn-primary btn-sm' data-toggle='modal' data-target='#exampleModal'>
-        <i class='fa fa-user-plus'></i>
+    <!-- Add Supplier Button -->
+    <button type="button"
+            class="btn btn-primary btn-sm"
+            data-toggle="modal"
+            data-target="#supplierAddModal">
+
+        <i class="fa fa-user-plus"></i>
         Supplier Add
     </button>
 </div>
 
-<!---------------Data Table start Here----..............................................--------------------------->
-<div class='row'>
-    <div class='col-md-12'>
-        <div class='tile collapseable show animate__animated  animate__fadeInUp'>
-            <div class='tile-body'>
-                <div class='table-responsive'>
-                    <table class='table table-hover table-bordered' id='sampleTable'>
+
+<!-- =========================================================
+     SUPPLIER LIST
+========================================================= -->
+
+<div class="row">
+    <div class="col-md-12">
+
+        <div class="tile collapseable show animate__animated animate__fadeInUp">
+
+            <div class="tile-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover table-bordered" id="sampleTable">
+
                         <thead>
                             <tr>
                                 <th>ID</th>
@@ -36,324 +52,870 @@ echo $this->section('content');
                         </thead>
 
                         <tbody>
-                            <?php
-                            if (count($subjects) > 0) {
-                                foreach ($subjects as $subject) {
-                            ?>
-                            <tr>
-                                <td><?php echo $subject['supplier_id'] ?></td>
-                                <td><?php echo $subject['supplier_name'] ?></td>
-                                <td><?php echo $subject['business_name'] ?></td>
-                                <td><?php echo $subject['contact_number'] ?></td>
-                                <td><?php echo $subject['supplier_email'] ?></td>
-                                <td><?php echo $subject['supplier_address'] ?></td>
-                                <td><?php echo $subject['supplier_entry_date'] ?></td>
-                                <td>
-                                    <!-- Button to invoke the modal -->
-                                    <a href="#" class="btn btn-primary btn-sm btn-edit"
-                                        data-supplier_id="<?php echo $subject['supplier_id'] ?>"
-                                        data-supplier_name="<?php echo $subject['supplier_name'] ?>"
-                                        data-business_name="<?php echo $subject['business_name'] ?>"
-                                        data-contact_number="<?php echo $subject['contact_number'] ?>"
-                                        data-supplier_email="<?php echo $subject['supplier_email'] ?>"
-                                        data-supplier_address="<?php echo $subject['supplier_address'] ?>"
-                                        data-supplier_entry_date="<?php echo $subject['supplier_entry_date'] ?>"><i
-                                            class="fa fa-edit"></i></a>
 
-                                    <a href="#" class="btn btn-danger btn-sm btn-delete"
-                                        data-delete_id="<?php echo $subject['supplier_id'] ?>"><i
-                                            class="fa fa-trash-o"></i></a>
+                            <?php if (!empty($subjects)): ?>
 
-                                </td>
-                            </tr>
-                            <?php
-                                }
-                            } else {
-                                ?>
-                            <tr>
-                                <td colspan="7">No data found.</td>
-                            </tr>
-                            <?php
-                            }
-                            ?>
+                                <?php foreach ($subjects as $subject): ?>
+
+                                    <tr>
+
+                                        <td>
+                                            <?= esc($subject['supplier_id']) ?>
+                                        </td>
+
+                                        <td>
+                                            <?= esc($subject['supplier_name']) ?>
+                                        </td>
+
+                                        <td>
+                                            <?= esc($subject['business_name']) ?>
+                                        </td>
+
+                                        <td>
+                                            <?= esc($subject['contact_number']) ?>
+                                        </td>
+
+                                        <td>
+                                            <?= esc($subject['supplier_email']) ?>
+                                        </td>
+
+                                        <td>
+                                            <?= esc($subject['supplier_address']) ?>
+                                        </td>
+
+                                        <td>
+                                            <?= esc($subject['supplier_entry_date']) ?>
+                                        </td>
+
+                                        <td>
+
+                                            <!-- EDIT -->
+                                            <button type="button"
+                                                    class="btn btn-primary btn-sm btn-edit"
+                                                    data-supplier_id="<?= esc($subject['supplier_id']) ?>"
+                                                    data-supplier_name="<?= esc($subject['supplier_name']) ?>"
+                                                    data-business_name="<?= esc($subject['business_name']) ?>"
+                                                    data-contact_number="<?= esc($subject['contact_number']) ?>"
+                                                    data-supplier_email="<?= esc($subject['supplier_email']) ?>"
+                                                    data-supplier_address="<?= esc($subject['supplier_address']) ?>"
+                                                    data-supplier_entry_date="<?= esc($subject['supplier_entry_date']) ?>">
+
+                                                <i class="fa fa-edit"></i>
+
+                                            </button>
+
+
+                                            <!-- DELETE -->
+                                            <button type="button"
+                                                    class="btn btn-danger btn-sm btn-delete"
+                                                    data-delete_id="<?= esc($subject['supplier_id']) ?>">
+
+                                                <i class="fa fa-trash-o"></i>
+
+                                            </button>
+
+                                        </td>
+
+                                    </tr>
+
+                                <?php endforeach; ?>
+
+                            <?php else: ?>
+
+                                <tr>
+
+                                    <td colspan="8" class="text-center">
+                                        No data found.
+                                    </td>
+
+                                </tr>
+
+                            <?php endif; ?>
 
                         </tbody>
+
                     </table>
+
                 </div>
+
             </div>
+
         </div>
+
     </div>
 </div>
 
-<!---------------Data Table End Here-----------............................................-------------------->
 
+<!-- =========================================================
+     ADD SUPPLIER MODAL
+========================================================= -->
 
+<div class="modal fade"
+     id="supplierAddModal"
+     tabindex="-1"
+     role="dialog"
+     aria-labelledby="supplierAddModalLabel"
+     aria-hidden="true">
 
-<!---------------------------Modal Form for entry Load Start---------------------------------------->
-<!-- Modal -->
-<div class='modal fade' id='exampleModal' tabindex='-1' role='dialog' aria-labelledby='exampleModalLabel'
-    aria-hidden='true'>
-    <div class='modal-dialog  modal-dialog-centered' role='document'>
-        <div class='modal-content'>
-            <div class='modal-header'>
-                <h5 class='modal-title' id='exampleModalLabel'>Please Enter Supplier Details</h5>
-                <button type='button' class='close' data-dismiss='modal' aria-label='Close'>
-                    <span aria-hidden='true'>&times;
-                    </span>
-                </button>
-            </div>
-
-            <form id="modalForm" method='post' action="<?= site_url('supplier/create') ?>">
-                <div class='modal-body'>
-
-                    <div class='form-row'>
-                        <div class='form-group col-md-6'>
-                            <label>Supplier Name</label>
-                            <input required type='text' required class='form-control' name='supplier_name'
-                                placeholder='Name'>
-                        </div>
-                        <div class='form-group col-md-6'>
-                            <label>Business Name</label>
-                            <input type='text' class='form-control' name='business_name' placeholder='Business Name'>
-                        </div>
-                    </div>
-
-                    <div class='form-row'>
-                        <div class='form-group col-md-6'>
-                            <label>Contact Number</label>
-                            <input type='text' pattern="\d{1,13}" class='form-control' name='contact_number'
-                                placeholder='Contact No'>
-                        </div>
-                        <div class='form-group col-md-6'>
-                            <label>Supplier Email</label>
-                            <input required type='email' class='form-control' name='supplier_email' placeholder='Email'>
-                        </div>
-                    </div>
-
-                    <div class='form-row'>
-                        <div class='form-group col-md-6'>
-                            <label> Supplier Address</label>
-                            <input type='text' class='form-control' name='supplier_address'
-                                placeholder='Supplier Address'>
-                        </div>
-                        <div class='form-group col-md-6'>
-                            <label> Date</label>
-                            <input type='text' class='form-control datePicker' name='supplier_entry_date'
-                                id="supplier_entry_date" placeholder='demoDate'>
-                        </div>
-                    </div>
-                </div>
-                <div class='modal-footer'>
-                    <button type='button' class='btn btn-secondary' data-dismiss='modal'>Close</button>
-                    <button type='submit' class='btn btn-primary'>Save changes</button>
-                </div>
-        </div>
-        </form>
-    </div>
-</div>
-<!----------------------Modal Form End------------------------------------------>
-
-
-
-
-
-<!---------------------------Modal Form for Edit Section Load Start---------------------------------------->
-<!-- Modal -->
-<form id="#" method='post' action="<?= site_url('supplier/update') ?>">
-    <div class='modal fade' id='ModalEditSectionID' tabindex='-1' role='dialog' aria-labelledby='exampleModalLabel'
-        aria-hidden='true'>
-        <div class='modal-dialog  modal-dialog-centered' role='document'>
-            <div class='modal-content'>
-                <div class='modal-header'>
-                    <h5 class='modal-title' id='#'>Please Enter Supplier Details</h5>
-                    <button type='button' class='close' data-dismiss='modal' aria-label='Close'>
-                        <span aria-hidden='true'>&times;
-                        </span>
-                    </button>
-                </div>
-                <div class='modal-body' id="#">
-                    <input type='hidden' required class='form-control' name='supplier_id' id='supplier_id'>
-                    <div class='form-row'>
-                        <div class='form-group col-md-6'>
-                            <label>Supplier Name Edit</label>
-                            <input type='text' required class='form-control' name='supplier_name' id='supplier_name'>
-                        </div>
-                        <div class='form-group col-md-6'>
-                            <label>Business Name</label>
-                            <input type='text' class='form-control' name='business_name' id='business_name'>
-                        </div>
-                    </div>
-                    <div class='form-row'>
-                        <div class='form-group col-md-6'>
-                            <label>Contact Number</label>
-                            <input type='text' required class='form-control' name='contact_number' id='contact_number'>
-                        </div>
-                        <div class='form-group col-md-6'>
-                            <label>E-mail</label>
-                            <input type='text' class='form-control' name='supplier_email' id='supplier_email'>
-                        </div>
-                    </div>
-
-                    <div class='form-row'>
-                        <div class='form-group col-md-6'>
-                            <label>Address</label>
-                            <input type='text' required class='form-control' name='supplier_address'
-                                id='supplier_address'>
-                        </div>
-                        <div class='form-group col-md-6'>
-                            <label>Entry Date</label>
-                            <input type='text' class='form-control datePicker' name='supplier_entry_date'
-                                id='supplier_entry_date'>
-                        </div>
-                    </div>
-                </div>
-                <div class='modal-footer'>
-                    <button type='button' class='btn btn-secondary' data-dismiss='modal'>Close</button>
-                    <button type='submit' class='btn btn-primary'>Save Edit</button>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</form>
-<!----------------------Modal Form Edit Section  End------------------------------------------>
-
-<!-- Modal Delete Product-->
-
-<div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
-    aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
+
         <div class="modal-content">
+
             <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">Delete Supplier</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+
+                <h5 class="modal-title" id="supplierAddModalLabel">
+                    Please Enter Supplier Details
+                </h5>
+
+                <button type="button"
+                        class="close"
+                        data-dismiss="modal"
+                        aria-label="Close">
+
                     <span aria-hidden="true">&times;</span>
+
                 </button>
+
             </div>
+
+
+            <!-- ADD SUPPLIER FORM -->
+            <form id="supplierForm">
+
+                <div class="modal-body">
+
+                    <!-- Supplier Name + Business -->
+                    <div class="form-row">
+
+                        <div class="form-group col-md-6">
+
+                            <label>
+                                Supplier Name
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   name="supplier_name"
+                                   placeholder="Supplier Name"
+                                   required>
+
+                        </div>
+
+
+                        <div class="form-group col-md-6">
+
+                            <label>
+                                Business Name
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   name="business_name"
+                                   placeholder="Business Name">
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Contact + Email -->
+                    <div class="form-row">
+
+                        <div class="form-group col-md-6">
+
+                            <label>
+                                Contact Number
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   name="contact_number"
+                                   placeholder="Contact No"
+                                   pattern="[0-9]{1,13}">
+
+                        </div>
+
+
+                        <div class="form-group col-md-6">
+
+                            <label>
+                                Supplier Email
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            <input type="email"
+                                   class="form-control"
+                                   name="supplier_email"
+                                   placeholder="Email"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Address + Date -->
+                    <div class="form-row">
+
+                        <div class="form-group col-md-6">
+
+                            <label>
+                                Supplier Address
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   name="supplier_address"
+                                   placeholder="Supplier Address">
+
+                        </div>
+
+
+                        <div class="form-group col-md-6">
+
+                            <label>
+                                Date
+                            </label>
+
+                            <input type="text"
+                                   class="form-control datePicker"
+                                   name="supplier_entry_date"
+                                   id="supplier_add_entry_date"
+                                   placeholder="dd/mm/yyyy">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-dismiss="modal">
+
+                        Close
+
+                    </button>
+
+
+                    <button type="submit"
+                            class="btn btn-primary"
+                            id="supplierSaveBtn">
+
+                        Save changes
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     EDIT SUPPLIER MODAL
+========================================================= -->
+
+<div class="modal fade"
+     id="ModalEditSectionID"
+     tabindex="-1"
+     role="dialog"
+     aria-labelledby="supplierEditModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered" role="document">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title" id="supplierEditModalLabel">
+                    Edit Supplier Details
+                </h5>
+
+                <button type="button"
+                        class="close"
+                        data-dismiss="modal"
+                        aria-label="Close">
+
+                    <span aria-hidden="true">&times;</span>
+
+                </button>
+
+            </div>
+
+
+            <!-- EDIT FORM -->
+            <form id="supplierEditForm"
+                  method="post"
+                  action="<?= site_url('supplier/update') ?>">
+
+                <div class="modal-body">
+
+                    <!-- Supplier ID -->
+                    <input type="hidden"
+                           name="supplier_id"
+                           id="edit_supplier_id">
+
+
+                    <!-- Supplier Name + Business -->
+                    <div class="form-row">
+
+                        <div class="form-group col-md-6">
+
+                            <label>
+                                Supplier Name
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            <input type="text"
+                                   required
+                                   class="form-control"
+                                   name="supplier_name"
+                                   id="edit_supplier_name">
+
+                        </div>
+
+
+                        <div class="form-group col-md-6">
+
+                            <label>
+                                Business Name
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   name="business_name"
+                                   id="edit_business_name">
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Contact + Email -->
+                    <div class="form-row">
+
+                        <div class="form-group col-md-6">
+
+                            <label>
+                                Contact Number
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            <input type="text"
+                                   required
+                                   class="form-control"
+                                   name="contact_number"
+                                   id="edit_contact_number">
+
+                        </div>
+
+
+                        <div class="form-group col-md-6">
+
+                            <label>
+                                E-mail
+                            </label>
+
+                            <input type="email"
+                                   class="form-control"
+                                   name="supplier_email"
+                                   id="edit_supplier_email">
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Address + Date -->
+                    <div class="form-row">
+
+                        <div class="form-group col-md-6">
+
+                            <label>
+                                Address
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            <input type="text"
+                                   required
+                                   class="form-control"
+                                   name="supplier_address"
+                                   id="edit_supplier_address">
+
+                        </div>
+
+
+                        <div class="form-group col-md-6">
+
+                            <label>
+                                Entry Date
+                            </label>
+
+                            <input type="text"
+                                   class="form-control datePicker"
+                                   name="supplier_entry_date"
+                                   id="edit_supplier_entry_date">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-dismiss="modal">
+
+                        Close
+
+                    </button>
+
+
+                    <button type="submit"
+                            class="btn btn-primary">
+
+                        Save Edit
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     DELETE SUPPLIER MODAL
+========================================================= -->
+
+<div class="modal fade"
+     id="deleteModal"
+     tabindex="-1"
+     role="dialog"
+     aria-labelledby="deleteSupplierModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered" role="document">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title" id="deleteSupplierModalLabel">
+                    Delete Supplier
+                </h5>
+
+                <button type="button"
+                        class="close"
+                        data-dismiss="modal"
+                        aria-label="Close">
+
+                    <span aria-hidden="true">&times;</span>
+
+                </button>
+
+            </div>
+
+
             <div class="modal-body">
 
-                <h4>Are you sure want to delete this Supplier?</h4>
+                <h5>
+                    Are you sure you want to delete this Supplier?
+                </h5>
 
             </div>
-            <form action="<?= site_url('supplier/delete') ?>" method="post">
-                <div class="modal-footer">
-                    <input type="hidden" required class='form-control' name="delete_id" id="delete_id">
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">No</button>
-                    <button type="submit" class="btn btn-primary">Yes</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
 
-<!-- End Modal Delete Product-->
+
+            <form action="<?= site_url('supplier/delete') ?>"
+                  method="post">
+
+                <div class="modal-footer">
+
+                    <input type="hidden"
+                           name="delete_id"
+                           id="delete_id">
+
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-dismiss="modal">
+
+                        No
+
+                    </button>
+
+
+                    <button type="submit"
+                            class="btn btn-danger">
+
+                        Yes, Delete
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
 
 
 <?php
 echo $this->endSection();
 ?>
 
+
 <?php
 echo $this->section('scripts');
 ?>
 
 
-<script type='text/javascript'>
+<script type="text/javascript">
+
 $(document).ready(function() {
 
-$('#sampleTable').DataTable();
-    // -----------------For Modal Not Disappear after submit start--------------------------------
 
-    $('#modalForm').submit(function(event) {
+    /* =====================================================
+       DATATABLE
+    ===================================================== */
 
-event.preventDefault();
-
-var form = this;
-var postData = new FormData(form);
-
-$.ajax({
-    type: $(form).attr("method"),
-    url: $(form).attr("action"),
-    data: postData,
-    processData: false,
-    contentType: false,
-    success: function(response) {
-
-        // Close Modal
-        $('#exampleModal').modal('hide');
-
-        // Clear Form
-        form.reset();
-
-        // Refresh Table
-        location.reload();
-    },
-    error: function(xhr) {
-        console.log(xhr.responseText);
-    }
-});
-
-});
+    $('#sampleTable').DataTable();
 
 
-    // -----------------For Modal Not Disappear after submit End--------------------------------
+    /* =====================================================
+       ADD SUPPLIER AJAX
+    ===================================================== */
+
+    $('#supplierForm').on('submit', function(e) {
+
+        e.preventDefault();
+
+        const form = this;
+        const formData = new FormData(form);
+
+        const submitBtn = $('#supplierSaveBtn');
 
 
-    //...................JQuery for Modal Edit & Delete option...................................
+        $.ajax({
 
-    // get Edit Product
+            url: "<?= site_url('supplier/create') ?>",
+
+            type: "POST",
+
+            data: formData,
+
+            processData: false,
+
+            contentType: false,
+
+            dataType: 'json',
+
+
+            /* ---------------------------------------------
+               BEFORE SEND
+            --------------------------------------------- */
+
+            beforeSend: function() {
+
+                submitBtn
+                    .prop('disabled', true)
+                    .html(
+                        '<i class="fa fa-spinner fa-spin"></i> Saving...'
+                    );
+
+            },
+
+
+            /* ---------------------------------------------
+               SUCCESS
+            --------------------------------------------- */
+
+            success: function(response) {
+
+                console.log('Supplier response:', response);
+
+
+                if (response.status === 'success') {
+
+
+                    // Reset form
+                    form.reset();
+
+
+                    // Close Add Supplier Modal
+                    $('#supplierAddModal').modal('hide');
+
+
+                    // Success Alert
+                    Swal.fire({
+
+                        icon: 'success',
+
+                        title: 'Supplier Added!',
+
+                        text: response.message ||
+                              'Supplier added successfully.',
+
+                        toast: true,
+
+                        position: 'top-end',
+
+                        showConfirmButton: false,
+
+                        timer: 2500,
+
+                        timerProgressBar: true
+
+                    });
+
+
+                    /*
+                     * Refresh table so the newly added
+                     * supplier appears immediately.
+                     */
+                    setTimeout(function() {
+
+                        location.reload();
+
+                    }, 700);
+
+
+                } else {
+
+
+                    Swal.fire({
+
+                        icon: 'error',
+
+                        title: 'Error!',
+
+                        text: response.message ||
+                              'Unable to save supplier.'
+
+                    });
+
+                }
+
+            },
+
+
+            /* ---------------------------------------------
+               AJAX ERROR
+            --------------------------------------------- */
+
+            error: function(xhr) {
+
+                console.log('Supplier AJAX Error:', xhr);
+
+                console.log('Response:', xhr.responseText);
+
+
+                let message = 'Unable to save supplier.';
+
+
+                /*
+                 * Try to read JSON response
+                 */
+                if (xhr.responseJSON) {
+
+                    if (xhr.responseJSON.message) {
+
+                        message = xhr.responseJSON.message;
+
+                    }
+
+
+                    /*
+                     * CI4 Validation Errors
+                     */
+                    if (xhr.responseJSON.errors) {
+
+                        let errors = [];
+
+                        $.each(
+                            xhr.responseJSON.errors,
+                            function(field, error) {
+
+                                errors.push(error);
+
+                            }
+                        );
+
+
+                        if (errors.length > 0) {
+
+                            message = errors.join('<br>');
+
+                        }
+
+                    }
+
+                }
+
+
+                Swal.fire({
+
+                    icon: 'error',
+
+                    title: 'Error!',
+
+                    html: message
+
+                });
+
+            },
+
+
+            /* ---------------------------------------------
+               COMPLETE
+            --------------------------------------------- */
+
+            complete: function() {
+
+                submitBtn
+                    .prop('disabled', false)
+                    .html('Save changes');
+
+            }
+
+        });
+
+    });
+
+
+    /* =====================================================
+       EDIT SUPPLIER
+    ===================================================== */
+
     $('.btn-edit').on('click', function() {
-        // get data from button edit
-        const supplier_id = $(this).data('supplier_id');
-        const supplier_name = $(this).data('supplier_name');
-        const business_name = $(this).data('business_name');
 
-        const contact_number = $(this).data('contact_number');
-        const supplier_email = $(this).data('supplier_email');
-        const supplier_address = $(this).data('supplier_address');
-        const supplier_entry_date = $(this).data('supplier_entry_date');
 
-        // Set data to Form Edit
-        $('#supplier_id').val(supplier_id);
-        $('#supplier_name').val(supplier_name);
-        $('#business_name').val(business_name);
+        const supplier_id =
+            $(this).data('supplier_id');
 
-        $('#contact_number').val(contact_number);
-        $('#supplier_email').val(supplier_email);
-        $('#supplier_address').val(supplier_address);
-        $('#supplier_entry_date').val(supplier_entry_date);
-        // Call Modal Edit
+        const supplier_name =
+            $(this).data('supplier_name');
+
+        const business_name =
+            $(this).data('business_name');
+
+        const contact_number =
+            $(this).data('contact_number');
+
+        const supplier_email =
+            $(this).data('supplier_email');
+
+        const supplier_address =
+            $(this).data('supplier_address');
+
+        const supplier_entry_date =
+            $(this).data('supplier_entry_date');
+
+
+        /*
+         * Set values in EDIT form
+         */
+
+        $('#edit_supplier_id')
+            .val(supplier_id);
+
+        $('#edit_supplier_name')
+            .val(supplier_name);
+
+        $('#edit_business_name')
+            .val(business_name);
+
+        $('#edit_contact_number')
+            .val(contact_number);
+
+        $('#edit_supplier_email')
+            .val(supplier_email);
+
+        $('#edit_supplier_address')
+            .val(supplier_address);
+
+        $('#edit_supplier_entry_date')
+            .val(supplier_entry_date);
+
+
+        /*
+         * Show Edit Modal
+         */
+
         $('#ModalEditSectionID').modal('show');
 
     });
 
-    // get Delete Product
+
+    /* =====================================================
+       DELETE SUPPLIER
+    ===================================================== */
+
     $('.btn-delete').on('click', function() {
-        // get data from button edit
-        const delete_id = $(this).data('delete_id');
-        //alert(delete_id);
-        // Set data to Form Edit
-        $('#delete_id').val(delete_id);
-        // Call Modal Edit
+
+
+        const delete_id =
+            $(this).data('delete_id');
+
+
+        /*
+         * Put supplier ID into hidden field
+         */
+
+        $('#delete_id')
+            .val(delete_id);
+
+
+        /*
+         * Show delete modal
+         */
+
         $('#deleteModal').modal('show');
+
     });
 
 
-    //.....JQuery modal Edit & Delete End here..................
-    // ....For Date Show.............................
+    /* =====================================================
+       DATE PICKER
+    ===================================================== */
+
     $('.datePicker').datepicker({
+
         format: "dd/mm/yyyy",
+
         autoclose: true,
+
         todayHighlight: true
+
     });
-    //.................For Date show end........................ 
+
 
 });
+
 </script>
 
-<!-- For Calendar start -->
-
-<!-- For Calendar End -->
 
 <?php
 echo $this->endSection();

@@ -82,6 +82,7 @@ class PosController extends BaseController
     }
 
 
+
         public function productSearch()
     {
         $search = $this->request->getGet('term');

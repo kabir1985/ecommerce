@@ -3,9 +3,18 @@ use CodeIgniter\Router\RouteCollection;
 /**
  * @var RouteCollection $routes
  */
-$routes->get('/', 'LoginController::index');
+//$routes->get('/', 'LoginController::index');
+
+$routes->get('/', 'ShopController::index');
+$routes->get('shop/product/(:num)', 'ShopController::productDetails/$1');
+
+
 $routes->get('login', 'LoginController::index');
 $routes->post('login/auth', 'LoginController::auth');
+
+
+//$routes->get('shop', 'ShopController::index');
+
 
 $routes->group('', ['filter' => 'auth'], function ($routes) {
 
@@ -26,6 +35,10 @@ $routes->group('', ['filter' => 'auth'], function ($routes) {
 
     });
 
+    $routes->post('online-order/place','OnlineOrderController::placeOrder');
+    $routes->get('online-order/success/(:num)','OnlineOrderController::success/$1');
+
+
     $routes->get('invoice/(:num)', 'PdfController::invoice/$1');
 
     $routes->group('return', function ($routes) {
@@ -42,8 +55,8 @@ $routes->group('', ['filter' => 'auth'], function ($routes) {
         $routes->post('create', 'ProductController::create');
         $routes->post('update', 'ProductController::update');
         $routes->post('delete', 'ProductController::delete');
-        $routes->post('import-csv','ProductController::importCsv');
-        $routes->get('download-template','ProductController::downloadTemplate');
+        //$routes->post('import-csv','ProductController::importCsv');
+       // $routes->get('download-template','ProductController::downloadTemplate');
     });
 
     $routes->group('ajax', function ($routes) {
@@ -211,6 +224,7 @@ $routes->group('', ['filter' => 'auth'], function ($routes) {
     $routes->group('reports', function ($routes) {
 
         $routes->get('stock', 'StockReportController::index');
+        $routes->get('purchase', 'PurchaseReportController::index');
         $routes->get('salelist', 'SaleListController::index');
         $routes->get('sales-summary', 'SaleSummaryReportController::index');
         $routes->get('profit-loss', 'ProfitLossController::index');

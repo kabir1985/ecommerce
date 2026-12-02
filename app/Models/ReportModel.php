@@ -8,6 +8,9 @@ class ReportModel extends Model
 {
     protected $DBGroup = 'default';
 
+
+
+
   public function getStockReport()
 {
     $sql = "SELECT
@@ -494,4 +497,81 @@ class ReportModel extends Model
         ->query($sql)
         ->getResultArray();
 }
+
+
+public function getPurchaseReport($startDate = null, $endDate = null)
+{
+    $builder = $this->db->table('product_purchase pp');
+
+    $builder->select('
+        pp.purchase_id,
+        pp.purchase_invoice,
+        pp.purchase_date,
+        pp.payment_type,
+
+        s.supplier_name,
+        s.business_name,
+
+        pp.invoice_total,
+        pp.discount_amount_on_invoice_total,
+        pp.vat_amount_on_invoice_total,
+        pp.invoice_net_total,
+        pp.paid_amount,
+        pp.due_amount,
+
+        COUNT(ppd.purchase_details_id) AS total_medicines,
+
+        COALESCE(
+            SUM(ppd.quantity_per_pack * ppd.box_quantity),
+            0
+        ) AS total_quantity,
+
+        COALESCE(
+            SUM(ppd.free_qty),
+            0
+        ) AS total_free_qty
+    ');
+
+    // Supplier
+    $builder->join(
+        'supplier s',
+        's.supplier_id = pp.supplier_id',
+        'left'
+    );
+
+    // Purchase details
+    $builder->join(
+        'product_purchase_details ppd',
+        'ppd.purchase_id = pp.purchase_id',
+        'left'
+    );
+
+    // Only active purchases
+    $builder->where('pp.status', 'active');
+
+    // Date filter
+    if (!empty($startDate)) {
+        $builder->where(
+            'pp.purchase_date >=',
+            $startDate . ' 00:00:00'
+        );
+    }
+
+    if (!empty($endDate)) {
+        $builder->where(
+            'pp.purchase_date <=',
+            $endDate . ' 23:59:59'
+        );
+    }
+
+    $builder->groupBy('pp.purchase_id');
+
+    $builder->orderBy('pp.purchase_date', 'DESC');
+
+    return $builder->get()->getResultArray();
+}
+
+
+
+
 }

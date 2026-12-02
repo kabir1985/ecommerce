@@ -32,14 +32,14 @@
 
     <div>
         <!-- Import CSV -->
-        <button type="button"
+        <!-- <button type="button"
                 class="btn btn-success"
                 data-toggle="modal"
                 data-target="#importProductModal">
 
             <i class="fa fa-file-csv"></i>
             Import CSV
-        </button>
+        </button> -->
 
         <!-- Add Product -->
         <button type="button"
@@ -661,7 +661,7 @@
 CSV Import modal
 =================================---->
 
-<div class="modal fade"
+<!-- <div class="modal fade"
      id="importProductModal"
      tabindex="-1"
      role="dialog">
@@ -776,7 +776,7 @@ CSV Import modal
 
     </div>
 
-</div>
+</div> -->
 
 
 

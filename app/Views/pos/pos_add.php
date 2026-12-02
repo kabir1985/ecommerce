@@ -104,7 +104,8 @@ echo $this->section('content');
 
                         <div class="col-3 mb-3 text-center">
                             <!-- Product Image -->
-                            <img data-stock="<?=$row['total_stock']?>" data-id="<?=$row['product_id']?>" src="<?=!empty($row['product_image'])
+                            <img data-stock="<?=$row['total_stock']?>" data-id="<?=$row['product_id']?>"
+                             src="<?=!empty($row['product_image'])
                             ? base_url('public/uploads/' . $row['product_image'])
                             : base_url('public/uploads/default-medicine.png')?>"
                                 class="img-thumbnail cart_item_image shadow-sm" alt="<?=$row['product_name']?>"

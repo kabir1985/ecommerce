@@ -18,7 +18,7 @@ class SupplierController extends BaseController
         $data['subjects'] = $this->supplierModelObject->findAll();
         return view('supplier/supplier_add', $data);
     }
-    // insert Supplier data
+
     public function create()
     {
         $data = [
@@ -29,10 +29,19 @@ class SupplierController extends BaseController
             'supplier_address'    => $this->request->getVar('supplier_address'),
             'supplier_entry_date' => $this->request->getVar('supplier_entry_date'),
         ];
+    
         $this->supplierModelObject->insert($data);
-        //return into supplier page
-        return $this->response->redirect(site_url('supplier'));
+    
+        return $this->response->setJSON([
+            'status'  => 'success',
+            'message' => 'Supplier added successfully!',
+            'id'      => $this->supplierModelObject->getInsertID(),
+            'name'    => $data['supplier_name']
+        ]);
     }
+
+
+
     public function update($id = 0)
     {
         $id = $this->request->getVar('supplier_id');

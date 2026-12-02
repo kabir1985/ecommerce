@@ -30,7 +30,7 @@ echo $this->section('content');
             <div class="table-responsive mt-3">
                 <table class="table table-striped">
                     <thead>
-                       <tr class="table-info">
+                        <tr class="table-info">
                             <th>Product</th>
                             <th>Stock</th>
                             <th>QtyPerBox</th>
@@ -69,56 +69,60 @@ echo $this->section('content');
                 </div> -->
 
 
-<div class="card-header">
+                <div class="card-header">
 
-    <h5 class="mb-3">
-        <i class="fa fa-shopping-cart"></i>
-        Create Purchase
-    </h5>
+                    <h5 class="mb-3 d-flex justify-content-between align-items-center">
+                        <span>
+                            <i class="fa fa-shopping-cart"></i>
+                            Create Purchase
+                        </span>
 
-    <hr class="mt-0 mb-3">
+                        <span>
+                            <button type='button' class='btn btn-primary btn-sm' data-toggle='modal'
+                                data-target='#supplierAddModal'>
+                                <i class='fa fa-user-plus'></i>
+                                Supplier
+                            </button>
+                        </span>
+                    </h5>
 
-    <div class="row">
 
-        <!-- Supplier -->
-        <div class="col-md-8">
-            <label for="supplier_id" class="form-label">
-                Supplier
-            </label>
+                    <hr class="mt-0 mb-3">
 
-            <select id="supplier_id"
-                    class="form-control select2 w-100"
-                    required>
+                    <div class="row">
 
-                <option value="">Select Supplier</option>
+                        <!-- Supplier -->
+                        <div class="col-md-8">
+                            <label for="supplier_id" class="form-label">
+                                Supplier
+                            </label>
 
-                <?php foreach ($supplier_show as $row): ?>
-                    <option value="<?= $row['supplier_id'] ?>">
-                        <?= $row['supplier_name'] ?>
-                    </option>
-                <?php endforeach; ?>
+                            <select id="supplier_id" class="form-control select2 w-100" required>
 
-            </select>
-        </div>
+                                <option value="">Select Supplier</option>
 
-        <!-- Purchase Date -->
-        <div class="col-md-4">
-            <label for="purchase_date" class="form-label">
-                 Date
-            </label>
+                                <?php foreach ($supplier_show as $row): ?>
+                                <option value="<?= $row['supplier_id'] ?>">
+                                    <?= $row['supplier_name'] ?>
+                                </option>
+                                <?php endforeach; ?>
 
-<input
-    type="datetime-local"
-    id="purchase_date"
-    name="purchase_date"
-    class="form-control"
-    value="<?= date('Y-m-d\TH:i') ?>"
-    required>
-        </div>
+                            </select>
+                        </div>
 
-    </div>
+                        <!-- Purchase Date -->
+                        <div class="col-md-4">
+                            <label for="purchase_date" class="form-label">
+                                Date
+                            </label>
 
-</div>
+                            <input type="datetime-local" id="purchase_date" name="purchase_date" class="form-control"
+                                value="<?= date('Y-m-d\TH:i') ?>" required>
+                        </div>
+
+                    </div>
+
+                </div>
 
 
 
@@ -257,7 +261,183 @@ echo $this->section('content');
     </div>
 </div>
 
+<!-- =========================================================
+     ADD SUPPLIER MODAL
+========================================================= -->
 
+<div class="modal fade"
+     id="supplierAddModal"
+     tabindex="-1"
+     role="dialog"
+     aria-labelledby="supplierAddModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered" role="document">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title" id="supplierAddModalLabel">
+                    Please Enter Supplier Details
+                </h5>
+
+                <button type="button"
+                        class="close"
+                        data-dismiss="modal"
+                        aria-label="Close">
+
+                    <span aria-hidden="true">&times;</span>
+
+                </button>
+
+            </div>
+
+
+            <!-- ADD SUPPLIER FORM -->
+            <form id="supplierForm">
+
+                <div class="modal-body">
+
+                    <!-- Supplier Name + Business -->
+                    <div class="form-row">
+
+                        <div class="form-group col-md-6">
+
+                            <label>
+                                Supplier Name
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   name="supplier_name"
+                                   placeholder="Supplier Name"
+                                   required>
+
+                        </div>
+
+
+                        <div class="form-group col-md-6">
+
+                            <label>
+                                Business Name
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   name="business_name"
+                                   placeholder="Business Name">
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Contact + Email -->
+                    <div class="form-row">
+
+                        <div class="form-group col-md-6">
+
+                            <label>
+                                Contact Number
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   name="contact_number"
+                                   placeholder="Contact No"
+                                   pattern="[0-9]{1,13}">
+
+                        </div>
+
+
+                        <div class="form-group col-md-6">
+
+                            <label>
+                                Supplier Email
+                                <span class="text-danger">*</span>
+                            </label>
+
+                            <input type="email"
+                                   class="form-control"
+                                   name="supplier_email"
+                                   placeholder="Email"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Address + Date -->
+                    <div class="form-row">
+
+                        <div class="form-group col-md-6">
+
+                            <label>
+                                Supplier Address
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   name="supplier_address"
+                                   placeholder="Supplier Address">
+
+                        </div>
+
+
+                        <div class="form-group col-md-6">
+
+                            <label>
+                                Date
+                            </label>
+
+                            <input type="text"
+                                   class="form-control datePicker"
+                                   name="supplier_entry_date"
+                                   id="supplier_add_entry_date"
+                                   placeholder="dd/mm/yyyy">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-dismiss="modal">
+
+                        Close
+
+                    </button>
+
+
+                    <button type="submit"
+                            class="btn btn-primary"
+                            id="supplierSaveBtn">
+
+                        Save changes
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================== -->
 
 
 
@@ -326,9 +506,9 @@ echo $this->section('content');
 
                                             <?php foreach ($category_show as $category): ?>
 
-                                                <option value="<?= $category['product_category_id'] ?>">
-                                                    <?= $category['category_name'] ?>
-                                                </option>
+                                            <option value="<?= $category['product_category_id'] ?>">
+                                                <?= $category['category_name'] ?>
+                                            </option>
 
                                             <?php endforeach; ?>
 
@@ -358,19 +538,19 @@ echo $this->section('content');
                                         <!-- <select id="product_brand" name="product_brand" class="form-control" required>
                                         </select> -->
 
-                                           <select id="product_brand" name="product_brand" class="form-control" required>
+                                        <select id="product_brand" name="product_brand" class="form-control" required>
 
                                             <option value="">Select Brand</option>
 
                                             <?php foreach ($brand_show as $brand): ?>
 
-                                                <option value="<?= $brand['brand_id'] ?>">
-                                                    <?= $brand['product_brand_name'] ?>
-                                                </option>
+                                            <option value="<?= $brand['brand_id'] ?>">
+                                                <?= $brand['product_brand_name'] ?>
+                                            </option>
 
                                             <?php endforeach; ?>
 
-                                        </select> 
+                                        </select>
 
                                         <div class="input-group-append">
 
@@ -513,17 +693,11 @@ echo $this->section('content');
 
 
                             <div class="form-row">
-                               <div class="form-group col-md-4">
-    <label>Alert Quantity</label>
-    <input
-        type="number"
-        class="form-control"
-        name="alert_quantity"
-        min="0"
-        step="1"
-        onkeydown="return !['e','E','+','-'].includes(event.key)"
-        required>
-</div>
+                                <div class="form-group col-md-4">
+                                    <label>Alert Quantity</label>
+                                    <input type="number" class="form-control" name="alert_quantity" min="0" step="1"
+                                        onkeydown="return !['e','E','+','-'].includes(event.key)" required>
+                                </div>
 
                                 <div class="form-group col-md-8">
                                     <label>Product Image</label>
@@ -587,51 +761,75 @@ echo $this->endSection();
 <?=$this->endSection()?>
 <!--=============== For Opening Stock  & Product-Purchae CSS start============== -->
 
+
+
+
+
 <?php
 echo $this->section('scripts');
 ?>
 
-<!-- Plugin -->
-     <!-- // ================= Purchase ================= -->
+<!-- =====================================================
+     Purchase Plugin
+===================================================== -->
 <script src="<?= base_url('assets/js/jquery.mycart.js') ?>"></script>
 
-<!-- Global Configuration -->
+
+<!-- =====================================================
+     Global Configuration
+===================================================== -->
 <script>
 window.APP_URLS = {
 
-// for adding New Product
+    // ================= New Product =================
     categoryCreate: "<?= site_url('categories/category-create-ajax') ?>",
-        initialbrand: "<?= site_url('brands/initial-product-brand') ?>",
-        brandCreate: "<?= site_url('brands/brand-create-ajax') ?>",
-        getCategory: "<?= site_url('categories/get-category-list') ?>",
-        categoryList: "<?= site_url('get-category-list') ?>",
-        groupCreate: "<?= site_url('groups/group-create-ajax') ?>",
-        unitCreate: "<?= site_url('units/unit-create-ajax') ?>",
-        strengthCreate: "<?= site_url('ajax/strength') ?>",
-        taxCreate: "<?= site_url('tax/vatTax-create-ajax') ?>",
-    // for adding New Product
+    initialbrand: "<?= site_url('brands/initial-product-brand') ?>",
+    brandCreate: "<?= site_url('brands/brand-create-ajax') ?>",
+    getCategory: "<?= site_url('categories/get-category-list') ?>",
+    categoryList: "<?= site_url('get-category-list') ?>",
+    groupCreate: "<?= site_url('groups/group-create-ajax') ?>",
+    unitCreate: "<?= site_url('units/unit-create-ajax') ?>",
+    strengthCreate: "<?= site_url('ajax/strength') ?>",
+    taxCreate: "<?= site_url('tax/vatTax-create-ajax') ?>",
+
+    // ================= Supplier =================
+    supplierCreate: "<?= site_url('supplier/create') ?>",
 
     // ================= Purchase =================
     purchaseProduct: "<?= site_url('purchase/store') ?>"
 };
 
 
-// ================= Purchase =================
 window.APP = {
+
     data: {
-        productsList: <?= json_encode($getDefaultOpeningStock, JSON_PRETTY_PRINT) ?>
+
+        productsList:
+            <?= json_encode($getDefaultOpeningStock, JSON_PRETTY_PRINT) ?>
+
     }
 
 };
-
 </script>
 
-<!-- Application Scripts -->
- <!-- for adding New Product -->
+
+<!-- =====================================================
+     Application Scripts
+===================================================== -->
+
+<!-- New Product -->
 <script src="<?= base_url('assets/js/new-product-add.js') ?>"></script>
-<!-- for adding New Product -->
+
+
+<!-- Purchase -->
 <script src="<?= base_url('assets/js/product-purchase.js') ?>"></script>
+
+
+<!-- Supplier -->
+<script src="<?= base_url('assets/js/add-supplier-form.js') ?>"></script>
+
 
 <?php
 echo $this->endSection();
 ?>
+
