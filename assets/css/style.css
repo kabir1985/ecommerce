@@ -186,12 +186,16 @@ a {
         center/cover;
 }
 
+
+
+
 .slide-appliances {
-    background:
-        linear-gradient(90deg, #1b2d26ed, #1b2d2640),
-        url("https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?auto=format&fit=crop&w=1800&q=85")
-        center/cover;
+    background: linear-gradient( 90deg, #1b2d26ed 0%, #1b2d26a8 47%, #1b2d2630 100% ),
+        url("../images/home-appliance-slide.png")
+        center / cover no-repeat;
 }
+
+
 
 .slide-dining {
     background:
@@ -199,6 +203,34 @@ a {
         url("https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1800&q=85")
         center/cover;
 }
+
+
+/* .slide-baby-kids {
+    background:
+        linear-gradient(
+            90deg,
+            #f8f1e8 0%,
+            #f8f1e8a8 40%,
+            transparent 70%
+        ),
+        url("../images/baby-kids-banner.png")
+        center / cover no-repeat;
+} */
+
+
+.slide-baby-kids {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(248, 241, 232, 0.25) 0%,
+            rgba(248, 241, 232, 0.05) 55%,
+            transparent 100%
+        ),
+        url("../images/baby-kids-banner.png")
+        center center / cover no-repeat;
+}
+
+
 
 .hero-copy {
     max-width: 590px;
@@ -558,8 +590,8 @@ a {
     border: 1px solid #d9ded9;
     background: #fff;
     color: #59645d;
-    padding: 9px 17px;
-    border-radius: 30px;
+    padding: 5px 12px;
+    border-radius: 6px;
     cursor: pointer;
 }
 
@@ -577,7 +609,7 @@ a {
     gap: 8px;
     background: #fff;
     border: 1px solid #e1e4df;
-    border-radius: 30px;
+    border-radius: 10px;
     padding: 0 15px;
 }
 
@@ -652,7 +684,7 @@ a {
 .product-info h3 {
     font-size: 17px;
     line-height: 1.4;
-    min-height: 48px;
+   /* min-height: 48px;*/
     margin: 5px 0 13px;
     color: #29382f;
 }

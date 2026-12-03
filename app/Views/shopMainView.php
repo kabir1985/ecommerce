@@ -143,7 +143,7 @@ foreach ($categories as $category) {
 
         <!-- Slide 03: Home & Dining -->
 
-        <article class="hero-slide slide-dining"
+        <article class="hero-slide slide-baby-kids"
                  aria-hidden="true">
 
             <div class="hero-copy">
@@ -185,6 +185,11 @@ foreach ($categories as $category) {
             </div>
 
         </article>
+
+
+
+
+
 
     </div>
 

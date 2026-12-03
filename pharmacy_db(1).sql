@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 02, 2026 at 11:47 AM
+-- Generation Time: Dec 03, 2026 at 09:57 AM
 -- Server version: 8.0.30
 -- PHP Version: 8.1.10
 
@@ -74,7 +74,9 @@ INSERT INTO `customer` (`customer_id`, `customer_group_id`, `customer_name`, `ph
 (26, NULL, 'Kabir Hossian', '01913691185', 'AFtabnagar', 0, '2026-11-25 10:05:39', '2026-11-25 10:05:39'),
 (27, NULL, 'retretre', 'ertret', 'ertre', 0, '2026-11-25 10:56:26', '2026-11-25 10:56:26'),
 (28, NULL, 'Sakifur rahman', '01923654478', 'Goran', 0, '2026-11-26 05:39:03', '2026-11-26 05:39:03'),
-(29, NULL, 'adasd', 'asdsad', 'asdsad', 0, '2026-11-30 08:15:12', '2026-11-30 08:15:12');
+(29, NULL, 'adasd', 'asdsad', 'asdsad', 0, '2026-11-30 08:15:12', '2026-11-30 08:15:12'),
+(30, NULL, 'sdfsdfsdfdsfs', '012365478', 'sdfdsf', 0, '2026-12-03 07:48:24', '2026-12-03 07:48:24'),
+(31, NULL, 'Faysal ', '01913685547', 'Dhaka', 0, '2026-12-03 08:53:52', '2026-12-03 08:53:52');
 
 -- --------------------------------------------------------
 
@@ -398,14 +400,13 @@ CREATE TABLE `products` (
 
 INSERT INTO `products` (`product_id`, `product_name`, `product_category`, `product_brand`, `product_group`, `product_strength`, `product_unit`, `sku`, `barcode`, `alert_quantity`, `product_image`, `status`, `created_at`, `updated_at`) VALUES
 (7, 'Napa', 161, 60, 46, 1, 22, 'sku-napa', 'barcode-napa', 5.00, 'default-medicine.png', 'inactive', '2026-08-01 02:30:55', '2026-12-02 11:01:46'),
-(8, 'hhh', 166, 69, 58, 23, 54, '', 'sds', 3.00, 'default-medicine.png', 'inactive', '2026-08-10 02:55:56', '2026-08-11 14:11:06'),
 (9, 'sdfsdfdsf', 134, 61, 38, 2, 22, 'aaa', 'bbb', 22.00, 'default-medicine.png', 'inactive', '2026-08-11 15:46:47', '2026-08-15 08:37:00'),
-(10, 'ssdasdsadsadas', 135, 40, 38, 2, 21, 'ss', 'aaa', 2.00, 'default-medicine.png', 'inactive', '2026-08-13 14:29:15', '2026-08-15 08:37:18'),
 (11, 'ANTANIL', 134, 74, 32, 0, 20, '', '', 5.00, '1786673052_848bf9cda8de6aefe55e.webp', 'inactive', '2026-08-14 02:04:12', '2026-12-02 11:01:34'),
 (12, 'eye', 137, 76, 42, 3, 21, 'sdfsf', 'sdfdsf', 22.00, '1786764838_1c4253c2e2c9c93372d5.jpg', 'inactive', '2026-08-15 03:33:58', '2026-12-02 11:01:37'),
 (13, 'walet', 170, 77, 42, 3, 22, 'asdsad', 'sdasdsad', 2.00, '1786776968_8e8a8d60c9f43ba4f7a8.jpg', 'inactive', '2026-08-15 06:56:08', '2026-12-02 11:01:49'),
 (14, 'kitchen decor', 171, 80, 61, 6, 22, 'testst', 'sdfsdfsdfds', 5.00, '1795595936_bd802635dfa941d3ff1e.jpg', 'inactive', '2026-11-25 08:38:56', '2026-12-02 11:01:42'),
-(15, 'Baby Item', 174, 83, 64, 1, 22, 'sku-baby-item', 'test123', 10.00, '1796210476_613dbdfd668f693c7974.png', 'active', '2026-12-02 11:21:16', '2026-12-02 11:21:16');
+(15, 'Baby Item', 174, 83, 64, 1, 22, 'sku-baby-item', 'test123', 10.00, '1796210476_613dbdfd668f693c7974.png', 'active', '2026-12-02 11:21:16', '2026-12-02 11:21:16'),
+(16, 'Blender', 173, 84, 68, 4, 22, 'sdfdsfds', 'sdfdsfdsfsdf', 5.00, '1796287857_51ecfb9448bf51e353d7.jpeg', 'active', '2026-12-03 08:50:57', '2026-12-03 08:50:57');
 
 -- --------------------------------------------------------
 
@@ -427,7 +428,8 @@ CREATE TABLE `product_brand` (
 INSERT INTO `product_brand` (`brand_id`, `product_brand_name`, `created_at`, `updated_at`) VALUES
 (81, 'ADOR', '2026-12-02 05:13:33', '2026-12-02 05:13:33'),
 (82, 'SHONA BABY', '2026-12-02 05:13:56', '2026-12-02 05:13:56'),
-(83, 'KIDS CORNER', '2026-12-02 05:14:11', '2026-12-02 05:14:11');
+(83, 'KIDS CORNER', '2026-12-02 05:14:11', '2026-12-02 05:14:11'),
+(84, 'Walton', '2026-12-03 02:50:23', '2026-12-03 02:50:23');
 
 -- --------------------------------------------------------
 
@@ -486,7 +488,8 @@ INSERT INTO `product_group` (`product_group_id`, `group_name`) VALUES
 (64, 'Baby Bath & Care'),
 (65, 'Baby Bedding & Nursery'),
 (66, 'Baby Toys & Learning'),
-(67, 'Kids School & Stationery');
+(67, 'Kids School & Stationery'),
+(68, 'Blender');
 
 -- --------------------------------------------------------
 
@@ -521,11 +524,8 @@ CREATE TABLE `product_opening_stock` (
 --
 
 INSERT INTO `product_opening_stock` (`opening_stock_id`, `product_id`, `supplier_id`, `quantity`, `bonus_quantity`, `tax_type`, `tax_id`, `tax_percentage`, `purchase_price_without_vat`, `tax_amount`, `purchase_price_with_vat`, `profit_margin_percent`, `selling_unit_price`, `stock_date`, `remarks`, `created_by`, `status`, `created_at`, `updated_at`) VALUES
-(13, 7, NULL, 35.00, 0.00, 'without_tax', 11, 0.00, 2.00, 0.00, 2.00, 25.00, 2.50, '2026-08-03', 'test', 18, 'active', '2026-08-03 15:17:11', '2026-08-03 15:17:11'),
-(14, 11, NULL, 20.00, 2.00, 'without_tax', 11, 0.00, 0.90, 0.00, 0.90, 44.44, 1.30, '2026-08-14', 'tesxt', 18, 'active', '2026-08-15 00:01:25', '2026-08-15 00:01:25'),
-(15, 13, NULL, 10.00, 2.00, 'without_tax', 8, 5.00, 120.00, 6.00, 126.00, 58.73, 200.00, '2026-08-15', 'eee', 18, 'active', '2026-08-15 07:44:33', '2026-08-15 07:44:33'),
-(16, 14, 134, 100.00, 0.00, 'without_tax', 14, 0.00, 3500.00, 0.00, 3500.00, 10.00, 3850.00, '2026-11-25', '', 18, 'active', '2026-11-25 08:49:48', '2026-11-25 08:49:48'),
-(17, 15, 135, 90.00, 0.00, 'without_tax', 14, 0.00, 10.00, 0.00, 10.00, 0.00, 10.00, '2026-12-02', '', 18, 'active', '2026-12-02 11:22:29', '2026-12-02 11:22:29');
+(17, 15, 135, 90.00, 0.00, 'without_tax', 14, 0.00, 10.00, 0.00, 10.00, 0.00, 10.00, '2026-12-02', '', 18, 'active', '2026-12-02 11:22:29', '2026-12-02 11:22:29'),
+(18, 16, 135, 100.00, 0.00, 'without_tax', 11, 0.00, 300.00, 0.00, 300.00, 20.00, 360.00, '2026-12-03', '', 18, 'active', '2026-12-03 08:52:24', '2026-12-03 08:52:24');
 
 -- --------------------------------------------------------
 
@@ -824,7 +824,9 @@ INSERT INTO `sales` (`sales_id`, `sales_invoice`, `customer_id`, `sales_date`, `
 (855, 'WEB20261125100539408', 26, '2026-11-25 04:05:39', 'Cash', 0.00, 0.00, 0.00, 20.00, 0.00, 'Due', NULL, 'NO_RETURN', '2026-11-25 10:05:39', '2026-11-25 10:05:39'),
 (856, 'WEB20261125105626165', 27, '2026-11-25 04:56:26', 'Cash', 0.00, 0.00, 0.00, 19578.90, 0.00, 'Due', NULL, 'NO_RETURN', '2026-11-25 10:56:26', '2026-11-25 10:56:26'),
 (857, 'WEB20261126053903380', 28, '2026-11-25 23:39:03', 'Cash', 0.00, 0.00, 0.00, 3873.80, 0.00, 'Due', NULL, 'NO_RETURN', '2026-11-26 05:39:03', '2026-11-26 05:39:03'),
-(858, 'WEB20261130081512802', 29, '2026-11-30 02:15:12', 'Cash', 0.00, 0.00, 0.00, 7705.00, 0.00, 'Due', NULL, 'NO_RETURN', '2026-11-30 08:15:12', '2026-11-30 08:15:12');
+(858, 'WEB20261130081512802', 29, '2026-11-30 02:15:12', 'Cash', 0.00, 0.00, 0.00, 7705.00, 0.00, 'Due', NULL, 'NO_RETURN', '2026-11-30 08:15:12', '2026-11-30 08:15:12'),
+(859, 'WEB20261203074824857', 30, '2026-12-03 01:48:24', 'Cash', 0.00, 0.00, 0.00, 30.00, 0.00, 'Due', NULL, 'NO_RETURN', '2026-12-03 07:48:24', '2026-12-03 07:48:24'),
+(860, 'WEB20261203085352199', 31, '2026-12-03 02:53:52', 'Cash', 0.00, 0.00, 0.00, 720.00, 0.00, 'Due', NULL, 'NO_RETURN', '2026-12-03 08:53:52', '2026-12-03 08:53:52');
 
 -- --------------------------------------------------------
 
@@ -909,7 +911,9 @@ INSERT INTO `sales_details` (`sales_details_id`, `sales_id`, `product_id`, `prod
 (1322, 857, 12, 1.00, 0.00, 20.00, 20.00, 0.00, '2026-11-26 05:39:03', '2026-11-26 05:39:03'),
 (1323, 857, 14, 1.00, 0.00, 3850.00, 3850.00, 0.00, '2026-11-26 05:39:03', '2026-11-26 05:39:03'),
 (1324, 858, 7, 2.00, 0.00, 2.50, 5.00, 0.00, '2026-11-30 08:15:12', '2026-11-30 08:15:12'),
-(1325, 858, 14, 2.00, 0.00, 3850.00, 7700.00, 0.00, '2026-11-30 08:15:12', '2026-11-30 08:15:12');
+(1325, 858, 14, 2.00, 0.00, 3850.00, 7700.00, 0.00, '2026-11-30 08:15:12', '2026-11-30 08:15:12'),
+(1326, 859, 15, 3.00, 0.00, 10.00, 30.00, 0.00, '2026-12-03 07:48:24', '2026-12-03 07:48:24'),
+(1327, 860, 16, 2.00, 0.00, 360.00, 720.00, 0.00, '2026-12-03 08:53:52', '2026-12-03 08:53:52');
 
 -- --------------------------------------------------------
 
@@ -1052,7 +1056,8 @@ INSERT INTO `stock_ledger` (`stock_ledger_id`, `product_id`, `transaction_type`,
 (80, 14, 'OPENING', 16, 100.00, 0.00, 100.00, 3500.00, '2026-11-25 00:00:00', 'Opening Stock', 18),
 (81, 14, 'SALE', 851, 0.00, 3.00, 97.00, 3500.00, '2026-11-25 09:06:54', 'Sales Invoice : INV263291256C', 18),
 (82, 14, 'SALE', 852, 0.00, 1.00, 96.00, 3500.00, '2026-11-25 09:13:57', 'Sales Invoice : INV26329A8000', 18),
-(83, 15, 'OPENING', 17, 90.00, 0.00, 90.00, 10.00, '2026-12-02 00:00:00', 'Opening Stock', 18);
+(83, 15, 'OPENING', 17, 90.00, 0.00, 90.00, 10.00, '2026-12-02 00:00:00', 'Opening Stock', 18),
+(84, 16, 'OPENING', 18, 100.00, 0.00, 100.00, 300.00, '2026-12-03 00:00:00', 'Opening Stock', 18);
 
 -- --------------------------------------------------------
 
@@ -1425,7 +1430,7 @@ ALTER TABLE `currency`
 -- AUTO_INCREMENT for table `customer`
 --
 ALTER TABLE `customer`
-  MODIFY `customer_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
+  MODIFY `customer_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
 
 --
 -- AUTO_INCREMENT for table `customer_due`
@@ -1491,13 +1496,13 @@ ALTER TABLE `organizations`
 -- AUTO_INCREMENT for table `products`
 --
 ALTER TABLE `products`
-  MODIFY `product_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `product_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
 
 --
 -- AUTO_INCREMENT for table `product_brand`
 --
 ALTER TABLE `product_brand`
-  MODIFY `brand_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=84;
+  MODIFY `brand_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=85;
 
 --
 -- AUTO_INCREMENT for table `product_category`
@@ -1515,13 +1520,13 @@ ALTER TABLE `product_description`
 -- AUTO_INCREMENT for table `product_group`
 --
 ALTER TABLE `product_group`
-  MODIFY `product_group_id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=68;
+  MODIFY `product_group_id` bigint NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=69;
 
 --
 -- AUTO_INCREMENT for table `product_opening_stock`
 --
 ALTER TABLE `product_opening_stock`
-  MODIFY `opening_stock_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+  MODIFY `opening_stock_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
 -- AUTO_INCREMENT for table `product_purchase`
@@ -1569,13 +1574,13 @@ ALTER TABLE `return_sales_details`
 -- AUTO_INCREMENT for table `sales`
 --
 ALTER TABLE `sales`
-  MODIFY `sales_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=859;
+  MODIFY `sales_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=861;
 
 --
 -- AUTO_INCREMENT for table `sales_details`
 --
 ALTER TABLE `sales_details`
-  MODIFY `sales_details_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1326;
+  MODIFY `sales_details_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1328;
 
 --
 -- AUTO_INCREMENT for table `stock_adjustment`
@@ -1593,7 +1598,7 @@ ALTER TABLE `stock_adjustment_details`
 -- AUTO_INCREMENT for table `stock_ledger`
 --
 ALTER TABLE `stock_ledger`
-  MODIFY `stock_ledger_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=84;
+  MODIFY `stock_ledger_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=85;
 
 --
 -- AUTO_INCREMENT for table `supplier`
