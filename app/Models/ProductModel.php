@@ -394,6 +394,9 @@ public function getProducts($category = null)
         ->get()
         ->getResultArray();
 }
+
+
+
 public function getProductList()
 {
     $builder = $this->db->table('products pr');

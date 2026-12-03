@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Shop kitchenware and home appliances at ghorsaji.com">
+  <meta name="description" content="ঘরসাজি - আপনার ঘরের প্রতিদিনের প্রয়োজনীয় Kitchenware, Home Appliances, Baby & Kids, Electronics এবং Lifestyle Products কিনুন সাশ্রয়ী মূল্যে।">
   <title> ঘরসাজি | আপনার ঘর, আপনার পছন্দ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,12 +25,50 @@
     <?= $this->renderSection('content') ?>
   </main>
 
-
-
-
-
   
-<footer id="footer"><div class="footer-main"><a class="brand footer-brand" href="#home"><span class="brand-mark">H</span><span>home<span class="brand-accent">kitchen</span><small>THE ART OF EVERYDAY LIVING</small></span></a><p>Thoughtful essentials for a home<br>you love spending time in.</p><div class="footer-links"><a href="#products">Shop</a><a href="#categories">Categories</a><a href="#about">Our story</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> HomeKitchen. All rights reserved.</span><span>Designed for everyday living.</span></div></footer>
+
+<!-- <footer id="footer"><div class="footer-main"><a class="brand footer-brand" href="#home"><span class="brand-mark">H</span><span>home<span class="brand-accent">kitchen</span><small>THE ART OF EVERYDAY LIVING</small></span></a><p>Thoughtful essentials for a home<br>you love spending time in.</p><div class="footer-links"><a href="#products">Shop</a><a href="#categories">Categories</a><a href="#about">Our story</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> HomeKitchen. All rights reserved.</span><span>Designed for everyday living.</span></div></footer> -->
+
+
+<footer id="footer">
+  <div class="footer-main">
+
+    <a class="brand footer-brand" href="<?= base_url('/') ?>">
+      <span class="brand-mark">
+        <img src="<?= base_url('assets/images/logo.png') ?>" alt="GHOR SAJI">
+      </span>
+
+      <span>
+        ঘর<span class="brand-accent">সাজি</span>
+        <small>আপনার ঘর, আপনার পছন্দ</small>
+      </span>
+    </a>
+
+    <p>
+      আপনার প্রতিদিনের ঘরের প্রয়োজনীয় পণ্য।
+      <br>
+      মানসম্মত পণ্য, সাশ্রয়ী মূল্য ও বিশ্বস্ত সেবা।
+    </p>
+
+    <div class="footer-links">
+      <a href="#products">শপ</a>
+      <a href="#categories">ক্যাটাগরি</a>
+      <a href="#about">আমাদের সম্পর্কে</a>
+      <a href="#footer">যোগাযোগ</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>
+      © <span id="year"></span> GHOR SAJI.
+      All rights reserved.
+    </span>
+    <span>আপনার ঘর, আপনার পছন্দ।</span>
+  </div>
+</footer>
+
+
 
 <div class="drawer-backdrop" id="drawer-backdrop"></div>
 <aside class="cart-drawer" id="cart-drawer" aria-label="Shopping cart" aria-hidden="true">
@@ -64,10 +102,13 @@
 <script src="<?php echo base_url('assets/js/jquery-3.3.1.min.js') ?>"></script>
 
 <script>
-  const ONLINE_ORDER_URL = "<?= site_url('online-order/place') ?>";
-  const ONLINE_ORDER_SUCCESS_URL = "<?= site_url('online-order/success') ?>";
+    window.ONLINE_ORDER_URL = "<?= site_url('online-order/place') ?>";
+    window.ONLINE_ORDER_SUCCESS_URL = "<?= site_url('online-order/success') ?>";
 </script>
+
 <script src="<?= base_url('assets/js/app.js') ?>"></script>
+
+
 
 <script>
 document.addEventListener('click', function(e) {
