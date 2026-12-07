@@ -15,19 +15,19 @@ $products   = $productList ?? [];
 $categoryLabels = [
     'Kitchen & Dining'          => 'PREPARE & SERVE',
     'Home Appliances'           => 'SMART LIVING',
-    'Baby & Kids'                => 'LITTLE JOYS',
-    'Home Decor & Living'        => 'LOVE YOUR HOME',
-    'Beauty & Personal Care'     => 'BEAUTY & CARE',
-    'Stationery & Lifestyle'     => 'LIFESTYLE & MORE',
+    'Baby & Kids'               => 'LITTLE JOYS',
+    'Home Decor & Living'       => 'LOVE YOUR HOME',
+    'Beauty & Personal Care'    => 'BEAUTY & CARE',
+    'Stationery & Lifestyle'    => 'LIFESTYLE & MORE',
 ];
 
 $categoryClasses = [
     'Kitchen & Dining'          => 'category-kitchen',
     'Home Appliances'           => 'category-appliance',
-    'Baby & Kids'                => 'category-baby',
-    'Home Decor & Living'        => 'category-home_living',
-    'Beauty & Personal Care'     => 'category-beauty',
-    'Stationery & Lifestyle'     => 'category-stationery',
+    'Baby & Kids'               => 'category-baby',
+    'Home Decor & Living'       => 'category-home_living',
+    'Beauty & Personal Care'    => 'category-beauty',
+    'Stationery & Lifestyle'    => 'category-stationery',
 ];
 
 $categoryIds = [];
@@ -186,11 +186,6 @@ foreach ($categories as $category) {
 
         </article>
 
-
-
-
-
-
     </div>
 
 
@@ -291,13 +286,7 @@ foreach ($categories as $category) {
     <div class="section-top">
 
         <div>
-
-            <!-- <span class="eyebrow">
-                FIND YOUR FAVOURITES
-            </span> -->
-
             <h2>পছন্দের ক্যাটাগরি</h2>
-
         </div>
 
         <p>
@@ -414,7 +403,6 @@ foreach ($categories as $category) {
 
         <div class="product-toolbar">
 
-
             <!-- Category Filters -->
 
             <div class="filter-pills" id="filter-pills">
@@ -492,6 +480,8 @@ foreach ($categories as $category) {
 
                     $productName = $row['product_name'];
 
+                    $productSlug = trim($row['product_slug'] ?? '');
+
                     $categoryId = $row['product_category'];
 
                     $categoryName = trim(
@@ -510,11 +500,11 @@ foreach ($categories as $category) {
                         : base_url('assets/images/product-placeholder.svg');
 
 
-                    // Product details URL
+                    // Product details URL using slug
 
-                    $productDetailUrl = site_url(
-                        'shop/product/' . $productId
-                    );
+                    $productDetailUrl = !empty($productSlug)
+                        ? site_url('shop/' . rawurlencode($productSlug))
+                        : '';
 
                     ?>
 
@@ -541,7 +531,11 @@ foreach ($categories as $category) {
 
                         <div class="product-image-wrap">
 
-                            <a href="<?= esc($productDetailUrl, 'attr') ?>">
+                            <?php if (!empty($productDetailUrl)): ?>
+
+                                <a href="<?= esc($productDetailUrl, 'attr') ?>">
+
+                            <?php endif; ?>
 
                                 <img class="product-image"
                                      src="<?= esc($productImage, 'attr') ?>"
@@ -549,7 +543,11 @@ foreach ($categories as $category) {
                                      loading="lazy"
                                      onerror="this.onerror=null;this.src='<?= esc(base_url('assets/images/product-placeholder.svg'), 'attr') ?>';">
 
-                            </a>
+                            <?php if (!empty($productDetailUrl)): ?>
+
+                                </a>
+
+                            <?php endif; ?>
 
                             <span class="stock-label">
                                 স্টকে আছে
@@ -569,9 +567,17 @@ foreach ($categories as $category) {
 
                             <h3>
 
-                                <a href="<?= esc($productDetailUrl, 'attr') ?>">
+                                <?php if (!empty($productDetailUrl)): ?>
+
+                                    <a href="<?= esc($productDetailUrl, 'attr') ?>">
+                                        <?= esc($productName) ?>
+                                    </a>
+
+                                <?php else: ?>
+
                                     <?= esc($productName) ?>
-                                </a>
+
+                                <?php endif; ?>
 
                             </h3>
 
@@ -618,9 +624,7 @@ foreach ($categories as $category) {
             <?php if (!$hasProducts): ?>
 
                 <div class="no-products">
-
                     এখনো কোনো পণ্য পাওয়া যায়নি।
-
                 </div>
 
             <?php endif; ?>
@@ -686,19 +690,14 @@ document.addEventListener('DOMContentLoaded', function () {
     ====================================== */
 
     const slides = document.querySelectorAll('.hero-slide');
-
     const dots = document.querySelectorAll('.hero-dot');
 
     const prevButton = document.getElementById('hero-prev');
-
     const nextButton = document.getElementById('hero-next');
-
     const pauseButton = document.getElementById('hero-pause');
 
     let currentSlide = 0;
-
     let slideInterval = null;
-
     let isPaused = false;
 
 
@@ -718,7 +717,6 @@ document.addEventListener('DOMContentLoaded', function () {
             );
 
         });
-
 
         dots.forEach(function (dot, i) {
 
@@ -751,7 +749,6 @@ document.addEventListener('DOMContentLoaded', function () {
         prevButton.addEventListener('click', function () {
 
             showSlide(currentSlide - 1);
-
             startSlider();
 
         });
@@ -764,7 +761,6 @@ document.addEventListener('DOMContentLoaded', function () {
         nextButton.addEventListener('click', function () {
 
             showSlide(currentSlide + 1);
-
             startSlider();
 
         });
@@ -777,7 +773,6 @@ document.addEventListener('DOMContentLoaded', function () {
         dot.addEventListener('click', function () {
 
             showSlide(Number(dot.dataset.slide));
-
             startSlider();
 
         });
@@ -806,7 +801,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
     showSlide(0);
-
     startSlider();
 
 
@@ -868,9 +862,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
         if (noResults) {
-
             noResults.hidden = visibleCount !== 0;
-
         }
 
     }
@@ -880,7 +872,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
         activeCategory = String(categoryId || 'all');
 
-
         filterButtons.forEach(function (button) {
 
             button.classList.toggle(
@@ -889,7 +880,6 @@ document.addEventListener('DOMContentLoaded', function () {
             );
 
         });
-
 
         filterProducts();
 
@@ -1031,7 +1021,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
     }
-
 
 });
 </script>

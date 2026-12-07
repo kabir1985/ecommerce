@@ -191,10 +191,11 @@ $(function () {
               <div class="cart-row"
                    data-id="${escapeHtml(product.id)}">
 
-                  <img
-                      src="${escapeHtml(product.image)}"
-                      alt="${escapeHtml(product.name)}"
-                  >
+                   <img
+                   src="${escapeHtml(product.image || '')}"
+                   alt="${escapeHtml(product.name)}"
+                   onerror="this.onerror=null;this.src='<?= base_url('assets/images/product-placeholder.svg') ?>';"
+               >
 
                   <div class="cart-product-info">
 
@@ -358,90 +359,99 @@ $(function () {
 
   function addProduct(card) {
 
-      if (!card) return;
+    if (!card) return;
 
-      const $card = $(card);
+    const $card = $(card);
 
-      const id = String(
-          $card.attr("data-id") || ""
-      );
+    const id = String(
+        $card.attr("data-id") || ""
+    );
 
-      const stock = Number(
-          $card.attr("data-stock")
-      ) || 0;
+    const stock = Number(
+        $card.attr("data-stock")
+    ) || 0;
 
-      const name = String(
-          $card.attr("data-name") || ""
-      );
+    const name = String(
+        $card.attr("data-name") || ""
+    );
 
-      const price = Number(
-          $card.attr("data-price")
-      ) || 0;
+    const price = Number(
+        $card.attr("data-price")
+    ) || 0;
 
-      const image =
-          $card.find(".product-image").attr("src") || "";
+    // Get image from data-image first.
+    // Fallback to homepage product image.
+    // Then fallback to product details main image.
+    const image =
+        $card.attr("data-image") ||
+        $card.find(".product-image").attr("src") ||
+        $card.find("#mainProductImage").attr("src") ||
+        "";
 
+    if (!id || stock < 1) {
 
-      if (!id || stock < 1) {
+        showToast("এই পণ্যটি বর্তমানে স্টকে নেই।");
 
-          showToast("এই পণ্যটি বর্তমানে স্টকে নেই।");
+        return;
+    }
 
-          return;
+    if (!cart[id]) {
 
-      }
+        cart[id] = {
 
+            id: id,
 
-      if (!cart[id]) {
+            name: name,
 
-          cart[id] = {
+            price: price,
 
-              id: id,
+            image: image,
 
-              name: name,
+            qty: 0,
 
-              price: price,
+            stock: stock
 
-              image: image,
+        };
 
-              qty: 0,
+    } else {
 
-              stock: stock
+        cart[id].stock = stock;
 
-          };
+        cart[id].price = price;
 
-      } else {
+        cart[id].name = name;
 
-          cart[id].stock = stock;
+        // Update image if a valid image is available
+        if (image) {
+            cart[id].image = image;
+        }
 
-          cart[id].price = price;
+    }
 
-          cart[id].name = name;
+    if (cart[id].qty >= stock) {
 
-          cart[id].image = image;
+        showToast("স্টকের চেয়ে বেশি পণ্য যোগ করা যাবে না।");
 
-      }
+        return;
+    }
 
+    cart[id].qty++;
 
-      if (cart[id].qty >= stock) {
+    // Flying image animation
+    const animationImage =
+        $card.find(".product-image")[0] ||
+        $card.find("#mainProductImage")[0];
 
-          showToast("স্টকের চেয়ে বেশি পণ্য যোগ করা যাবে না।");
+    if (animationImage) {
+        animateToCart(animationImage);
+    }
 
-          return;
+    renderCart();
 
-      }
+    showToast("পণ্যটি কার্টে যোগ হয়েছে!");
 
+}
 
-      cart[id].qty++;
-
-      animateToCart(
-          $card.find(".product-image")[0]
-      );
-
-      renderCart();
-
-      showToast("পণ্যটি কার্টে যোগ হয়েছে!");
-
-  }
 
 
   // Add to Cart Button

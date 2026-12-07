@@ -2,10 +2,10 @@
 
 namespace App\Controllers;
 
-use App\Models\ProductModel;
 use App\Models\ProductBrandModel;
 use App\Models\ProductCategoryModel;
 use App\Models\ProductGroupModel;
+use App\Models\ProductModel;
 use App\Models\ProductStrengthModel;
 use App\Models\ProductUnitModel;
 use App\Models\TaxModel;
@@ -51,282 +51,448 @@ class ProductController extends BaseController
 
     //--------------------------------------------------------------------
 
-public function create()
-{
-    helper(['form', 'url']);
+    public function create()
+    {
+        helper(['form', 'url']);
 
-    $this->db->transBegin();
+        $this->db->transBegin();
 
-    try {
+        $uploadedFilePaths = [];
 
-        // =====================================================
-        // Product Image Upload
-        // =====================================================
+        try {
 
-        $productImage = 'default-medicine.png';
+            // =====================================================
+            // Get Form Data
+            // =====================================================
 
-        $file = $this->request->getFile('file');
+            $productName = trim((string) $this->request->getPost('product_name'));
+            $productCategory = (int) $this->request->getPost('product_category');
+            $productBrand = (int) $this->request->getPost('product_brand');
+            $productGroup = (int) $this->request->getPost('product_group');
+            $productStrength = (int) $this->request->getPost('strength');
+            $productUnit = (int) $this->request->getPost('product_unit');
 
-        if ($file && $file->isValid() && !$file->hasMoved()) {
+            $sku = trim((string) $this->request->getPost('sku'));
+            $barcode = trim((string) $this->request->getPost('barcode'));
 
-            $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
+            $alertQuantity = (float) ($this->request->getPost('alert_quantity') ?? 0);
 
-            if (in_array(strtolower($file->getExtension()), $allowedExtensions)) {
+            // =====================================================
+            // Required Field Validation
+            // =====================================================
 
-                $productImage = $file->getRandomName();
+            if (
+                $productName === '' ||
+                $productCategory <= 0 ||
+                $productBrand <= 0 ||
+                $productGroup <= 0 ||
+                $productStrength <= 0 ||
+                $productUnit <= 0 ||
+                $barcode === ''
+            ) {
+                $this->db->transRollback();
 
-                $file->move(ROOTPATH . 'public/uploads/', $productImage);
+                echo "0";
+                return;
             }
-        }
 
-        // =====================================================
-        // Get Form Data
-        // =====================================================
+            // =====================================================
+            // Duplicate Barcode Check
+            // =====================================================
 
-        $productName     = trim($this->request->getPost('product_name'));
-        $productCategory = (int) $this->request->getPost('product_category');
-        $productBrand    = (int) $this->request->getPost('product_brand');
-        $productGroup    = (int) $this->request->getPost('product_group');
-        $productStrength = (int) $this->request->getPost('strength');
-        $productUnit     = (int) $this->request->getPost('product_unit');
-
-        $sku             = trim($this->request->getPost('sku'));
-        $barcode         = trim($this->request->getPost('barcode'));
-
-        $alertQuantity   = (float) ($this->request->getPost('alert_quantity') ?? 0);
-
-        // =====================================================
-        // Validation
-        // =====================================================
-
-        if (
-            empty($productName) ||
-            empty($productCategory) ||
-            empty($productBrand) ||
-            empty($productGroup) ||
-            empty($productStrength) ||
-            empty($productUnit) ||
-            empty($barcode)
-        ) {
-
-            $this->db->transRollback();
-
-            echo "0";
-
-            return;
-        }
-
-        // =====================================================
-        // Duplicate Barcode Check
-        // =====================================================
-
-        $barcodeExists = $this->productModelObject
-            ->where('barcode', $barcode)
-            ->countAllResults();
-
-        if ($barcodeExists > 0) {
-
-            $this->db->transRollback();
-
-            echo "2"; // Barcode already exists
-
-            return;
-        }
-
-        // =====================================================
-        // Duplicate SKU Check
-        // =====================================================
-
-        if (!empty($sku)) {
-
-            $skuExists = $this->productModelObject
-                ->where('sku', $sku)
+            $barcodeExists = $this->productModelObject
+                ->where('barcode', $barcode)
                 ->countAllResults();
 
-            if ($skuExists > 0) {
+            if ($barcodeExists > 0) {
 
                 $this->db->transRollback();
 
-                echo "3"; // SKU already exists
-
+                echo "2";
                 return;
             }
-        }
 
-        // =====================================================
-        // Prepare Data
-        // =====================================================
+            // =====================================================
+            // Duplicate SKU Check
+            // =====================================================
 
-        $data = [
+            if ($sku !== '') {
 
-            'product_name'     => $productName,
-            'product_category' => $productCategory,
-            'product_brand'    => $productBrand,
-            'product_group'    => $productGroup,
-            'product_strength' => $productStrength,
-            'product_unit'     => $productUnit,
+                $skuExists = $this->productModelObject
+                    ->where('sku', $sku)
+                    ->countAllResults();
 
-            'sku'              => $sku,
-            'barcode'          => $barcode,
+                if ($skuExists > 0) {
 
-            'alert_quantity'   => $alertQuantity,
+                    $this->db->transRollback();
 
-            'product_image'    => $productImage,
-        ];
+                    echo "3";
+                    return;
+                }
+            }
 
-        // =====================================================
-        // Insert Product
-        // =====================================================
+            // =====================================================
+            // Collect Multiple Images
+            // =====================================================
 
-        $productId = $this->productModelObject->insert($data);
+            $images = $this->request->getFileMultiple('product_images');
 
-        if (!$productId) {
-            throw new \Exception('Product insert failed.');
-        }
+            if (!is_array($images)) {
+                $images = [];
+            }
 
-        // =====================================================
-        // Commit
-        // =====================================================
+            // Remove empty file inputs
+            $images = array_values(array_filter($images, function ($file) {
+                return $file && $file->getError() !== UPLOAD_ERR_NO_FILE;
+            }));
 
-        $this->db->transCommit();
+            // =====================================================
+            // Backward Compatibility: Old Single Image Input
+            // =====================================================
 
-        echo "1";
+            if (empty($images)) {
 
-    } catch (\Throwable $e) {
+                $oldFile = $this->request->getFile('file');
 
-        $this->db->transRollback();
+                if (
+                    $oldFile &&
+                    $oldFile->getError() !== UPLOAD_ERR_NO_FILE
+                ) {
+                    $images[] = $oldFile;
+                }
+            }
 
-        log_message(
-            'error',
-            '[ProductController::create] ' . $e->getMessage()
-        );
+            // =====================================================
+            // Validate Images Before Moving
+            // =====================================================
 
-        echo "0";
+            $allowedExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
+
+            foreach ($images as $image) {
+
+                if (!$image->isValid() || $image->hasMoved()) {
+                    throw new \Exception('Invalid image upload.');
+                }
+
+                $extension = strtolower($image->getExtension());
+
+                if (!in_array($extension, $allowedExtensions, true)) {
+                    throw new \Exception('Unsupported image format.');
+                }
+            }
+
+            // =====================================================
+            // Upload Directory
+            // =====================================================
+
+            $uploadPath = ROOTPATH . 'public/uploads/';
+
+            if (!is_dir($uploadPath)) {
+
+                if (!mkdir($uploadPath, 0755, true) && !is_dir($uploadPath)) {
+                    throw new \Exception('Upload directory could not be created.');
+                }
+            }
+
+            if (!is_writable($uploadPath)) {
+                throw new \Exception('Upload directory is not writable.');
+            }
+
+            // =====================================================
+            // Upload Images
+            // =====================================================
+
+            $savedImages = [];
+
+            foreach ($images as $index => $image) {
+
+                $imageName = $image->getRandomName();
+
+                if (!$image->move($uploadPath, $imageName)) {
+                    throw new \Exception('Image upload failed.');
+                }
+
+                $uploadedFilePaths[] = $uploadPath . $imageName;
+
+                $savedImages[] = [
+                    'image_name' => $imageName,
+                    'is_primary' => ($index === 0) ? 1 : 0,
+                    'sort_order' => $index + 1,
+                ];
+            }
+
+            // =====================================================
+            // Primary Image for Legacy products Table
+            // =====================================================
+
+            $productImage = !empty($savedImages)
+            ? $savedImages[0]['image_name']
+            : 'default-medicine.png';
+
+            // =====================================================
+            // Prepare Product Data
+            // =====================================================
+
+            $data = [
+
+                'product_name' => $productName,
+                'product_category' => $productCategory,
+                'product_brand' => $productBrand,
+                'product_group' => $productGroup,
+                'product_strength' => $productStrength,
+                'product_unit' => $productUnit,
+
+                'sku' => $sku,
+                'barcode' => $barcode,
+
+                'alert_quantity' => $alertQuantity,
+
+                'product_image' => $productImage,
+            ];
+
+            $data['product_slug'] = $this->productModelObject->generateProductSlug($data['product_name']);
+
+            // =====================================================
+            // Insert Product
+            // =====================================================
+
+            $productId = $this->productModelObject->insert($data);
+
+            if (!$productId) {
+                throw new \Exception('Product insert failed.');
+            }
+
+// =====================================================
+// Save Product Specifications
+// =====================================================
+
+$specificationNames = $this->request->getPost('specification_name') ?? [];
+
+$specificationValues = $this->request->getPost('specification_value') ?? [];
+
+$specificationData = [];
+
+foreach ($specificationNames as $index => $name) {
+
+    $name = trim((string) $name);
+
+    $value = trim((string) ($specificationValues[$index] ?? ''));
+
+    // Skip completely empty rows
+    if ($name === '' && $value === '') {
+        continue;
     }
+
+    // Both fields are required when a specification is provided
+    if ($name === '' || $value === '') {
+        throw new \Exception(
+            'Specification name and value are both required.'
+        );
+    }
+
+    $specificationData[] = [
+        'product_id'          => $productId,
+        'specification_name'  => $name,
+        'specification_value' => $value,
+        'sort_order'          => count($specificationData) + 1
+    ];
 }
 
-public function update()
-{
-    try {
+// Insert all specifications
+if (!empty($specificationData)) {
 
-        $id = (int) $this->request->getPost('product_id');
+    $result = $this->db
+        ->table('product_specifications')
+        ->insertBatch($specificationData);
 
-        if ($id <= 0) {
+    if ($result === false) {
+        throw new \Exception('Product specification insert failed.');
+    }
+}
+            // =====================================================
+            // Insert Multiple Images into product_images
+            // =====================================================
+
+            if (!empty($savedImages)) {
+
+                foreach ($savedImages as $imageData) {
+
+                    $insertImage = [
+                        'product_id' => $productId,
+                        'image_name' => $imageData['image_name'],
+                        'is_primary' => $imageData['is_primary'],
+                        'sort_order' => $imageData['sort_order'],
+                    ];
+
+                    $result = $this->db
+                        ->table('product_images')
+                        ->insert($insertImage);
+
+                    if (!$result) {
+                        throw new \Exception('Product image database insert failed.');
+                    }
+                }
+            }
+
+            // =====================================================
+            // Check Transaction Status
+            // =====================================================
+
+            if (!$this->db->transStatus()) {
+                throw new \Exception('Database transaction failed.');
+            }
+
+            // =====================================================
+            // Commit
+            // =====================================================
+
+            $this->db->transCommit();
+
+            echo "1";
+
+        } catch (\Throwable $e) {
+
+            // Rollback database
+            $this->db->transRollback();
+
+            // Remove uploaded files if database operation fails
+            foreach ($uploadedFilePaths as $filePath) {
+
+                if (is_file($filePath)) {
+                    @unlink($filePath);
+                }
+            }
+
+            log_message(
+                'error',
+                '[ProductController::create] ' . $e->getMessage()
+            );
+
             echo "0";
-            return;
         }
+    }
 
-        $barcode = trim($this->request->getPost('barcode'));
-        $sku     = trim($this->request->getPost('sku'));
+    public function update()
+    {
+        try {
 
-        // ===========================================
-        // Duplicate Barcode Check
-        // ===========================================
+            $id = (int) $this->request->getPost('product_id');
 
-        $barcodeExists = $this->productModelObject
-            ->where('barcode', $barcode)
-            ->where('product_id !=', $id)
-            ->countAllResults();
+            if ($id <= 0) {
+                echo "0";
+                return;
+            }
 
-        if ($barcodeExists > 0) {
-            echo "2"; // Barcode already exists
-            return;
-        }
+            $barcode = trim($this->request->getPost('barcode'));
+            $sku = trim($this->request->getPost('sku'));
 
-        // ===========================================
-        // Duplicate SKU Check
-        // ===========================================
+            // ===========================================
+            // Duplicate Barcode Check
+            // ===========================================
 
-        if (!empty($sku)) {
-
-            $skuExists = $this->productModelObject
-                ->where('sku', $sku)
+            $barcodeExists = $this->productModelObject
+                ->where('barcode', $barcode)
                 ->where('product_id !=', $id)
                 ->countAllResults();
 
-            if ($skuExists > 0) {
-                echo "3"; // SKU already exists
+            if ($barcodeExists > 0) {
+                echo "2"; // Barcode already exists
                 return;
             }
+
+            // ===========================================
+            // Duplicate SKU Check
+            // ===========================================
+
+            if (!empty($sku)) {
+
+                $skuExists = $this->productModelObject
+                    ->where('sku', $sku)
+                    ->where('product_id !=', $id)
+                    ->countAllResults();
+
+                if ($skuExists > 0) {
+                    echo "3"; // SKU already exists
+                    return;
+                }
+            }
+
+            // ===========================================
+            // Prepare Data
+            // ===========================================
+
+            $data = [
+
+                'product_name' => trim($this->request->getPost('product_name')),
+                'product_category' => (int) $this->request->getPost('product_category'),
+                'product_brand' => (int) $this->request->getPost('product_brand'),
+                'product_group' => (int) $this->request->getPost('product_group'),
+                'product_strength' => (int) $this->request->getPost('product_strength'),
+                'product_unit' => (int) $this->request->getPost('product_unit'),
+
+                'sku' => $sku,
+                'barcode' => $barcode,
+
+                'alert_quantity' => (float) ($this->request->getPost('alert_quantity') ?? 0),
+
+            ];
+
+            $updated = $this->productModelObject->update($id, $data);
+
+            echo $updated ? "1" : "0";
+
+        } catch (\Throwable $e) {
+
+            log_message(
+                'error',
+                '[ProductController::update] ' . $e->getMessage()
+            );
+
+            echo "0";
         }
-
-        // ===========================================
-        // Prepare Data
-        // ===========================================
-
-        $data = [
-
-            'product_name'     => trim($this->request->getPost('product_name')),
-            'product_category' => (int) $this->request->getPost('product_category'),
-            'product_brand'    => (int) $this->request->getPost('product_brand'),
-            'product_group'    => (int) $this->request->getPost('product_group'),
-            'product_strength' => (int) $this->request->getPost('product_strength'),
-            'product_unit'     => (int) $this->request->getPost('product_unit'),
-
-            'sku'              => $sku,
-            'barcode'          => $barcode,
-
-            'alert_quantity'   => (float) ($this->request->getPost('alert_quantity') ?? 0),
-
-        ];
-
-        $updated = $this->productModelObject->update($id, $data);
-
-        echo $updated ? "1" : "0";
-
-    } catch (\Throwable $e) {
-
-        log_message(
-            'error',
-            '[ProductController::update] ' . $e->getMessage()
-        );
-
-        echo "0";
     }
-}
-public function delete()
-{
-    try {
+    public function delete()
+    {
+        try {
 
-        $productId = (int) $this->request->getPost('delete_id');
+            $productId = (int) $this->request->getPost('delete_id');
 
-        if ($productId <= 0) {
-            session()->setFlashdata('msg', 'Invalid product.');
-            return redirect()->to(site_url('products'));
-        }
+            if ($productId <= 0) {
+                session()->setFlashdata('msg', 'Invalid product.');
+                return redirect()->to(site_url('products'));
+            }
 
-        $updated = $this->productModelObject->update($productId, [
-            'status' => 'inactive'
-        ]);
+            $updated = $this->productModelObject->update($productId, [
+                'status' => 'inactive',
+            ]);
 
-        if ($updated) {
+            if ($updated) {
+                session()->setFlashdata(
+                    'msg',
+                    'Product deactivated successfully.'
+                );
+            } else {
+                session()->setFlashdata(
+                    'msg',
+                    'Failed to deactivate product.'
+                );
+            }
+
+        } catch (\Throwable $e) {
+
+            log_message(
+                'error',
+                '[ProductController::delete] ' . $e->getMessage()
+            );
+
             session()->setFlashdata(
                 'msg',
-                'Product deactivated successfully.'
-            );
-        } else {
-            session()->setFlashdata(
-                'msg',
-                'Failed to deactivate product.'
+                'Something went wrong.'
             );
         }
 
-    } catch (\Throwable $e) {
-
-        log_message(
-            'error',
-            '[ProductController::delete] ' . $e->getMessage()
-        );
-
-        session()->setFlashdata(
-            'msg',
-            'Something went wrong.'
-        );
+        return redirect()->to(site_url('products'));
     }
-
-    return redirect()->to(site_url('products'));
-}
-
 
 // public function importCsv()
 // {
@@ -814,9 +980,6 @@ public function delete()
 //     return redirect()->back()
 //         ->with('success', $message);
 // }
-
-
-
 
 // public function downloadTemplate()
 // {

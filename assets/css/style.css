@@ -1750,4 +1750,287 @@ footer {
     .fly-image {
         transition: none !important;
     }
+
+}
+
+
+/* =========================================
+   GHOR SAJI - PRODUCT IMAGE GALLERY
+========================================= */
+
+.product-detail-image-gallery {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Main Image */
+
+.product-main-image {
+    width: 100%;
+    height: 430px;
+    padding: 25px;
+    background: #f7f6f2;
+    border-radius: 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+.product-main-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.product-main-image:hover img {
+    transform: scale(1.04);
+}
+
+
+/* Thumbnail Container */
+
+.product-image-thumbnails {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+
+/* Individual Thumbnail */
+
+.product-image-thumbnails .product-thumbnail {
+    flex: 0 0 80px;
+    width: 80px;
+    height: 80px;
+
+    padding: 5px;
+
+    border: 1px solid #ddd;
+    border-radius: 9px;
+
+    background: #fff;
+    cursor: pointer;
+
+    overflow: hidden;
+
+    transition: border-color 0.2s ease;
+}
+
+.product-image-thumbnails .product-thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+/* Active Thumbnail */
+
+.product-image-thumbnails .product-thumbnail.active {
+    border: 2px solid #b77c42;
+}
+
+.product-image-thumbnails .product-thumbnail:hover {
+    border-color: #b77c42;
+}
+
+
+/* Product Benefits */
+
+.product-benefits {
+    margin-top: 20px;
+}
+
+.product-benefits p {
+    margin-bottom: 8px;
+}
+
+
+/* Mobile Responsive */
+
+@media (max-width: 650px) {
+
+    .product-main-image {
+        height: 320px;
+        padding: 15px;
+    }
+
+    .product-image-thumbnails {
+        gap: 9px;
+    }
+
+    .product-image-thumbnails .product-thumbnail {
+        flex-basis: 65px;
+        width: 65px;
+        height: 65px;
+    }
+
+}
+
+
+/* =========================================
+   PRODUCT SPECIFICATIONS
+========================================= */
+
+.product-specifications {
+    margin-top: 25px;
+    margin-bottom: 40px;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+}
+
+.specification-heading {
+    margin-bottom: 22px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.specification-heading h2 {
+    font-size: 23px;
+    font-weight: 700;
+    color: #263238;
+    margin-bottom: 8px;
+}
+
+.specification-heading h2 i {
+    color: #198754;
+    margin-right: 8px;
+}
+
+.specification-heading p {
+    color: #777777;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.specification-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+}
+
+.specification-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+.specification-table thead th {
+    background: #f4f7f6;
+    color: #34443d;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 16px 20px;
+    text-align: left;
+    border-bottom: 1px solid #e5e9e7;
+}
+
+.specification-table tbody td {
+    padding: 15px 20px;
+    font-size: 14px;
+    color: #444444;
+    border-bottom: 1px solid #eeeeee;
+    vertical-align: middle;
+    line-height: 1.7;
+}
+
+.specification-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.specification-table tbody tr:hover {
+    background: #f8faf9;
+}
+
+.specification-table .specification-name {
+    width: 40%;
+    font-weight: 600;
+    color: #555555;
+    background: #fafbfa;
+}
+
+.specification-table .specification-value {
+    color: #333333;
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .product-specifications {
+        margin-top: 30px;
+        padding: 18px;
+    }
+
+    .specification-heading h2 {
+        font-size: 20px;
+    }
+
+    .specification-table thead th,
+    .specification-table tbody td {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .product-specifications {
+        padding: 14px;
+    }
+
+    .specification-table {
+        min-width: 380px;
+    }
+
+}
+
+
+
+/* Thumbnail hover effect */
+.product-thumb {
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.product-thumb img {
+    transition: transform 0.3s ease;
+}
+
+.product-thumb:hover img {
+    transform: scale(1.12);
+}
+
+/* Main image zoom effect */
+.product-main-image {
+    overflow: hidden;
+}
+
+#mainProductImage {
+    transition: transform 0.35s ease;
+    cursor: zoom-in;
+}
+
+.product-main-image:hover #mainProductImage {
+    transform: scale(1.15);
+}
+
+/* Active thumbnail */
+.product-thumb.active {
+    border: 2px solid #333;
 }

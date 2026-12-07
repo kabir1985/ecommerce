@@ -60,32 +60,99 @@ class ShopController extends BaseController
         return view('shopMainView', $data);
     }
 
-    public function productDetails($productId)
+
+    public function productDetails($slug)
     {
-        // $productModel = new \App\Models\ProductModel();
-
-        // $product = $productModel->find($productId);
-
+        // =========================================
+        // GET ACTIVE PRODUCT LIST
+        // =========================================
+    
         $productList = $this->products_object->getProductList();
-
+    
         $product = null;
-
+    
         foreach ($productList as $row) {
-            if ((int) $row['product_id'] === (int) $productId) {
+    
+            if (
+                isset($row['product_slug']) &&
+                $row['product_slug'] === $slug
+            ) {
                 $product = $row;
                 break;
             }
         }
-
+    
+    
+        // =========================================
+        // PRODUCT NOT FOUND
+        // =========================================
+    
         if (!$product) {
             throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound(
                 'Product not found'
             );
         }
-
+    
+    
+        // =========================================
+        // GET PRODUCT ID
+        // =========================================
+    
+        $productId = $product['product_id'];
+    
+    
+        // =========================================
+        // FETCH MULTIPLE PRODUCT IMAGES
+        // =========================================
+    
+        $product['product_images'] = $this->products_object
+            ->getProductImages($productId);
+    
+    
+        // =========================================
+        // FALLBACK TO LEGACY PRODUCT IMAGE
+        // =========================================
+    
+        if (
+            empty($product['product_images']) &&
+            !empty($product['product_image']) &&
+            $product['product_image'] !== 'default-medicine.png'
+        ) {
+    
+            $product['product_images'] = [
+                [
+                    'image_id'   => 0,
+                    'product_id' => $productId,
+                    'image_name' => $product['product_image'],
+                    'is_primary' => 1,
+                    'sort_order' => 1
+                ]
+            ];
+    
+        }
+    
+    
+        // =========================================
+        // FETCH PRODUCT SPECIFICATIONS
+        // =========================================
+    
+        $productSpecifications = $this->products_object
+            ->getProductSpecifications($productId);
+    
+    
+        // =========================================
+        // RETURN PRODUCT DETAILS VIEW
+        // =========================================
+    
         return view('shop/product-details', [
+    
             'product' => $product,
+    
+            'productSpecifications' => $productSpecifications
+    
         ]);
     }
+    
+    
 
 }

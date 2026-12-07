@@ -417,6 +417,92 @@
                         </div>
                     </div>
 
+
+
+
+
+<!-- ================= Product Specification ================= -->
+
+<div class="card shadow-sm mb-3">
+
+    <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+
+        <span>
+            <i class="fa fa-list-alt"></i>
+            Product Specification
+        </span>
+
+        <button type="button"
+                class="btn btn-sm btn-light"
+                id="addSpecificationRow">
+
+            <i class="fa fa-plus"></i>
+            Add Specification
+
+        </button>
+
+    </div>
+
+    <div class="card-body">
+
+        <div id="specificationContainer">
+
+            <div class="form-row specification-row">
+
+                <div class="form-group col-md-5">
+
+                    <label>Specification Name</label>
+
+                    <input type="text"
+                           name="specification_name[]"
+                           class="form-control"
+                           placeholder="e.g. Material">
+
+                </div>
+
+                <div class="form-group col-md-6">
+
+                    <label>Specification Value</label>
+
+                    <input type="text"
+                           name="specification_value[]"
+                           class="form-control"
+                           placeholder="e.g. Stainless Steel">
+
+                </div>
+
+                <div class="form-group col-md-1 d-flex align-items-end">
+
+                    <button type="button"
+                            class="btn btn-danger btn-remove-specification"
+                            title="Remove">
+
+                        <i class="fa fa-trash"></i>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <small class="text-muted">
+            Add product specifications such as Material, Color, Size,
+            Capacity, Weight, Warranty etc.
+        </small>
+
+    </div>
+
+</div>
+
+<!-- ================= End Product Specification ================= -->
+
+
+
+
+
+
                     <!-- ================= Inventory ================= -->
 
                     <div class="card shadow-sm mb-3">
@@ -430,26 +516,28 @@
 
                             <!-- Opening Qty, SKU, Barcode -->
                             <div class='form-row'>
-                                <div class='form-group col-md-6'>
+                                <div class='form-group col-md-4'>
                                     <label>SKU(Stock Keeping Unit)</label>
                                     <input type="text" class="form-control" name="sku" placeholder="SKU Code">
                                 </div>
-                                <div class='form-group col-md-6'>
+                                <div class='form-group col-md-4'>
                                     <label>Barcode</label>
                                     <input type='text' required class="form-control" name='barcode'
                                         placeholder='Code for Barcode'>
                                 </div>
-                            </div>
-
-
-
-                            <div class="form-row">
                                 <div class='form-group col-md-4'>
                                     <label>Alert Quantity</label>
                                     <input type="number" class="form-control" name="alert_quantity" min="0" required>
                                 </div>
 
-                                <div class="form-group col-md-8">
+                            </div>
+
+
+
+                            <div class="form-row">
+
+
+                                <!-- <div class="form-group col-md-8">
                                     <label>Product Image</label>
                                     <div class="custom-file">
                                         <input type="file" class="custom-file-input" id="file" name="file">
@@ -457,7 +545,40 @@
                                             Choose Product Image
                                         </label>
                                     </div>
-                                </div>
+                                </div> -->
+    <div class="form-group col-md-12">
+    <label>Product Images</label>
+
+    <div class="custom-file">
+        <input
+            type="file"
+            class="custom-file-input"
+            id="productImages"
+            name="product_images[]"
+            accept="image/jpeg,image/png,image/webp"
+            multiple
+        >
+
+        <label class="custom-file-label" for="productImages">
+            Choose Product Images
+        </label>
+    </div>
+
+    <small class="form-text text-muted">
+        একাধিক ছবি নির্বাচন করতে পারবেন। JPG, PNG অথবা WEBP ফরম্যাট।
+    </small>
+
+    <!-- Image Preview -->
+    <div id="productImagePreview" class="product-image-preview mt-3"></div>
+</div>
+
+
+
+
+
+
+
+
                             </div>
 
                         </div>

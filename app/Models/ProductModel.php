@@ -14,6 +14,7 @@ protected $allowedFields = [
 
     // Product Information
     'product_name',
+    'product_slug',
     'product_category',
     'product_brand',
     'product_group',
@@ -404,6 +405,7 @@ public function getProductList()
     $builder->select("
         pr.product_id,
         pr.product_name,
+        pr.product_slug,
         pr.product_category,
         pr.product_brand,
         pr.product_group,
@@ -844,6 +846,86 @@ public function getProductList()
         ->get()
         ->getResultArray();
 }
+
+
+
+/*
+|--------------------------------------------------------------------------
+| GET PRODUCT IMAGES
+|--------------------------------------------------------------------------
+| Fetch all images for a product.
+| Primary image appears first.
+|--------------------------------------------------------------------------
+*/
+
+public function getProductImages($productId)
+{
+    return $this->db
+        ->table('product_images')
+        ->select([
+            'image_id',
+            'product_id',
+            'image_name',
+            'is_primary',
+            'sort_order'
+        ])
+        ->where('product_id', $productId)
+        ->orderBy('is_primary', 'DESC')
+        ->orderBy('sort_order', 'ASC')
+        ->orderBy('image_id', 'ASC')
+        ->get()
+        ->getResultArray();
+}
+
+
+
+
+/**
+ * Get product specifications
+ */
+public function getProductSpecifications($productId)
+{
+    return $this->db
+        ->table('product_specifications')
+        ->where('product_id', $productId)
+        ->orderBy('sort_order', 'ASC')
+        ->orderBy('specification_id', 'ASC')
+        ->get()
+        ->getResultArray();
+}
+
+
+
+/*
+|--------------------------------------------------------------------------
+| ATTACH PRODUCT IMAGES
+|--------------------------------------------------------------------------
+| Attach multiple images to an existing product array.
+|--------------------------------------------------------------------------
+*/
+
+public function attachProductImages(array $product)
+{
+    if (empty($product['product_id'])) {
+        $product['product_images'] = [];
+        return $product;
+    }
+
+    $product['product_images'] = $this->getProductImages(
+        $product['product_id']
+    );
+
+    return $product;
+}
+
+
+
+
+
+
+
+
+
 
 
 public function searchProducts($search)
@@ -1368,6 +1450,35 @@ public function getProductsForBarcode(bool $onlyInStock = false): array
     return $builder->get()->getResultArray();
 }
 
+
+
+
+public function generateProductSlug($productName, $productId = null)
+{
+    $slug = url_title($productName, '-', true);
+
+    $originalSlug = $slug;
+    $counter = 1;
+
+    while (true) {
+
+        $builder = $this->db->table('products')
+            ->where('product_slug', $slug);
+
+        if ($productId !== null) {
+            $builder->where('product_id !=', $productId);
+        }
+
+        if ($builder->countAllResults() == 0) {
+            break;
+        }
+
+        $slug = $originalSlug . '-' . $counter;
+        $counter++;
+    }
+
+    return $slug;
+}
 
 
 

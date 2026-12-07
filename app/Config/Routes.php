@@ -6,7 +6,8 @@ use CodeIgniter\Router\RouteCollection;
 //$routes->get('/', 'LoginController::index');
 
 $routes->get('/', 'ShopController::index');
-$routes->get('shop/product/(:num)', 'ShopController::productDetails/$1');
+//$routes->get('shop/product/(:num)', 'ShopController::productDetails/$1');
+$routes->get('shop/(:segment)', 'ShopController::productDetails/$1');
 
 
 $routes->get('login', 'LoginController::index');
@@ -37,6 +38,8 @@ $routes->group('', ['filter' => 'auth'], function ($routes) {
 
     $routes->post('online-order/place','OnlineOrderController::placeOrder');
     $routes->get('online-order/success/(:num)','OnlineOrderController::success/$1');
+
+    
 
 
     $routes->get('invoice/(:num)', 'PdfController::invoice/$1');

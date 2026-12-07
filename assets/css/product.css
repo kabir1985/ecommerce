@@ -200,3 +200,37 @@
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
 }
+
+
+.product-image-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.product-image-preview .preview-item {
+    position: relative;
+    width: 110px;
+    height: 110px;
+    padding: 5px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.product-image-preview .preview-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.product-image-preview .preview-item .primary-label {
+    position: absolute;
+    left: 4px;
+    bottom: 4px;
+    padding: 2px 5px;
+    background: #198754;
+    color: #fff;
+    font-size: 10px;
+    border-radius: 3px;
+}
