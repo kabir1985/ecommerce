@@ -386,15 +386,27 @@ foreach ($categories as $category) {
                 </span>
 
                 <h2>
-                    সুন্দর জীবনের প্রতিদিনের সঙ্গী
+                   আপনার জীবনের প্রতিদিনের সঙ্গী
                 </h2>
 
             </div>
 
             <p>
-                Useful design. Reliable performance.<br>
-                আপনার প্রতিদিনের পছন্দের কালেকশন।
-            </p>
+                <!-- Useful design. Reliable performance.<br>
+                আপনার প্রতিদিনের পছন্দের কালেকশন। -->
+                </p>
+                
+            <label class="search-box">
+
+<span>⌕</span>
+
+<input type="search"
+       id="search"
+       placeholder="পণ্য খুঁজুন..."
+       aria-label="Search products">
+
+</label>
+            
 
         </div>
 
@@ -430,7 +442,7 @@ foreach ($categories as $category) {
 
 
             <!-- Product Search -->
-
+<!-- 
             <label class="search-box">
 
                 <span>⌕</span>
@@ -440,7 +452,7 @@ foreach ($categories as $category) {
                        placeholder="পণ্য খুঁজুন..."
                        aria-label="Search products">
 
-            </label>
+            </label> -->
 
         </div>
 

@@ -16,7 +16,8 @@
   <header class="site-header">
     <a class="brand" href="<?= base_url('/')?>"><span class="brand-mark"><img src="<?= base_url('assets/images/logo.png')?>"></span><span>ঘর<span class="brand-accent">সাজি</span><small>আপনার ঘর, আপনার পছন্দ</small></span></a>
     <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">☰</button>
-    <nav id="main-nav"><a href="<?= base_url('/')?>">হোম</a><a href="#categories">ক্যাটাগরি</a><a href="#products">শপ</a><a href="#about">আমাদের সম্পর্কে</a><a href="#footer">যোগাযোগ</a></nav>
+    <nav id="main-nav"><a href="<?= base_url('/')?>">হোম</a><a href="#categories">ক্যাটাগরি</a><a href="#products">শপ</a><a href="#about">আমাদের সম্পর্কে</a><a href="#footer">যোগাযোগ</a>
+  </nav>
     <button class="header-cart" id="cart-toggle" aria-label="Open shopping cart"><span class="cart-icon">🛒</span><span>Cart</span><b id="cart-count">0</b></button>
   </header>
 

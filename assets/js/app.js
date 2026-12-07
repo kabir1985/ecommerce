@@ -191,11 +191,11 @@ $(function () {
               <div class="cart-row"
                    data-id="${escapeHtml(product.id)}">
 
-                   <img
-                   src="${escapeHtml(product.image || '')}"
-                   alt="${escapeHtml(product.name)}"
-                   onerror="this.onerror=null;this.src='<?= base_url('assets/images/product-placeholder.svg') ?>';"
-               >
+                 <img
+    src="${escapeHtml(product.image || '')}"
+    alt="${escapeHtml(product.name)}"
+    onerror="this.onerror=null;this.src='<?= base_url('assets/images/product-placeholder.svg') ?>';"
+>
 
                   <div class="cart-product-info">
 
