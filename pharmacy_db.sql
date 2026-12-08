@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 07, 2026 at 10:58 AM
+-- Generation Time: Dec 08, 2026 at 11:33 AM
 -- Server version: 8.0.30
 -- PHP Version: 8.1.10
 
@@ -78,7 +78,11 @@ INSERT INTO `customer` (`customer_id`, `customer_group_id`, `customer_name`, `ph
 (30, NULL, 'sdfsdfsdfdsfs', '012365478', 'sdfdsf', 0, '2026-12-03 07:48:24', '2026-12-03 07:48:24'),
 (31, NULL, 'Faysal ', '01913685547', 'Dhaka', 0, '2026-12-03 08:53:52', '2026-12-03 08:53:52'),
 (32, NULL, 'sakifur rahman', '0125369984', 'sdfdsf', 0, '2026-12-07 09:58:15', '2026-12-07 09:58:15'),
-(33, NULL, 'kabir', '01913691185', 'Aftabnagar', 0, '2026-12-07 10:04:44', '2026-12-07 10:04:44');
+(33, NULL, 'kabir', '01913691185', 'Aftabnagar', 0, '2026-12-07 10:04:44', '2026-12-07 10:04:44'),
+(34, NULL, 'xyz', '01913691185', 'House 25, Road 07, Block E, Sector 2, Aftabnagar, Dhaka', 0, '2026-12-08 05:38:13', '2026-12-08 05:38:13'),
+(35, NULL, 'Faysal ', '0136589957', 'Dhaka, MohammdPur', 0, '2026-12-08 06:22:52', '2026-12-08 06:22:52'),
+(36, NULL, 'Sakifur Rahman', '01875698845', 'Khilgaoun', 0, '2026-12-08 06:28:38', '2026-12-08 06:28:38'),
+(37, NULL, 'RIazul Islam', '01478569985', 'House No: 25, Road NO: 07, Block E, Section 02, Aftabnagar, Dhaka ', 0, '2026-12-08 10:52:48', '2026-12-08 10:52:48');
 
 -- --------------------------------------------------------
 
@@ -303,7 +307,8 @@ INSERT INTO `menu_id` (`id`, `menu_name`, `menu_id`) VALUES
 (32, 'vat_tax_report', 32),
 (33, 'product_entry', 33),
 (34, 'customer_ac_stmt', 34),
-(35, 'purchase_report', 35);
+(35, 'purchase_report', 35),
+(36, 'online_sale_report', 36);
 
 -- --------------------------------------------------------
 
@@ -365,7 +370,7 @@ CREATE TABLE `products` (
 INSERT INTO `products` (`product_id`, `product_name`, `product_slug`, `product_category`, `product_brand`, `product_group`, `product_strength`, `product_unit`, `sku`, `barcode`, `alert_quantity`, `product_image`, `status`, `created_at`, `updated_at`) VALUES
 (24, 'Mobile-sale', 'mobile-sale', 178, 85, 69, 25, 22, 'nokia-sku', 'barcode-nokia', 10.00, '1796640047_82a5692320938c5642a8.webp', 'active', '2026-12-07 10:40:47', '2026-12-07 10:40:47'),
 (25, 'xzcxzc', 'xzcxzc', 172, 83, 63, 0, 31, '', 'zxczxcxz', 33.00, '1796640400_30e5f0a27a2427c7c962.jpg', 'active', '2026-12-07 10:46:40', '2026-12-07 10:56:54'),
-(26, 'xcxcvcxvcxvcx1111', 'xcxcvcxvcxvcx1111', 173, 82, 63, 0, 29, '', 'vnvbn', 111.00, '1796640517_1ac13b04577df0fb0d9b.webp', 'active', '2026-12-07 10:48:37', '2026-12-07 10:57:07');
+(26, 'Bed Cover', 'bed-cover', 173, 82, 63, 0, 29, '', 'vnvbn', 111.00, '1796640517_1ac13b04577df0fb0d9b.webp', 'active', '2026-12-07 10:48:37', '2026-12-08 10:54:11');
 
 -- --------------------------------------------------------
 
@@ -413,7 +418,7 @@ INSERT INTO `product_category` (`product_category_id`, `category_name`) VALUES
 (174, 'Baby & Kids'),
 (175, 'Home Decor & Living'),
 (176, 'Beauty & Personal Care'),
-(177, 'Stationery & Lifestyle'),
+(177, 'Stationery'),
 (178, 'Electronics');
 
 -- --------------------------------------------------------
@@ -731,6 +736,16 @@ CREATE TABLE `sales` (
   `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
+--
+-- Dumping data for table `sales`
+--
+
+INSERT INTO `sales` (`sales_id`, `sales_invoice`, `customer_id`, `sales_date`, `payment_type`, `product_discount`, `product_vat`, `other_charge_on_all`, `grand_total`, `paid_amount`, `payment_status`, `seller_id`, `return_status`, `created_at`, `updated_at`) VALUES
+(863, 'WEB20261208053813446', 34, '2026-12-07 23:38:13', 'Cash', 0.00, 0.00, 0.00, 14400.00, 0.00, 'Due', NULL, 'NO_RETURN', '2026-12-08 05:38:13', '2026-12-08 05:38:13'),
+(864, 'WEB20261208062252851', 35, '2026-12-08 00:22:52', 'Cash', 0.00, 0.00, 0.00, 150.00, 0.00, 'Due', NULL, 'NO_RETURN', '2026-12-08 06:22:52', '2026-12-08 06:22:52'),
+(865, 'WEB20261208062838828', 36, '2026-12-08 00:28:38', 'Cash', 0.00, 0.00, 0.00, 150.00, 0.00, 'Due', NULL, 'NO_RETURN', '2026-12-08 06:28:38', '2026-12-08 06:28:38'),
+(866, 'Online20261208105248331', 37, '2026-12-08 04:52:48', 'Cash', 0.00, 0.00, 0.00, 325.00, 0.00, 'Due', NULL, 'NO_RETURN', '2026-12-08 10:52:48', '2026-12-08 10:52:48');
+
 -- --------------------------------------------------------
 
 --
@@ -749,6 +764,16 @@ CREATE TABLE `sales_details` (
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
   `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `sales_details`
+--
+
+INSERT INTO `sales_details` (`sales_details_id`, `sales_id`, `product_id`, `product_quantity_sold`, `returned_qty`, `unit_price`, `total_sale_price`, `total_buy_price`, `created_at`, `updated_at`) VALUES
+(1330, 863, 24, 1.00, 0.00, 14400.00, 14400.00, 0.00, '2026-12-08 05:38:13', '2026-12-08 05:38:13'),
+(1331, 864, 25, 1.00, 0.00, 150.00, 150.00, 0.00, '2026-12-08 06:22:52', '2026-12-08 06:22:52'),
+(1332, 865, 25, 1.00, 0.00, 150.00, 150.00, 0.00, '2026-12-08 06:28:38', '2026-12-08 06:28:38'),
+(1333, 866, 26, 1.00, 0.00, 325.00, 325.00, 0.00, '2026-12-08 10:52:48', '2026-12-08 10:52:48');
 
 -- --------------------------------------------------------
 
@@ -892,7 +917,7 @@ CREATE TABLE `user` (
 INSERT INTO `user` (`user_id`, `user_name`, `user_email`, `login_id`, `login_password`, `user_role_id`) VALUES
 (18, 'Md. Kabir Hossain', 'kabir@gmail.com', 'kabir', '$2y$10$DwWwcEb41BOiHKwPit4C2.hY4ym8Bkab7g.KLn/25sAOihc7PCCCe', 46),
 (19, 'Nafisa Tabassom123', 'nafisa@gmail.com', 'nafisa1', '$2y$10$DwWwcEb41BOiHKwPit4C2.hY4ym8Bkab7g.KLn/25sAOihc7PCCCe', 46),
-(26, 'ayan', 'ayan@gmail.com', 'ayan', '$2y$10$DwWwcEb41BOiHKwPit4C2.hY4ym8Bkab7g.KLn/25sAOihc7PCCCe', 49);
+(26, 'ayan', 'ayan@gmail.com', 'ayan', '$2y$10$DwWwcEb41BOiHKwPit4C2.hY4ym8Bkab7g.KLn/25sAOihc7PCCCe', 48);
 
 -- --------------------------------------------------------
 
@@ -911,9 +936,9 @@ CREATE TABLE `user_role` (
 --
 
 INSERT INTO `user_role` (`user_role_id`, `role_holder`, `user_previlege`) VALUES
-(46, 'Administrator', '1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35'),
+(46, 'Administrator', '1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36'),
 (47, 'Sales Man', '1,2,0,4,5,0,7,8,0,10,11,0,13,14,0,16,17,0,19,20,0,22,23,0,25,26,0,28,29,0,31,32'),
-(48, 'user', '1,2,0,4,5,0,7,8,9,0,11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0'),
+(48, 'OnlineUser', '1,2,0,4,5,0,7,8,9,0,11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,36'),
 (49, 'test', '1,0,0,0,0,0,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0');
 
 --
@@ -1197,7 +1222,7 @@ ALTER TABLE `currency`
 -- AUTO_INCREMENT for table `customer`
 --
 ALTER TABLE `customer`
-  MODIFY `customer_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=34;
+  MODIFY `customer_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=38;
 
 --
 -- AUTO_INCREMENT for table `customer_due`
@@ -1251,7 +1276,7 @@ ALTER TABLE `held_sales`
 -- AUTO_INCREMENT for table `menu_id`
 --
 ALTER TABLE `menu_id`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=36;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
 
 --
 -- AUTO_INCREMENT for table `organizations`
@@ -1347,13 +1372,13 @@ ALTER TABLE `return_sales_details`
 -- AUTO_INCREMENT for table `sales`
 --
 ALTER TABLE `sales`
-  MODIFY `sales_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=863;
+  MODIFY `sales_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=867;
 
 --
 -- AUTO_INCREMENT for table `sales_details`
 --
 ALTER TABLE `sales_details`
-  MODIFY `sales_details_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1330;
+  MODIFY `sales_details_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1334;
 
 --
 -- AUTO_INCREMENT for table `stock_adjustment`

@@ -10,31 +10,7 @@ class OnlineOrderController extends BaseController
     public function placeOrder()
     {
         $db = Database::connect();
-
-       // $data = $this->request->getJSON(true);
         $data = $this->request->getPost();
-
-
-
-
-
-        // $name = $data['name'] ?? '';
-        // $phone = $data['phone'] ?? '';
-        // $email = $data['email'] ?? '';
-        
-        // $items = $data['items'] ?? [];
-        
-        // echo '<pre>';
-        // print_r($data);
-        // exit;
-
-
-
-
-
-
-
-
 
 
         if (empty($data['name']) || empty($data['phone']) || empty($data['items'])) {

@@ -326,7 +326,8 @@ class Menu extends BaseConfig
                 'sale_report',
                 'profit_loss',
                 'expense_report',
-                'customer_report'
+                'customer_report',
+                'online_sale_report'
             ],
 
             'children' => [
@@ -366,6 +367,13 @@ class Menu extends BaseConfig
                     'label'      => 'Customer Report',
                     'url'        => 'reports/customer',
                     'privileges' => ['customer_report']
+                ],
+                //online_sale_report
+
+                [
+                    'label'      => 'Online Sale Report',
+                    'url'        => 'reports/customer-sale',
+                    'privileges' => ['online_sale_report']
                 ]
 
             ]

@@ -1,0 +1,2400 @@
+DEBUG - 2026-12-08 05:07:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 05:07:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 05:14:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 05:14:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 05:14:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 05:14:49 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 05:23:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 05:23:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 05:23:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 05:23:11 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 05:23:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 05:23:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 05:23:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 05:23:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 05:36:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 05:36:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 05:36:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 05:38:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 05:38:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 05:38:51 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 06:23:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 06:23:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 06:23:16 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 07:38:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 07:38:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 07:38:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 07:38:47 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 07:39:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 07:41:50 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 07:44:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:28:02 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:28:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:28:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:28:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:28:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:28:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:30:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:31:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:33:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-12-08 09:33:15 --> mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '(c.customer_name,'Walk-In Customer') AS customer_name,
+
+            u.user_nam' at line 9 in C:\laragon\www\pharmacy-project\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\laragon\www\pharmacy-project\system\Database\MySQLi\Connection.php(327): mysqli->query('\r\n        SELEC...', 0)
+#1 C:\laragon\www\pharmacy-project\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('\r\n        SELEC...')
+#2 C:\laragon\www\pharmacy-project\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('\r\n        SELEC...')
+#3 C:\laragon\www\pharmacy-project\app\Controllers\OnlineCustomerSaleController.php(126): CodeIgniter\Database\BaseConnection->query('\r\n        SELEC...')
+#4 C:\laragon\www\pharmacy-project\system\CodeIgniter.php(933): App\Controllers\OnlineCustomerSaleController->index()
+#5 C:\laragon\www\pharmacy-project\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\OnlineCustomerSaleController))
+#6 C:\laragon\www\pharmacy-project\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\laragon\www\pharmacy-project\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 C:\laragon\www\pharmacy-project\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 C:\laragon\www\pharmacy-project\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+CRITICAL - 2026-12-08 09:33:15 --> CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '(c.customer_name,'Walk-In Customer') AS customer_name,
+
+            u.user_nam' at line 9
+[Method: GET, Route: reports/customer-sale]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 APPPATH\Controllers\OnlineCustomerSaleController.php(126): CodeIgniter\Database\BaseConnection->query('
+        SELECT
+
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.address,
+            c.phone
+
+            COALESCE(c.customer_name,\'Walk-In Customer\') AS customer_name,
+
+            u.user_name AS seller_name,
+
+            COUNT(sd.sales_details_id) AS total_items,
+
+            IFNULL(SUM(sd.product_quantity_sold),0) AS total_qty,
+
+            IFNULL(SUM(sd.total_sale_price),0) AS subtotal,
+
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+
+            IFNULL(SUM(sd.total_buy_price),0) AS total_cost,
+
+            (
+                s.grand_total -
+                IFNULL(SUM(sd.total_buy_price),0)
+            ) AS gross_profit,
+
+            s.paid_amount,
+
+            IFNULL(cd.total_due,0) AS total_due,
+
+            IFNULL(cd.total_due_paid,0) AS due_paid,
+
+            (
+                IFNULL(cd.total_due,0) -
+                IFNULL(cd.total_due_paid,0)
+            ) AS current_due,
+
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        FROM sales s
+
+        LEFT JOIN customer c
+            ON c.customer_id = s.customer_id
+
+        LEFT JOIN user u
+            ON u.user_id = s.seller_id
+
+        LEFT JOIN sales_details sd
+            ON sd.sales_id = s.sales_id
+
+        LEFT JOIN
+        (
+            SELECT
+                sales_id,
+                SUM(due_amount) AS total_due,
+                SUM(paid_amount) AS total_due_paid
+            FROM customer_due
+            GROUP BY sales_id
+        ) cd
+            ON cd.sales_id = s.sales_id
+
+        
+
+        GROUP BY
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.customer_name,
+            u.user_name,
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+            s.paid_amount,
+            cd.total_due,
+            cd.total_due_paid,
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        ORDER BY s.sales_date DESC
+        ')
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\OnlineCustomerSaleController->index()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\OnlineCustomerSaleController))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 09:33:15 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '(c.customer_name,'Walk-In Customer') AS customer_name,
+
+            u.user_nam' at line 9
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('
+        SELECT
+
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.address,
+            c.phone
+
+            COALESCE(c.customer_name,\'Walk-In Customer\') AS customer_name,
+
+            u.user_name AS seller_name,
+
+            COUNT(sd.sales_details_id) AS total_items,
+
+            IFNULL(SUM(sd.product_quantity_sold),0) AS total_qty,
+
+            IFNULL(SUM(sd.total_sale_price),0) AS subtotal,
+
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+
+            IFNULL(SUM(sd.total_buy_price),0) AS total_cost,
+
+            (
+                s.grand_total -
+                IFNULL(SUM(sd.total_buy_price),0)
+            ) AS gross_profit,
+
+            s.paid_amount,
+
+            IFNULL(cd.total_due,0) AS total_due,
+
+            IFNULL(cd.total_due_paid,0) AS due_paid,
+
+            (
+                IFNULL(cd.total_due,0) -
+                IFNULL(cd.total_due_paid,0)
+            ) AS current_due,
+
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        FROM sales s
+
+        LEFT JOIN customer c
+            ON c.customer_id = s.customer_id
+
+        LEFT JOIN user u
+            ON u.user_id = s.seller_id
+
+        LEFT JOIN sales_details sd
+            ON sd.sales_id = s.sales_id
+
+        LEFT JOIN
+        (
+            SELECT
+                sales_id,
+                SUM(due_amount) AS total_due,
+                SUM(paid_amount) AS total_due_paid
+            FROM customer_due
+            GROUP BY sales_id
+        ) cd
+            ON cd.sales_id = s.sales_id
+
+        
+
+        GROUP BY
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.customer_name,
+            u.user_name,
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+            s.paid_amount,
+            cd.total_due,
+            cd.total_due_paid,
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        ORDER BY s.sales_date DESC
+        ')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('
+        SELECT
+
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.address,
+            c.phone
+
+            COALESCE(c.customer_name,\'Walk-In Customer\') AS customer_name,
+
+            u.user_name AS seller_name,
+
+            COUNT(sd.sales_details_id) AS total_items,
+
+            IFNULL(SUM(sd.product_quantity_sold),0) AS total_qty,
+
+            IFNULL(SUM(sd.total_sale_price),0) AS subtotal,
+
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+
+            IFNULL(SUM(sd.total_buy_price),0) AS total_cost,
+
+            (
+                s.grand_total -
+                IFNULL(SUM(sd.total_buy_price),0)
+            ) AS gross_profit,
+
+            s.paid_amount,
+
+            IFNULL(cd.total_due,0) AS total_due,
+
+            IFNULL(cd.total_due_paid,0) AS due_paid,
+
+            (
+                IFNULL(cd.total_due,0) -
+                IFNULL(cd.total_due_paid,0)
+            ) AS current_due,
+
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        FROM sales s
+
+        LEFT JOIN customer c
+            ON c.customer_id = s.customer_id
+
+        LEFT JOIN user u
+            ON u.user_id = s.seller_id
+
+        LEFT JOIN sales_details sd
+            ON sd.sales_id = s.sales_id
+
+        LEFT JOIN
+        (
+            SELECT
+                sales_id,
+                SUM(due_amount) AS total_due,
+                SUM(paid_amount) AS total_due_paid
+            FROM customer_due
+            GROUP BY sales_id
+        ) cd
+            ON cd.sales_id = s.sales_id
+
+        
+
+        GROUP BY
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.customer_name,
+            u.user_name,
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+            s.paid_amount,
+            cd.total_due,
+            cd.total_due_paid,
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        ORDER BY s.sales_date DESC
+        ')
+ 3 APPPATH\Controllers\OnlineCustomerSaleController.php(126): CodeIgniter\Database\BaseConnection->query('
+        SELECT
+
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.address,
+            c.phone
+
+            COALESCE(c.customer_name,\'Walk-In Customer\') AS customer_name,
+
+            u.user_name AS seller_name,
+
+            COUNT(sd.sales_details_id) AS total_items,
+
+            IFNULL(SUM(sd.product_quantity_sold),0) AS total_qty,
+
+            IFNULL(SUM(sd.total_sale_price),0) AS subtotal,
+
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+
+            IFNULL(SUM(sd.total_buy_price),0) AS total_cost,
+
+            (
+                s.grand_total -
+                IFNULL(SUM(sd.total_buy_price),0)
+            ) AS gross_profit,
+
+            s.paid_amount,
+
+            IFNULL(cd.total_due,0) AS total_due,
+
+            IFNULL(cd.total_due_paid,0) AS due_paid,
+
+            (
+                IFNULL(cd.total_due,0) -
+                IFNULL(cd.total_due_paid,0)
+            ) AS current_due,
+
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        FROM sales s
+
+        LEFT JOIN customer c
+            ON c.customer_id = s.customer_id
+
+        LEFT JOIN user u
+            ON u.user_id = s.seller_id
+
+        LEFT JOIN sales_details sd
+            ON sd.sales_id = s.sales_id
+
+        LEFT JOIN
+        (
+            SELECT
+                sales_id,
+                SUM(due_amount) AS total_due,
+                SUM(paid_amount) AS total_due_paid
+            FROM customer_due
+            GROUP BY sales_id
+        ) cd
+            ON cd.sales_id = s.sales_id
+
+        
+
+        GROUP BY
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.customer_name,
+            u.user_name,
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+            s.paid_amount,
+            cd.total_due,
+            cd.total_due_paid,
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        ORDER BY s.sales_date DESC
+        ')
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\OnlineCustomerSaleController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\OnlineCustomerSaleController))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 09:33:15 --> [Caused by] mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '(c.customer_name,'Walk-In Customer') AS customer_name,
+
+            u.user_nam' at line 9
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('
+        SELECT
+
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.address,
+            c.phone
+
+            COALESCE(c.customer_name,\'Walk-In Customer\') AS customer_name,
+
+            u.user_name AS seller_name,
+
+            COUNT(sd.sales_details_id) AS total_items,
+
+            IFNULL(SUM(sd.product_quantity_sold),0) AS total_qty,
+
+            IFNULL(SUM(sd.total_sale_price),0) AS subtotal,
+
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+
+            IFNULL(SUM(sd.total_buy_price),0) AS total_cost,
+
+            (
+                s.grand_total -
+                IFNULL(SUM(sd.total_buy_price),0)
+            ) AS gross_profit,
+
+            s.paid_amount,
+
+            IFNULL(cd.total_due,0) AS total_due,
+
+            IFNULL(cd.total_due_paid,0) AS due_paid,
+
+            (
+                IFNULL(cd.total_due,0) -
+                IFNULL(cd.total_due_paid,0)
+            ) AS current_due,
+
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        FROM sales s
+
+        LEFT JOIN customer c
+            ON c.customer_id = s.customer_id
+
+        LEFT JOIN user u
+            ON u.user_id = s.seller_id
+
+        LEFT JOIN sales_details sd
+            ON sd.sales_id = s.sales_id
+
+        LEFT JOIN
+        (
+            SELECT
+                sales_id,
+                SUM(due_amount) AS total_due,
+                SUM(paid_amount) AS total_due_paid
+            FROM customer_due
+            GROUP BY sales_id
+        ) cd
+            ON cd.sales_id = s.sales_id
+
+        
+
+        GROUP BY
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.customer_name,
+            u.user_name,
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+            s.paid_amount,
+            cd.total_due,
+            cd.total_due_paid,
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        ORDER BY s.sales_date DESC
+        ', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('
+        SELECT
+
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.address,
+            c.phone
+
+            COALESCE(c.customer_name,\'Walk-In Customer\') AS customer_name,
+
+            u.user_name AS seller_name,
+
+            COUNT(sd.sales_details_id) AS total_items,
+
+            IFNULL(SUM(sd.product_quantity_sold),0) AS total_qty,
+
+            IFNULL(SUM(sd.total_sale_price),0) AS subtotal,
+
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+
+            IFNULL(SUM(sd.total_buy_price),0) AS total_cost,
+
+            (
+                s.grand_total -
+                IFNULL(SUM(sd.total_buy_price),0)
+            ) AS gross_profit,
+
+            s.paid_amount,
+
+            IFNULL(cd.total_due,0) AS total_due,
+
+            IFNULL(cd.total_due_paid,0) AS due_paid,
+
+            (
+                IFNULL(cd.total_due,0) -
+                IFNULL(cd.total_due_paid,0)
+            ) AS current_due,
+
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        FROM sales s
+
+        LEFT JOIN customer c
+            ON c.customer_id = s.customer_id
+
+        LEFT JOIN user u
+            ON u.user_id = s.seller_id
+
+        LEFT JOIN sales_details sd
+            ON sd.sales_id = s.sales_id
+
+        LEFT JOIN
+        (
+            SELECT
+                sales_id,
+                SUM(due_amount) AS total_due,
+                SUM(paid_amount) AS total_due_paid
+            FROM customer_due
+            GROUP BY sales_id
+        ) cd
+            ON cd.sales_id = s.sales_id
+
+        
+
+        GROUP BY
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.customer_name,
+            u.user_name,
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+            s.paid_amount,
+            cd.total_due,
+            cd.total_due_paid,
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        ORDER BY s.sales_date DESC
+        ')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('
+        SELECT
+
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.address,
+            c.phone
+
+            COALESCE(c.customer_name,\'Walk-In Customer\') AS customer_name,
+
+            u.user_name AS seller_name,
+
+            COUNT(sd.sales_details_id) AS total_items,
+
+            IFNULL(SUM(sd.product_quantity_sold),0) AS total_qty,
+
+            IFNULL(SUM(sd.total_sale_price),0) AS subtotal,
+
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+
+            IFNULL(SUM(sd.total_buy_price),0) AS total_cost,
+
+            (
+                s.grand_total -
+                IFNULL(SUM(sd.total_buy_price),0)
+            ) AS gross_profit,
+
+            s.paid_amount,
+
+            IFNULL(cd.total_due,0) AS total_due,
+
+            IFNULL(cd.total_due_paid,0) AS due_paid,
+
+            (
+                IFNULL(cd.total_due,0) -
+                IFNULL(cd.total_due_paid,0)
+            ) AS current_due,
+
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        FROM sales s
+
+        LEFT JOIN customer c
+            ON c.customer_id = s.customer_id
+
+        LEFT JOIN user u
+            ON u.user_id = s.seller_id
+
+        LEFT JOIN sales_details sd
+            ON sd.sales_id = s.sales_id
+
+        LEFT JOIN
+        (
+            SELECT
+                sales_id,
+                SUM(due_amount) AS total_due,
+                SUM(paid_amount) AS total_due_paid
+            FROM customer_due
+            GROUP BY sales_id
+        ) cd
+            ON cd.sales_id = s.sales_id
+
+        
+
+        GROUP BY
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.customer_name,
+            u.user_name,
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+            s.paid_amount,
+            cd.total_due,
+            cd.total_due_paid,
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        ORDER BY s.sales_date DESC
+        ')
+ 4 APPPATH\Controllers\OnlineCustomerSaleController.php(126): CodeIgniter\Database\BaseConnection->query('
+        SELECT
+
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.address,
+            c.phone
+
+            COALESCE(c.customer_name,\'Walk-In Customer\') AS customer_name,
+
+            u.user_name AS seller_name,
+
+            COUNT(sd.sales_details_id) AS total_items,
+
+            IFNULL(SUM(sd.product_quantity_sold),0) AS total_qty,
+
+            IFNULL(SUM(sd.total_sale_price),0) AS subtotal,
+
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+
+            IFNULL(SUM(sd.total_buy_price),0) AS total_cost,
+
+            (
+                s.grand_total -
+                IFNULL(SUM(sd.total_buy_price),0)
+            ) AS gross_profit,
+
+            s.paid_amount,
+
+            IFNULL(cd.total_due,0) AS total_due,
+
+            IFNULL(cd.total_due_paid,0) AS due_paid,
+
+            (
+                IFNULL(cd.total_due,0) -
+                IFNULL(cd.total_due_paid,0)
+            ) AS current_due,
+
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        FROM sales s
+
+        LEFT JOIN customer c
+            ON c.customer_id = s.customer_id
+
+        LEFT JOIN user u
+            ON u.user_id = s.seller_id
+
+        LEFT JOIN sales_details sd
+            ON sd.sales_id = s.sales_id
+
+        LEFT JOIN
+        (
+            SELECT
+                sales_id,
+                SUM(due_amount) AS total_due,
+                SUM(paid_amount) AS total_due_paid
+            FROM customer_due
+            GROUP BY sales_id
+        ) cd
+            ON cd.sales_id = s.sales_id
+
+        
+
+        GROUP BY
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.customer_name,
+            u.user_name,
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+            s.paid_amount,
+            cd.total_due,
+            cd.total_due_paid,
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        ORDER BY s.sales_date DESC
+        ')
+ 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\OnlineCustomerSaleController->index()
+ 6 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\OnlineCustomerSaleController))
+ 7 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-12-08 09:33:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:34:54 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:35:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:36:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:37:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:37:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:38:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:41:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:42:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:42:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:42:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:42:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:46:45 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:47:28 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:47:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:49:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:49:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:50:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:51:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:51:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:52:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:52:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:52:46 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:53:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:53:58 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:54:37 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:54:42 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:55:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:56:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:56:35 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:57:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 09:58:05 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:00:09 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:02:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:26:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-12-08 10:26:36 --> mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '// COUNT(sd.sales_details_id) AS total_items,
+            sd.product_id,
+
+   ' at line 13 in C:\laragon\www\pharmacy-project\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\laragon\www\pharmacy-project\system\Database\MySQLi\Connection.php(327): mysqli->query('\r\n        SELEC...', 0)
+#1 C:\laragon\www\pharmacy-project\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('\r\n        SELEC...')
+#2 C:\laragon\www\pharmacy-project\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('\r\n        SELEC...')
+#3 C:\laragon\www\pharmacy-project\app\Controllers\OnlineCustomerSaleController.php(127): CodeIgniter\Database\BaseConnection->query('\r\n        SELEC...')
+#4 C:\laragon\www\pharmacy-project\system\CodeIgniter.php(933): App\Controllers\OnlineCustomerSaleController->index()
+#5 C:\laragon\www\pharmacy-project\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\OnlineCustomerSaleController))
+#6 C:\laragon\www\pharmacy-project\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\laragon\www\pharmacy-project\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 C:\laragon\www\pharmacy-project\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 C:\laragon\www\pharmacy-project\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+CRITICAL - 2026-12-08 10:26:36 --> CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '// COUNT(sd.sales_details_id) AS total_items,
+            sd.product_id,
+
+   ' at line 13
+[Method: GET, Route: reports/customer-sale]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 APPPATH\Controllers\OnlineCustomerSaleController.php(127): CodeIgniter\Database\BaseConnection->query('
+        SELECT
+
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.address,
+            c.phone,
+
+            COALESCE(c.customer_name,\'Walk-In Customer\') AS customer_name,
+
+            u.user_name AS seller_name,
+
+            // COUNT(sd.sales_details_id) AS total_items,
+            sd.product_id,
+
+            IFNULL(SUM(sd.product_quantity_sold),0) AS total_qty,
+
+            IFNULL(SUM(sd.total_sale_price),0) AS subtotal,
+
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+
+            IFNULL(SUM(sd.total_buy_price),0) AS total_cost,
+
+            (
+                s.grand_total -
+                IFNULL(SUM(sd.total_buy_price),0)
+            ) AS gross_profit,
+
+            s.paid_amount,
+
+            IFNULL(cd.total_due,0) AS total_due,
+
+            IFNULL(cd.total_due_paid,0) AS due_paid,
+
+            (
+                IFNULL(cd.total_due,0) -
+                IFNULL(cd.total_due_paid,0)
+            ) AS current_due,
+
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        FROM sales s
+
+        LEFT JOIN customer c
+            ON c.customer_id = s.customer_id
+
+        LEFT JOIN user u
+            ON u.user_id = s.seller_id
+
+        LEFT JOIN sales_details sd
+            ON sd.sales_id = s.sales_id
+
+        LEFT JOIN
+        (
+            SELECT
+                sales_id,
+                SUM(due_amount) AS total_due,
+                SUM(paid_amount) AS total_due_paid
+            FROM customer_due
+            GROUP BY sales_id
+        ) cd
+            ON cd.sales_id = s.sales_id
+
+        
+
+        GROUP BY
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.customer_name,
+            u.user_name,
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+            s.paid_amount,
+            cd.total_due,
+            cd.total_due_paid,
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        ORDER BY s.sales_date DESC
+        ')
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\OnlineCustomerSaleController->index()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\OnlineCustomerSaleController))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:26:36 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '// COUNT(sd.sales_details_id) AS total_items,
+            sd.product_id,
+
+   ' at line 13
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('
+        SELECT
+
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.address,
+            c.phone,
+
+            COALESCE(c.customer_name,\'Walk-In Customer\') AS customer_name,
+
+            u.user_name AS seller_name,
+
+            // COUNT(sd.sales_details_id) AS total_items,
+            sd.product_id,
+
+            IFNULL(SUM(sd.product_quantity_sold),0) AS total_qty,
+
+            IFNULL(SUM(sd.total_sale_price),0) AS subtotal,
+
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+
+            IFNULL(SUM(sd.total_buy_price),0) AS total_cost,
+
+            (
+                s.grand_total -
+                IFNULL(SUM(sd.total_buy_price),0)
+            ) AS gross_profit,
+
+            s.paid_amount,
+
+            IFNULL(cd.total_due,0) AS total_due,
+
+            IFNULL(cd.total_due_paid,0) AS due_paid,
+
+            (
+                IFNULL(cd.total_due,0) -
+                IFNULL(cd.total_due_paid,0)
+            ) AS current_due,
+
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        FROM sales s
+
+        LEFT JOIN customer c
+            ON c.customer_id = s.customer_id
+
+        LEFT JOIN user u
+            ON u.user_id = s.seller_id
+
+        LEFT JOIN sales_details sd
+            ON sd.sales_id = s.sales_id
+
+        LEFT JOIN
+        (
+            SELECT
+                sales_id,
+                SUM(due_amount) AS total_due,
+                SUM(paid_amount) AS total_due_paid
+            FROM customer_due
+            GROUP BY sales_id
+        ) cd
+            ON cd.sales_id = s.sales_id
+
+        
+
+        GROUP BY
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.customer_name,
+            u.user_name,
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+            s.paid_amount,
+            cd.total_due,
+            cd.total_due_paid,
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        ORDER BY s.sales_date DESC
+        ')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('
+        SELECT
+
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.address,
+            c.phone,
+
+            COALESCE(c.customer_name,\'Walk-In Customer\') AS customer_name,
+
+            u.user_name AS seller_name,
+
+            // COUNT(sd.sales_details_id) AS total_items,
+            sd.product_id,
+
+            IFNULL(SUM(sd.product_quantity_sold),0) AS total_qty,
+
+            IFNULL(SUM(sd.total_sale_price),0) AS subtotal,
+
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+
+            IFNULL(SUM(sd.total_buy_price),0) AS total_cost,
+
+            (
+                s.grand_total -
+                IFNULL(SUM(sd.total_buy_price),0)
+            ) AS gross_profit,
+
+            s.paid_amount,
+
+            IFNULL(cd.total_due,0) AS total_due,
+
+            IFNULL(cd.total_due_paid,0) AS due_paid,
+
+            (
+                IFNULL(cd.total_due,0) -
+                IFNULL(cd.total_due_paid,0)
+            ) AS current_due,
+
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        FROM sales s
+
+        LEFT JOIN customer c
+            ON c.customer_id = s.customer_id
+
+        LEFT JOIN user u
+            ON u.user_id = s.seller_id
+
+        LEFT JOIN sales_details sd
+            ON sd.sales_id = s.sales_id
+
+        LEFT JOIN
+        (
+            SELECT
+                sales_id,
+                SUM(due_amount) AS total_due,
+                SUM(paid_amount) AS total_due_paid
+            FROM customer_due
+            GROUP BY sales_id
+        ) cd
+            ON cd.sales_id = s.sales_id
+
+        
+
+        GROUP BY
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.customer_name,
+            u.user_name,
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+            s.paid_amount,
+            cd.total_due,
+            cd.total_due_paid,
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        ORDER BY s.sales_date DESC
+        ')
+ 3 APPPATH\Controllers\OnlineCustomerSaleController.php(127): CodeIgniter\Database\BaseConnection->query('
+        SELECT
+
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.address,
+            c.phone,
+
+            COALESCE(c.customer_name,\'Walk-In Customer\') AS customer_name,
+
+            u.user_name AS seller_name,
+
+            // COUNT(sd.sales_details_id) AS total_items,
+            sd.product_id,
+
+            IFNULL(SUM(sd.product_quantity_sold),0) AS total_qty,
+
+            IFNULL(SUM(sd.total_sale_price),0) AS subtotal,
+
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+
+            IFNULL(SUM(sd.total_buy_price),0) AS total_cost,
+
+            (
+                s.grand_total -
+                IFNULL(SUM(sd.total_buy_price),0)
+            ) AS gross_profit,
+
+            s.paid_amount,
+
+            IFNULL(cd.total_due,0) AS total_due,
+
+            IFNULL(cd.total_due_paid,0) AS due_paid,
+
+            (
+                IFNULL(cd.total_due,0) -
+                IFNULL(cd.total_due_paid,0)
+            ) AS current_due,
+
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        FROM sales s
+
+        LEFT JOIN customer c
+            ON c.customer_id = s.customer_id
+
+        LEFT JOIN user u
+            ON u.user_id = s.seller_id
+
+        LEFT JOIN sales_details sd
+            ON sd.sales_id = s.sales_id
+
+        LEFT JOIN
+        (
+            SELECT
+                sales_id,
+                SUM(due_amount) AS total_due,
+                SUM(paid_amount) AS total_due_paid
+            FROM customer_due
+            GROUP BY sales_id
+        ) cd
+            ON cd.sales_id = s.sales_id
+
+        
+
+        GROUP BY
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.customer_name,
+            u.user_name,
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+            s.paid_amount,
+            cd.total_due,
+            cd.total_due_paid,
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        ORDER BY s.sales_date DESC
+        ')
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\OnlineCustomerSaleController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\OnlineCustomerSaleController))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:26:36 --> [Caused by] mysqli_sql_exception: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '// COUNT(sd.sales_details_id) AS total_items,
+            sd.product_id,
+
+   ' at line 13
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('
+        SELECT
+
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.address,
+            c.phone,
+
+            COALESCE(c.customer_name,\'Walk-In Customer\') AS customer_name,
+
+            u.user_name AS seller_name,
+
+            // COUNT(sd.sales_details_id) AS total_items,
+            sd.product_id,
+
+            IFNULL(SUM(sd.product_quantity_sold),0) AS total_qty,
+
+            IFNULL(SUM(sd.total_sale_price),0) AS subtotal,
+
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+
+            IFNULL(SUM(sd.total_buy_price),0) AS total_cost,
+
+            (
+                s.grand_total -
+                IFNULL(SUM(sd.total_buy_price),0)
+            ) AS gross_profit,
+
+            s.paid_amount,
+
+            IFNULL(cd.total_due,0) AS total_due,
+
+            IFNULL(cd.total_due_paid,0) AS due_paid,
+
+            (
+                IFNULL(cd.total_due,0) -
+                IFNULL(cd.total_due_paid,0)
+            ) AS current_due,
+
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        FROM sales s
+
+        LEFT JOIN customer c
+            ON c.customer_id = s.customer_id
+
+        LEFT JOIN user u
+            ON u.user_id = s.seller_id
+
+        LEFT JOIN sales_details sd
+            ON sd.sales_id = s.sales_id
+
+        LEFT JOIN
+        (
+            SELECT
+                sales_id,
+                SUM(due_amount) AS total_due,
+                SUM(paid_amount) AS total_due_paid
+            FROM customer_due
+            GROUP BY sales_id
+        ) cd
+            ON cd.sales_id = s.sales_id
+
+        
+
+        GROUP BY
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.customer_name,
+            u.user_name,
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+            s.paid_amount,
+            cd.total_due,
+            cd.total_due_paid,
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        ORDER BY s.sales_date DESC
+        ', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('
+        SELECT
+
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.address,
+            c.phone,
+
+            COALESCE(c.customer_name,\'Walk-In Customer\') AS customer_name,
+
+            u.user_name AS seller_name,
+
+            // COUNT(sd.sales_details_id) AS total_items,
+            sd.product_id,
+
+            IFNULL(SUM(sd.product_quantity_sold),0) AS total_qty,
+
+            IFNULL(SUM(sd.total_sale_price),0) AS subtotal,
+
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+
+            IFNULL(SUM(sd.total_buy_price),0) AS total_cost,
+
+            (
+                s.grand_total -
+                IFNULL(SUM(sd.total_buy_price),0)
+            ) AS gross_profit,
+
+            s.paid_amount,
+
+            IFNULL(cd.total_due,0) AS total_due,
+
+            IFNULL(cd.total_due_paid,0) AS due_paid,
+
+            (
+                IFNULL(cd.total_due,0) -
+                IFNULL(cd.total_due_paid,0)
+            ) AS current_due,
+
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        FROM sales s
+
+        LEFT JOIN customer c
+            ON c.customer_id = s.customer_id
+
+        LEFT JOIN user u
+            ON u.user_id = s.seller_id
+
+        LEFT JOIN sales_details sd
+            ON sd.sales_id = s.sales_id
+
+        LEFT JOIN
+        (
+            SELECT
+                sales_id,
+                SUM(due_amount) AS total_due,
+                SUM(paid_amount) AS total_due_paid
+            FROM customer_due
+            GROUP BY sales_id
+        ) cd
+            ON cd.sales_id = s.sales_id
+
+        
+
+        GROUP BY
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.customer_name,
+            u.user_name,
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+            s.paid_amount,
+            cd.total_due,
+            cd.total_due_paid,
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        ORDER BY s.sales_date DESC
+        ')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('
+        SELECT
+
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.address,
+            c.phone,
+
+            COALESCE(c.customer_name,\'Walk-In Customer\') AS customer_name,
+
+            u.user_name AS seller_name,
+
+            // COUNT(sd.sales_details_id) AS total_items,
+            sd.product_id,
+
+            IFNULL(SUM(sd.product_quantity_sold),0) AS total_qty,
+
+            IFNULL(SUM(sd.total_sale_price),0) AS subtotal,
+
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+
+            IFNULL(SUM(sd.total_buy_price),0) AS total_cost,
+
+            (
+                s.grand_total -
+                IFNULL(SUM(sd.total_buy_price),0)
+            ) AS gross_profit,
+
+            s.paid_amount,
+
+            IFNULL(cd.total_due,0) AS total_due,
+
+            IFNULL(cd.total_due_paid,0) AS due_paid,
+
+            (
+                IFNULL(cd.total_due,0) -
+                IFNULL(cd.total_due_paid,0)
+            ) AS current_due,
+
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        FROM sales s
+
+        LEFT JOIN customer c
+            ON c.customer_id = s.customer_id
+
+        LEFT JOIN user u
+            ON u.user_id = s.seller_id
+
+        LEFT JOIN sales_details sd
+            ON sd.sales_id = s.sales_id
+
+        LEFT JOIN
+        (
+            SELECT
+                sales_id,
+                SUM(due_amount) AS total_due,
+                SUM(paid_amount) AS total_due_paid
+            FROM customer_due
+            GROUP BY sales_id
+        ) cd
+            ON cd.sales_id = s.sales_id
+
+        
+
+        GROUP BY
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.customer_name,
+            u.user_name,
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+            s.paid_amount,
+            cd.total_due,
+            cd.total_due_paid,
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        ORDER BY s.sales_date DESC
+        ')
+ 4 APPPATH\Controllers\OnlineCustomerSaleController.php(127): CodeIgniter\Database\BaseConnection->query('
+        SELECT
+
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.address,
+            c.phone,
+
+            COALESCE(c.customer_name,\'Walk-In Customer\') AS customer_name,
+
+            u.user_name AS seller_name,
+
+            // COUNT(sd.sales_details_id) AS total_items,
+            sd.product_id,
+
+            IFNULL(SUM(sd.product_quantity_sold),0) AS total_qty,
+
+            IFNULL(SUM(sd.total_sale_price),0) AS subtotal,
+
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+
+            IFNULL(SUM(sd.total_buy_price),0) AS total_cost,
+
+            (
+                s.grand_total -
+                IFNULL(SUM(sd.total_buy_price),0)
+            ) AS gross_profit,
+
+            s.paid_amount,
+
+            IFNULL(cd.total_due,0) AS total_due,
+
+            IFNULL(cd.total_due_paid,0) AS due_paid,
+
+            (
+                IFNULL(cd.total_due,0) -
+                IFNULL(cd.total_due_paid,0)
+            ) AS current_due,
+
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        FROM sales s
+
+        LEFT JOIN customer c
+            ON c.customer_id = s.customer_id
+
+        LEFT JOIN user u
+            ON u.user_id = s.seller_id
+
+        LEFT JOIN sales_details sd
+            ON sd.sales_id = s.sales_id
+
+        LEFT JOIN
+        (
+            SELECT
+                sales_id,
+                SUM(due_amount) AS total_due,
+                SUM(paid_amount) AS total_due_paid
+            FROM customer_due
+            GROUP BY sales_id
+        ) cd
+            ON cd.sales_id = s.sales_id
+
+        
+
+        GROUP BY
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.customer_name,
+            u.user_name,
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+            s.paid_amount,
+            cd.total_due,
+            cd.total_due_paid,
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        ORDER BY s.sales_date DESC
+        ')
+ 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\OnlineCustomerSaleController->index()
+ 6 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\OnlineCustomerSaleController))
+ 7 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-12-08 10:26:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+ERROR - 2026-12-08 10:26:52 --> mysqli_sql_exception: Expression #8 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'pharmacy_db.sd.product_id' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by in C:\laragon\www\pharmacy-project\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\laragon\www\pharmacy-project\system\Database\MySQLi\Connection.php(327): mysqli->query('\r\n        SELEC...', 0)
+#1 C:\laragon\www\pharmacy-project\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('\r\n        SELEC...')
+#2 C:\laragon\www\pharmacy-project\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('\r\n        SELEC...')
+#3 C:\laragon\www\pharmacy-project\app\Controllers\OnlineCustomerSaleController.php(127): CodeIgniter\Database\BaseConnection->query('\r\n        SELEC...')
+#4 C:\laragon\www\pharmacy-project\system\CodeIgniter.php(933): App\Controllers\OnlineCustomerSaleController->index()
+#5 C:\laragon\www\pharmacy-project\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\OnlineCustomerSaleController))
+#6 C:\laragon\www\pharmacy-project\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#7 C:\laragon\www\pharmacy-project\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#8 C:\laragon\www\pharmacy-project\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#9 C:\laragon\www\pharmacy-project\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#10 {main}
+CRITICAL - 2026-12-08 10:26:52 --> CodeIgniter\Database\Exceptions\DatabaseException: Expression #8 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'pharmacy_db.sd.product_id' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by
+[Method: GET, Route: reports/customer-sale]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 APPPATH\Controllers\OnlineCustomerSaleController.php(127): CodeIgniter\Database\BaseConnection->query('
+        SELECT
+
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.address,
+            c.phone,
+
+            COALESCE(c.customer_name,\'Walk-In Customer\') AS customer_name,
+
+            u.user_name AS seller_name,
+
+       
+            sd.product_id,
+
+            IFNULL(SUM(sd.product_quantity_sold),0) AS total_qty,
+
+            IFNULL(SUM(sd.total_sale_price),0) AS subtotal,
+
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+
+            IFNULL(SUM(sd.total_buy_price),0) AS total_cost,
+
+            (
+                s.grand_total -
+                IFNULL(SUM(sd.total_buy_price),0)
+            ) AS gross_profit,
+
+            s.paid_amount,
+
+            IFNULL(cd.total_due,0) AS total_due,
+
+            IFNULL(cd.total_due_paid,0) AS due_paid,
+
+            (
+                IFNULL(cd.total_due,0) -
+                IFNULL(cd.total_due_paid,0)
+            ) AS current_due,
+
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        FROM sales s
+
+        LEFT JOIN customer c
+            ON c.customer_id = s.customer_id
+
+        LEFT JOIN user u
+            ON u.user_id = s.seller_id
+
+        LEFT JOIN sales_details sd
+            ON sd.sales_id = s.sales_id
+
+        LEFT JOIN
+        (
+            SELECT
+                sales_id,
+                SUM(due_amount) AS total_due,
+                SUM(paid_amount) AS total_due_paid
+            FROM customer_due
+            GROUP BY sales_id
+        ) cd
+            ON cd.sales_id = s.sales_id
+
+        
+
+        GROUP BY
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.customer_name,
+            u.user_name,
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+            s.paid_amount,
+            cd.total_due,
+            cd.total_due_paid,
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        ORDER BY s.sales_date DESC
+        ')
+ 2 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\OnlineCustomerSaleController->index()
+ 3 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\OnlineCustomerSaleController))
+ 4 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 5 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 6 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 7 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:26:52 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Expression #8 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'pharmacy_db.sd.product_id' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('
+        SELECT
+
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.address,
+            c.phone,
+
+            COALESCE(c.customer_name,\'Walk-In Customer\') AS customer_name,
+
+            u.user_name AS seller_name,
+
+       
+            sd.product_id,
+
+            IFNULL(SUM(sd.product_quantity_sold),0) AS total_qty,
+
+            IFNULL(SUM(sd.total_sale_price),0) AS subtotal,
+
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+
+            IFNULL(SUM(sd.total_buy_price),0) AS total_cost,
+
+            (
+                s.grand_total -
+                IFNULL(SUM(sd.total_buy_price),0)
+            ) AS gross_profit,
+
+            s.paid_amount,
+
+            IFNULL(cd.total_due,0) AS total_due,
+
+            IFNULL(cd.total_due_paid,0) AS due_paid,
+
+            (
+                IFNULL(cd.total_due,0) -
+                IFNULL(cd.total_due_paid,0)
+            ) AS current_due,
+
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        FROM sales s
+
+        LEFT JOIN customer c
+            ON c.customer_id = s.customer_id
+
+        LEFT JOIN user u
+            ON u.user_id = s.seller_id
+
+        LEFT JOIN sales_details sd
+            ON sd.sales_id = s.sales_id
+
+        LEFT JOIN
+        (
+            SELECT
+                sales_id,
+                SUM(due_amount) AS total_due,
+                SUM(paid_amount) AS total_due_paid
+            FROM customer_due
+            GROUP BY sales_id
+        ) cd
+            ON cd.sales_id = s.sales_id
+
+        
+
+        GROUP BY
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.customer_name,
+            u.user_name,
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+            s.paid_amount,
+            cd.total_due,
+            cd.total_due_paid,
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        ORDER BY s.sales_date DESC
+        ')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('
+        SELECT
+
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.address,
+            c.phone,
+
+            COALESCE(c.customer_name,\'Walk-In Customer\') AS customer_name,
+
+            u.user_name AS seller_name,
+
+       
+            sd.product_id,
+
+            IFNULL(SUM(sd.product_quantity_sold),0) AS total_qty,
+
+            IFNULL(SUM(sd.total_sale_price),0) AS subtotal,
+
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+
+            IFNULL(SUM(sd.total_buy_price),0) AS total_cost,
+
+            (
+                s.grand_total -
+                IFNULL(SUM(sd.total_buy_price),0)
+            ) AS gross_profit,
+
+            s.paid_amount,
+
+            IFNULL(cd.total_due,0) AS total_due,
+
+            IFNULL(cd.total_due_paid,0) AS due_paid,
+
+            (
+                IFNULL(cd.total_due,0) -
+                IFNULL(cd.total_due_paid,0)
+            ) AS current_due,
+
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        FROM sales s
+
+        LEFT JOIN customer c
+            ON c.customer_id = s.customer_id
+
+        LEFT JOIN user u
+            ON u.user_id = s.seller_id
+
+        LEFT JOIN sales_details sd
+            ON sd.sales_id = s.sales_id
+
+        LEFT JOIN
+        (
+            SELECT
+                sales_id,
+                SUM(due_amount) AS total_due,
+                SUM(paid_amount) AS total_due_paid
+            FROM customer_due
+            GROUP BY sales_id
+        ) cd
+            ON cd.sales_id = s.sales_id
+
+        
+
+        GROUP BY
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.customer_name,
+            u.user_name,
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+            s.paid_amount,
+            cd.total_due,
+            cd.total_due_paid,
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        ORDER BY s.sales_date DESC
+        ')
+ 3 APPPATH\Controllers\OnlineCustomerSaleController.php(127): CodeIgniter\Database\BaseConnection->query('
+        SELECT
+
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.address,
+            c.phone,
+
+            COALESCE(c.customer_name,\'Walk-In Customer\') AS customer_name,
+
+            u.user_name AS seller_name,
+
+       
+            sd.product_id,
+
+            IFNULL(SUM(sd.product_quantity_sold),0) AS total_qty,
+
+            IFNULL(SUM(sd.total_sale_price),0) AS subtotal,
+
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+
+            IFNULL(SUM(sd.total_buy_price),0) AS total_cost,
+
+            (
+                s.grand_total -
+                IFNULL(SUM(sd.total_buy_price),0)
+            ) AS gross_profit,
+
+            s.paid_amount,
+
+            IFNULL(cd.total_due,0) AS total_due,
+
+            IFNULL(cd.total_due_paid,0) AS due_paid,
+
+            (
+                IFNULL(cd.total_due,0) -
+                IFNULL(cd.total_due_paid,0)
+            ) AS current_due,
+
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        FROM sales s
+
+        LEFT JOIN customer c
+            ON c.customer_id = s.customer_id
+
+        LEFT JOIN user u
+            ON u.user_id = s.seller_id
+
+        LEFT JOIN sales_details sd
+            ON sd.sales_id = s.sales_id
+
+        LEFT JOIN
+        (
+            SELECT
+                sales_id,
+                SUM(due_amount) AS total_due,
+                SUM(paid_amount) AS total_due_paid
+            FROM customer_due
+            GROUP BY sales_id
+        ) cd
+            ON cd.sales_id = s.sales_id
+
+        
+
+        GROUP BY
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.customer_name,
+            u.user_name,
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+            s.paid_amount,
+            cd.total_due,
+            cd.total_due_paid,
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        ORDER BY s.sales_date DESC
+        ')
+ 4 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\OnlineCustomerSaleController->index()
+ 5 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\OnlineCustomerSaleController))
+ 6 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 7 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 8 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+ 9 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+CRITICAL - 2026-12-08 10:26:52 --> [Caused by] mysqli_sql_exception: Expression #8 of SELECT list is not in GROUP BY clause and contains nonaggregated column 'pharmacy_db.sd.product_id' which is not functionally dependent on columns in GROUP BY clause; this is incompatible with sql_mode=only_full_group_by
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('
+        SELECT
+
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.address,
+            c.phone,
+
+            COALESCE(c.customer_name,\'Walk-In Customer\') AS customer_name,
+
+            u.user_name AS seller_name,
+
+       
+            sd.product_id,
+
+            IFNULL(SUM(sd.product_quantity_sold),0) AS total_qty,
+
+            IFNULL(SUM(sd.total_sale_price),0) AS subtotal,
+
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+
+            IFNULL(SUM(sd.total_buy_price),0) AS total_cost,
+
+            (
+                s.grand_total -
+                IFNULL(SUM(sd.total_buy_price),0)
+            ) AS gross_profit,
+
+            s.paid_amount,
+
+            IFNULL(cd.total_due,0) AS total_due,
+
+            IFNULL(cd.total_due_paid,0) AS due_paid,
+
+            (
+                IFNULL(cd.total_due,0) -
+                IFNULL(cd.total_due_paid,0)
+            ) AS current_due,
+
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        FROM sales s
+
+        LEFT JOIN customer c
+            ON c.customer_id = s.customer_id
+
+        LEFT JOIN user u
+            ON u.user_id = s.seller_id
+
+        LEFT JOIN sales_details sd
+            ON sd.sales_id = s.sales_id
+
+        LEFT JOIN
+        (
+            SELECT
+                sales_id,
+                SUM(due_amount) AS total_due,
+                SUM(paid_amount) AS total_due_paid
+            FROM customer_due
+            GROUP BY sales_id
+        ) cd
+            ON cd.sales_id = s.sales_id
+
+        
+
+        GROUP BY
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.customer_name,
+            u.user_name,
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+            s.paid_amount,
+            cd.total_due,
+            cd.total_due_paid,
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        ORDER BY s.sales_date DESC
+        ', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('
+        SELECT
+
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.address,
+            c.phone,
+
+            COALESCE(c.customer_name,\'Walk-In Customer\') AS customer_name,
+
+            u.user_name AS seller_name,
+
+       
+            sd.product_id,
+
+            IFNULL(SUM(sd.product_quantity_sold),0) AS total_qty,
+
+            IFNULL(SUM(sd.total_sale_price),0) AS subtotal,
+
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+
+            IFNULL(SUM(sd.total_buy_price),0) AS total_cost,
+
+            (
+                s.grand_total -
+                IFNULL(SUM(sd.total_buy_price),0)
+            ) AS gross_profit,
+
+            s.paid_amount,
+
+            IFNULL(cd.total_due,0) AS total_due,
+
+            IFNULL(cd.total_due_paid,0) AS due_paid,
+
+            (
+                IFNULL(cd.total_due,0) -
+                IFNULL(cd.total_due_paid,0)
+            ) AS current_due,
+
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        FROM sales s
+
+        LEFT JOIN customer c
+            ON c.customer_id = s.customer_id
+
+        LEFT JOIN user u
+            ON u.user_id = s.seller_id
+
+        LEFT JOIN sales_details sd
+            ON sd.sales_id = s.sales_id
+
+        LEFT JOIN
+        (
+            SELECT
+                sales_id,
+                SUM(due_amount) AS total_due,
+                SUM(paid_amount) AS total_due_paid
+            FROM customer_due
+            GROUP BY sales_id
+        ) cd
+            ON cd.sales_id = s.sales_id
+
+        
+
+        GROUP BY
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.customer_name,
+            u.user_name,
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+            s.paid_amount,
+            cd.total_due,
+            cd.total_due_paid,
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        ORDER BY s.sales_date DESC
+        ')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('
+        SELECT
+
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.address,
+            c.phone,
+
+            COALESCE(c.customer_name,\'Walk-In Customer\') AS customer_name,
+
+            u.user_name AS seller_name,
+
+       
+            sd.product_id,
+
+            IFNULL(SUM(sd.product_quantity_sold),0) AS total_qty,
+
+            IFNULL(SUM(sd.total_sale_price),0) AS subtotal,
+
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+
+            IFNULL(SUM(sd.total_buy_price),0) AS total_cost,
+
+            (
+                s.grand_total -
+                IFNULL(SUM(sd.total_buy_price),0)
+            ) AS gross_profit,
+
+            s.paid_amount,
+
+            IFNULL(cd.total_due,0) AS total_due,
+
+            IFNULL(cd.total_due_paid,0) AS due_paid,
+
+            (
+                IFNULL(cd.total_due,0) -
+                IFNULL(cd.total_due_paid,0)
+            ) AS current_due,
+
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        FROM sales s
+
+        LEFT JOIN customer c
+            ON c.customer_id = s.customer_id
+
+        LEFT JOIN user u
+            ON u.user_id = s.seller_id
+
+        LEFT JOIN sales_details sd
+            ON sd.sales_id = s.sales_id
+
+        LEFT JOIN
+        (
+            SELECT
+                sales_id,
+                SUM(due_amount) AS total_due,
+                SUM(paid_amount) AS total_due_paid
+            FROM customer_due
+            GROUP BY sales_id
+        ) cd
+            ON cd.sales_id = s.sales_id
+
+        
+
+        GROUP BY
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.customer_name,
+            u.user_name,
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+            s.paid_amount,
+            cd.total_due,
+            cd.total_due_paid,
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        ORDER BY s.sales_date DESC
+        ')
+ 4 APPPATH\Controllers\OnlineCustomerSaleController.php(127): CodeIgniter\Database\BaseConnection->query('
+        SELECT
+
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.address,
+            c.phone,
+
+            COALESCE(c.customer_name,\'Walk-In Customer\') AS customer_name,
+
+            u.user_name AS seller_name,
+
+       
+            sd.product_id,
+
+            IFNULL(SUM(sd.product_quantity_sold),0) AS total_qty,
+
+            IFNULL(SUM(sd.total_sale_price),0) AS subtotal,
+
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+
+            IFNULL(SUM(sd.total_buy_price),0) AS total_cost,
+
+            (
+                s.grand_total -
+                IFNULL(SUM(sd.total_buy_price),0)
+            ) AS gross_profit,
+
+            s.paid_amount,
+
+            IFNULL(cd.total_due,0) AS total_due,
+
+            IFNULL(cd.total_due_paid,0) AS due_paid,
+
+            (
+                IFNULL(cd.total_due,0) -
+                IFNULL(cd.total_due_paid,0)
+            ) AS current_due,
+
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        FROM sales s
+
+        LEFT JOIN customer c
+            ON c.customer_id = s.customer_id
+
+        LEFT JOIN user u
+            ON u.user_id = s.seller_id
+
+        LEFT JOIN sales_details sd
+            ON sd.sales_id = s.sales_id
+
+        LEFT JOIN
+        (
+            SELECT
+                sales_id,
+                SUM(due_amount) AS total_due,
+                SUM(paid_amount) AS total_due_paid
+            FROM customer_due
+            GROUP BY sales_id
+        ) cd
+            ON cd.sales_id = s.sales_id
+
+        
+
+        GROUP BY
+            s.sales_id,
+            s.sales_invoice,
+            s.sales_date,
+            c.customer_name,
+            u.user_name,
+            s.product_discount,
+            s.product_vat,
+            s.other_charge_on_all,
+            s.grand_total,
+            s.paid_amount,
+            cd.total_due,
+            cd.total_due_paid,
+            s.payment_status,
+            s.payment_type,
+            s.return_status
+
+        ORDER BY s.sales_date DESC
+        ')
+ 5 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\OnlineCustomerSaleController->index()
+ 6 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\OnlineCustomerSaleController))
+ 7 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 8 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+ 9 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+10 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+DEBUG - 2026-12-08 10:29:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:34:07 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:34:38 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:34:44 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:34:57 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:35:00 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:38:19 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:38:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:40:18 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:40:26 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:40:30 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:41:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:41:55 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:42:34 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:51:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:52:59 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:54:15 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:54:48 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:55:32 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:55:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:55:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:55:53 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:56:03 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:58:20 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:58:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:58:33 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:58:39 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:58:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:58:52 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:59:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:59:08 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:59:12 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:59:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:59:23 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:59:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:59:31 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 10:59:36 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:01:13 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.
+DEBUG - 2026-12-08 11:32:14 --> Session: Class initialized using 'CodeIgniter\Session\Handlers\FileHandler' driver.

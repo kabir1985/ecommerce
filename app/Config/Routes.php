@@ -9,20 +9,26 @@ $routes->get('/', 'ShopController::index');
 //$routes->get('shop/product/(:num)', 'ShopController::productDetails/$1');
 $routes->get('shop/(:segment)', 'ShopController::productDetails/$1');
 
-
 $routes->get('login', 'LoginController::index');
 $routes->post('login/auth', 'LoginController::auth');
 
+// ========================================
+// PUBLIC ONLINE ORDER ROUTES
+// ========================================
 
-//$routes->get('shop', 'ShopController::index');
+$routes->post('online-order/place', 'OnlineOrderController::placeOrder');
 
+$routes->get('online-order/success/(:num)', 'OnlineOrderController::success/$1');
+
+// ========================================
+// ADMIN ROUTES (LOGIN REQUIRED)
+// =========================================
 
 $routes->group('', ['filter' => 'auth'], function ($routes) {
-
     $routes->get('logout', 'LoginController::logout');
-
     $routes->get('dashboard', 'DashboardController::index');
 
+ // POS Routes
     $routes->group('pos', function ($routes) {
         $routes->get('/', 'PosController::index');
         $routes->post('sale', 'PosController::sale');
@@ -30,17 +36,10 @@ $routes->group('', ['filter' => 'auth'], function ($routes) {
         $routes->post('resume-sale/(:num)', 'PosController::resume_sale/$1');
         $routes->post('delete-held-sale/(:num)', 'PosController::delete_held_sale/$1');
         $routes->post('update-hold-sale', 'PosController::update_hold_sale');
-        //$routes->post('products', 'PosController::products');
         $routes->post('filterProducts', 'PosController::filterProducts');
         $routes->get('product-search', 'PosController::productSearch');
 
     });
-
-    $routes->post('online-order/place','OnlineOrderController::placeOrder');
-    $routes->get('online-order/success/(:num)','OnlineOrderController::success/$1');
-
-    
-
 
     $routes->get('invoice/(:num)', 'PdfController::invoice/$1');
 
@@ -59,7 +58,7 @@ $routes->group('', ['filter' => 'auth'], function ($routes) {
         $routes->post('update', 'ProductController::update');
         $routes->post('delete', 'ProductController::delete');
         //$routes->post('import-csv','ProductController::importCsv');
-       // $routes->get('download-template','ProductController::downloadTemplate');
+        // $routes->get('download-template','ProductController::downloadTemplate');
     });
 
     $routes->group('ajax', function ($routes) {
@@ -101,7 +100,7 @@ $routes->group('', ['filter' => 'auth'], function ($routes) {
         $routes->post('update', 'ProductBrandController::update');
         $routes->post('delete', 'ProductBrandController::delete');
         $routes->post('brand-create-ajax', 'ProductBrandController::brandCreateAjax'); //From Views/product/NewProductAdd.php
-       // $routes->post('initial-product-brand', 'ProductBrandController::brand_call'); //From Views/product/NewProductAdd.php
+        // $routes->post('initial-product-brand', 'ProductBrandController::brand_call'); //From Views/product/NewProductAdd.php
 
     });
 
@@ -160,7 +159,7 @@ $routes->group('', ['filter' => 'auth'], function ($routes) {
         $routes->post('create', 'CustomerController::create');
         $routes->post('update', 'CustomerController::update');
         $routes->post('delete', 'CustomerController::delete');
-        $routes->post('account-statement-data','CustomerController::CustomerAccountStatementData');
+        $routes->post('account-statement-data', 'CustomerController::CustomerAccountStatementData');
         $routes->get('account-statement', 'CustomerController::CustomerAccountStatementView');
     });
 
@@ -168,7 +167,7 @@ $routes->group('', ['filter' => 'auth'], function ($routes) {
         $routes->get('due-collection', 'DuePaymentController::index');
         // $routes->get('collect/(:num)', 'DuePaymentController::collect/$1');
         $routes->post('collection-save', 'DuePaymentController::save');
-       // $routes->get('cus-acc-stmt', 'CustomerController::CustomerAccountStatementView');
+        // $routes->get('cus-acc-stmt', 'CustomerController::CustomerAccountStatementView');
     });
 
     $routes->group('customer-group', function ($routes) {
@@ -204,11 +203,6 @@ $routes->group('', ['filter' => 'auth'], function ($routes) {
         $routes->get('view/(:num)', 'StockAdjustmentController::edit/$1'
         );
 
-        // $routes->post(
-        //     'update/(:num)',
-        //     'StockAdjustmentController::update/$1'
-        // );
-
     });
 
     $routes->group('user', function ($routes) {
@@ -233,6 +227,7 @@ $routes->group('', ['filter' => 'auth'], function ($routes) {
         $routes->get('profit-loss', 'ProfitLossController::index');
         $routes->get('expense', 'ExpenseReportController::index');
         $routes->get('customer', 'CustomerReportController::index');
+        $routes->get('customer-sale', 'OnlineCustomerSaleController::index');
         $routes->get('purchase-list', 'StockReportController::index');
         $routes->post('PLReport', 'ProfitLossController::profitlosspdfcreate'); // From report/profitloss_report.php
     });

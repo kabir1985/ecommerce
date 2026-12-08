@@ -7,7 +7,7 @@ $this->section('content');
 |--------------------------------------------------------------------------
 | PRODUCT IMAGE PROCESSING
 |--------------------------------------------------------------------------
-*/
+ */
 
 // Get product images from Controller
 $rawImages = $product['product_images'] ?? [];
@@ -28,7 +28,7 @@ foreach ($rawImages as $image) {
             $images[] = [
                 'image_name' => $image['image_name'],
                 'is_primary' => (int) ($image['is_primary'] ?? 0),
-                'sort_order' => (int) ($image['sort_order'] ?? 0)
+                'sort_order' => (int) ($image['sort_order'] ?? 0),
             ];
         }
 
@@ -37,11 +37,10 @@ foreach ($rawImages as $image) {
         $images[] = [
             'image_name' => $image,
             'is_primary' => 0,
-            'sort_order' => 0
+            'sort_order' => 0,
         ];
     }
 }
-
 
 // Fallback to products.product_image
 if (
@@ -53,10 +52,9 @@ if (
     $images[] = [
         'image_name' => $product['product_image'],
         'is_primary' => 1,
-        'sort_order' => 1
+        'sort_order' => 1,
     ];
 }
-
 
 // Sort primary image first
 usort($images, function ($a, $b) {
@@ -67,7 +65,6 @@ usort($images, function ($a, $b) {
 
     return $a['sort_order'] <=> $b['sort_order'];
 });
-
 
 // Remove duplicate images
 $uniqueImages = [];
@@ -84,16 +81,14 @@ foreach ($images as $image) {
 
 $images = $uniqueImages;
 
-
 // Image paths
 $imageBasePath = base_url('public/uploads/');
 $placeholder = base_url('assets/images/product-placeholder.svg');
 
-
 // Main image
 $mainImage = !empty($images)
-    ? $imageBasePath . $images[0]['image_name']
-    : $placeholder;
+? $imageBasePath . $images[0]['image_name']
+: $placeholder;
 
 ?>
 
@@ -101,15 +96,15 @@ $mainImage = !empty($images)
 
 <article class="product-card detail-cart-product"
 
-    data-id="<?= esc($product['product_id']) ?>"
+    data-id="<?=esc($product['product_id'])?>"
 
-    data-name="<?= esc($product['product_name']) ?>"
+    data-name="<?=esc($product['product_name'])?>"
 
-    data-price="<?= esc($product['selling_unit_price'] ?? 0) ?>"
+    data-price="<?=esc($product['selling_unit_price'] ?? 0)?>"
 
-    data-stock="<?= esc($product['total_stock'] ?? 0) ?>"
+    data-stock="<?=esc($product['total_stock'] ?? 0)?>"
 
-    data-image="<?= esc($mainImage) ?>">
+    data-image="<?=esc($mainImage)?>">
 
 
         <div class="product-detail-layout">
@@ -130,11 +125,11 @@ $mainImage = !empty($images)
 
                         id="mainProductImage"
 
-                        src="<?= esc($mainImage) ?>"
+                        src="<?=esc($mainImage)?>"
 
-                        alt="<?= esc($product['product_name']) ?>"
+                        alt="<?=esc($product['product_name'])?>"
 
-                        onerror="this.onerror=null;this.src='<?= esc($placeholder) ?>';"
+                        onerror="this.onerror=null;this.src='<?=esc($placeholder)?>';"
 
                     >
 
@@ -153,21 +148,21 @@ $mainImage = !empty($images)
 
                                 type="button"
 
-                                class="product-thumbnail <?= $index === 0 ? 'active' : '' ?>"
+                                class="product-thumbnail <?=$index === 0 ? 'active' : ''?>"
 
                                 onclick="changeProductImage(this)"
 
-                                aria-label="View product image <?= $index + 1 ?>"
+                                aria-label="View product image <?=$index + 1?>"
 
                             >
 
                                 <img
 
-                                    src="<?= esc($imageBasePath . $image['image_name']) ?>"
+                                    src="<?=esc($imageBasePath . $image['image_name'])?>"
 
-                                    alt="<?= esc($product['product_name']) ?> image <?= $index + 1 ?>"
+                                    alt="<?=esc($product['product_name'])?> image <?=$index + 1?>"
 
-                                    onerror="this.onerror=null;this.src='<?= esc($placeholder) ?>';"
+                                    onerror="this.onerror=null;this.src='<?=esc($placeholder)?>';"
 
                                 >
 
@@ -194,7 +189,7 @@ $mainImage = !empty($images)
 
                 <span class="product-category">
 
-                    <?= esc($product['category_name'] ?? 'Home essentials') ?>
+                    <?=esc($product['category_name'] ?? 'Home essentials')?>
 
                 </span>
 
@@ -203,7 +198,7 @@ $mainImage = !empty($images)
 
                 <h1>
 
-                    <?= esc($product['product_name']) ?>
+                    <?=esc($product['product_name'])?>
 
                 </h1>
 
@@ -212,7 +207,7 @@ $mainImage = !empty($images)
 
                 <h2>
 
-                    ৳<?= number_format((float) $product['selling_unit_price'], 2) ?>
+                    ৳<?=number_format((float) $product['selling_unit_price'], 2)?>
 
                 </h2>
 
@@ -221,13 +216,13 @@ $mainImage = !empty($images)
 
                 <p class="stock-label">
 
-                    <?= (float) $product['total_stock'] > 0
+                    <?=(float) $product['total_stock'] > 0
 
-                        ? 'স্টকে আছে'
+? 'স্টকে আছে'
 
-                        : 'স্টক শেষ'
+: 'স্টক শেষ'
 
-                    ?>
+?>
 
                 </p>
 
@@ -236,30 +231,18 @@ $mainImage = !empty($images)
 
                 <p>
 
-                    <?= esc(
+                    <?=esc(
 
-                        $product['description']
+    $product['description'] ?? $product['product_description'] ?? 'আপনার প্রতিদিনের ব্যবহারের জন্য একটি প্রয়োজনীয় পণ্য।'
 
-                        ?? $product['product_description']
-
-                        ?? 'আপনার প্রতিদিনের ব্যবহারের জন্য একটি প্রয়োজনীয় পণ্য।'
-
-                    ) ?>
+)?>
 
                 </p>
 
 
                 <!-- ADD TO CART -->
 
-                <button
-
-                    type="button"
-
-                    class="add-to-cart"
-
-                    <?= (float) $product['total_stock'] <= 0 ? 'disabled' : '' ?>
-
-                >
+                <button type="button" class="add-to-cart" <?=(float) $product['total_stock'] <= 0 ? 'disabled' : ''?> >
 
                     + Add to Cart
 
@@ -268,7 +251,7 @@ $mainImage = !empty($images)
 
                 <!-- PRODUCT BENEFITS -->
 
-                <div class="product-benefits">
+                <!-- <div class="product-benefits">
 
                     <p>✓ Quality products</p>
 
@@ -276,7 +259,111 @@ $mainImage = !empty($images)
 
                     <p>✓ Friendly customer support</p>
 
-                </div>
+                </div> -->
+
+
+
+
+<!------------------Delivery Card--------------------------------->
+
+ <div class="delivery-info-card">
+
+<!-- Delivery -->
+<div class="delivery-info-item">
+    <div class="delivery-icon">
+        <i class="fa-solid fa-truck-fast"></i>
+    </div>
+    <div class="delivery-content">
+        <h6>সম্ভাব্য ডেলিভারি</h6>
+        <?php
+$tomorrow = strtotime('+1 day');
+
+$banglaMonths = [
+    'January' => 'জানুয়ারি',
+    'February' => 'ফেব্রুয়ারি',
+    'March' => 'মার্চ',
+    'April' => 'এপ্রিল',
+    'May' => 'মে',
+    'June' => 'জুন',
+    'July' => 'জুলাই',
+    'August' => 'আগস্ট',
+    'September' => 'সেপ্টেম্বর',
+    'October' => 'অক্টোবর',
+    'November' => 'নভেম্বর',
+    'December' => 'ডিসেম্বর',
+];
+
+$banglaDays = [
+    'Sunday' => 'রবিবার',
+    'Monday' => 'সোমবার',
+    'Tuesday' => 'মঙ্গলবার',
+    'Wednesday' => 'বুধবার',
+    'Thursday' => 'বৃহস্পতিবার',
+    'Friday' => 'শুক্রবার',
+    'Saturday' => 'শনিবার',
+];
+
+$date = strtr(date('j', $tomorrow), [
+    '0' => '০',
+    '1' => '১',
+    '2' => '২',
+    '3' => '৩',
+    '4' => '৪',
+    '5' => '৫',
+    '6' => '৬',
+    '7' => '৭',
+    '8' => '৮',
+    '9' => '৯'
+]);
+
+$day = $banglaDays[date('l', $tomorrow)];
+
+$month = $banglaMonths[date('F', $tomorrow)];
+?>
+
+<p>
+    আগামীকাল <?=$date?> <?=$month?>, <?=$day?>
+    এর মধ্যে পৌঁছাবে, ইনশাআল্লাহ
+</p>
+    </div>
+</div>
+
+<!-- Shipping -->
+<div class="delivery-info-item">
+    <div class="delivery-icon">
+        <i class="fa-solid fa-box"></i>
+    </div>
+    <div class="delivery-content">
+        <h6>শিপিং চার্জ</h6>
+        <p>আরও ১টি নিলেও শিপিং চার্জ একই থাকবে</p>
+    </div>
+</div>
+
+<!-- Return -->
+<div class="delivery-info-item">
+    <div class="delivery-icon">
+        <i class="fa-solid fa-rotate-left"></i>
+    </div>
+    <div class="delivery-content">
+        <h6>৭ দিনের হ্যাপি রিটার্ন সুবিধা!</h6>
+        <p>শর্তসাপেক্ষে ৭ দিনের মধ্যে রিটার্ন সুবিধা</p>
+    </div>
+</div>
+
+<!-- Info -->
+<div class="delivery-info-footer">
+    <i class="fa-solid fa-circle-info"></i>
+    <span>রিটার্ন পলিসি ও বিস্তারিত</span>
+</div>
+
+</div>
+<!-----------------------------Delivery Card End------------------------------------------>
+
+
+
+
+
+
 
 
             </div>
@@ -330,11 +417,11 @@ $mainImage = !empty($images)
                         <tr>
 
                             <td class="specification-name">
-                                <?= esc($specification['specification_name']) ?>
+                                <?=esc($specification['specification_name'])?>
                             </td>
 
                             <td class="specification-value">
-                                <?= nl2br(esc($specification['specification_value'])) ?>
+                                <?=nl2br(esc($specification['specification_value']))?>
                             </td>
 
                         </tr>
