@@ -57,6 +57,7 @@
   </header>
 
 
+
   <main>
     <?= $this->renderSection('content') ?>
   </main>
@@ -265,7 +266,7 @@
 <script src="<?= base_url('assets/js/app.js') ?>"></script>
 
 <script>
-  
+
 document.addEventListener('click', function (e) {
 
     const checkoutButton = e.target.closest('#checkout-open');

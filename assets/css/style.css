@@ -2349,3 +2349,140 @@ footer {
 }
 
 
+
+/* =========================================
+   GHOR SAJI - HEADER MENU ALIGNMENT FIX
+========================================= */
+
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    flex-shrink: 0;
+}
+
+.site-header nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    flex: 1;
+    white-space: nowrap;
+}
+
+.customer-account {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.customer-account form {
+    display: flex;
+    margin: 0;
+}
+
+.account-link,
+.logout-link,
+.login-link {
+    white-space: nowrap;
+    padding: 9px 12px;
+}
+
+.header-cart {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .site-header {
+        gap: 10px;
+    }
+
+    .site-header nav {
+        gap: 12px;
+        font-size: 14px;
+    }
+
+    .account-link,
+    .logout-link,
+    .login-link {
+        padding: 8px 9px;
+        font-size: 12px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+    .site-header {
+        height: 70px;
+        padding: 0 12px;
+        gap: 8px;
+    }
+
+    .brand {
+        font-size: 19px;
+        gap: 6px;
+    }
+
+    .brand-mark {
+        width: 35px;
+        height: 35px;
+        flex-shrink: 0;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin: 0;
+        padding: 5px;
+        flex-shrink: 0;
+    }
+
+    .site-header nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        width: 100%;
+        padding: 18px 20px;
+        background: #fff;
+        box-shadow: 0 12px 18px #0001;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        z-index: 100;
+    }
+
+    .site-header nav.open {
+        display: flex;
+    }
+
+    .customer-account {
+        gap: 5px;
+        margin-left: auto;
+    }
+
+    .account-link,
+    .logout-link,
+    .login-link {
+        padding: 8px;
+        font-size: 12px;
+        gap: 5px;
+    }
+
+    .header-cart {
+        padding: 8px 10px;
+        gap: 5px;
+    }
+
+    .header-cart > span:nth-child(2) {
+        display: none;
+    }
+}
