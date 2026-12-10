@@ -5,20 +5,76 @@ use CodeIgniter\Router\RouteCollection;
  */
 //$routes->get('/', 'LoginController::index');
 
+// ========================================
+// PUBLIC SHOP ROUTES
+// ========================================
+
 $routes->get('/', 'ShopController::index');
-//$routes->get('shop/product/(:num)', 'ShopController::productDetails/$1');
-$routes->get('shop/(:segment)', 'ShopController::productDetails/$1');
+
+// Product Details
+$routes->get('shop/product/(:segment)', 'ShopController::productDetails/$1');
+
+
+// ========================================
+// SHOP AUTH - PUBLIC
+// ========================================
+
+$routes->group('shop', function ($routes) {
+
+    $routes->get('login', 'ShopAuthController::login');
+
+    // Mobile OTP
+    $routes->post(
+        'login/send-otp',
+        'ShopAuthController::sendLoginOtp'
+    );
+
+    $routes->post(
+        'login/verify-otp',
+        'ShopAuthController::verifyLoginOtp'
+    );
+
+    // Email OTP
+    $routes->post(
+        'login/send-email-otp',
+        'ShopAuthController::sendEmailOtp'
+    );
+
+    $routes->post(
+        'login/verify-email-otp',
+        'ShopAuthController::verifyEmailOtp'
+    );
+
+    // Logout
+    $routes->post(
+        'logout',
+        'ShopAuthController::logout'
+    );
+});
+
+//Checkout
+$routes->group('shop', ['filter' => 'shopAuth'], function($routes) {
+    $routes->get('checkout', 'ShopController::checkout');
+});
+
+$routes->post(
+    'online-order/place',
+    'OnlineOrderController::placeOrder',
+    ['filter' => 'shopAuth']
+);
+
+// Order Success
+$routes->get(
+    'online-order/success/(:num)',
+    'OnlineOrderController::success/$1'
+);
+
+// ========================================
+// POS ADMIN LOGIN ROUTES
+// ========================================
 
 $routes->get('login', 'LoginController::index');
 $routes->post('login/auth', 'LoginController::auth');
-
-// ========================================
-// PUBLIC ONLINE ORDER ROUTES
-// ========================================
-
-$routes->post('online-order/place', 'OnlineOrderController::placeOrder');
-
-$routes->get('online-order/success/(:num)', 'OnlineOrderController::success/$1');
 
 // ========================================
 // ADMIN ROUTES (LOGIN REQUIRED)
@@ -28,7 +84,7 @@ $routes->group('', ['filter' => 'auth'], function ($routes) {
     $routes->get('logout', 'LoginController::logout');
     $routes->get('dashboard', 'DashboardController::index');
 
- // POS Routes
+    // POS Routes
     $routes->group('pos', function ($routes) {
         $routes->get('/', 'PosController::index');
         $routes->post('sale', 'PosController::sale');

@@ -35,7 +35,10 @@ class Filters extends BaseFilters
         'pagecache'     => \CodeIgniter\Filters\PageCache::class,
         'performance'   => \CodeIgniter\Filters\PerformanceMetrics::class,
         'auth'          => \App\Filters\AuthFilter::class,
+        
+        'shopAuth' => \App\Filters\ShopAuthFilter::class,
     ];
+
 
 
     /**

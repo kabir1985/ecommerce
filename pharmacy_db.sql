@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Dec 08, 2026 at 11:33 AM
+-- Generation Time: Dec 10, 2026 at 11:17 AM
 -- Server version: 8.0.30
 -- PHP Version: 8.1.10
 
@@ -82,7 +82,11 @@ INSERT INTO `customer` (`customer_id`, `customer_group_id`, `customer_name`, `ph
 (34, NULL, 'xyz', '01913691185', 'House 25, Road 07, Block E, Sector 2, Aftabnagar, Dhaka', 0, '2026-12-08 05:38:13', '2026-12-08 05:38:13'),
 (35, NULL, 'Faysal ', '0136589957', 'Dhaka, MohammdPur', 0, '2026-12-08 06:22:52', '2026-12-08 06:22:52'),
 (36, NULL, 'Sakifur Rahman', '01875698845', 'Khilgaoun', 0, '2026-12-08 06:28:38', '2026-12-08 06:28:38'),
-(37, NULL, 'RIazul Islam', '01478569985', 'House No: 25, Road NO: 07, Block E, Section 02, Aftabnagar, Dhaka ', 0, '2026-12-08 10:52:48', '2026-12-08 10:52:48');
+(37, NULL, 'RIazul Islam', '01478569985', 'House No: 25, Road NO: 07, Block E, Section 02, Aftabnagar, Dhaka ', 0, '2026-12-08 10:52:48', '2026-12-08 10:52:48'),
+(38, NULL, 'test', '01236547789', 'sdfdsfsdf', 0, '2026-12-09 07:18:47', '2026-12-09 07:18:47'),
+(39, NULL, 'sfdsfds', '11111', 'sdfdsf', 0, '2026-12-09 07:53:30', '2026-12-09 07:53:30'),
+(40, NULL, 'GHOR SAJI Customer', NULL, NULL, 1, '2026-12-10 10:08:32', '2026-12-10 10:08:32'),
+(41, NULL, 'GHOR SAJI Customer', NULL, NULL, 1, '2026-12-10 10:45:27', '2026-12-10 10:45:27');
 
 -- --------------------------------------------------------
 
@@ -744,7 +748,9 @@ INSERT INTO `sales` (`sales_id`, `sales_invoice`, `customer_id`, `sales_date`, `
 (863, 'WEB20261208053813446', 34, '2026-12-07 23:38:13', 'Cash', 0.00, 0.00, 0.00, 14400.00, 0.00, 'Due', NULL, 'NO_RETURN', '2026-12-08 05:38:13', '2026-12-08 05:38:13'),
 (864, 'WEB20261208062252851', 35, '2026-12-08 00:22:52', 'Cash', 0.00, 0.00, 0.00, 150.00, 0.00, 'Due', NULL, 'NO_RETURN', '2026-12-08 06:22:52', '2026-12-08 06:22:52'),
 (865, 'WEB20261208062838828', 36, '2026-12-08 00:28:38', 'Cash', 0.00, 0.00, 0.00, 150.00, 0.00, 'Due', NULL, 'NO_RETURN', '2026-12-08 06:28:38', '2026-12-08 06:28:38'),
-(866, 'Online20261208105248331', 37, '2026-12-08 04:52:48', 'Cash', 0.00, 0.00, 0.00, 325.00, 0.00, 'Due', NULL, 'NO_RETURN', '2026-12-08 10:52:48', '2026-12-08 10:52:48');
+(866, 'Online20261208105248331', 37, '2026-12-08 04:52:48', 'Cash', 0.00, 0.00, 0.00, 325.00, 0.00, 'Due', NULL, 'NO_RETURN', '2026-12-08 10:52:48', '2026-12-08 10:52:48'),
+(867, 'WEB20261209071848659', 38, '2026-12-09 01:18:48', 'Cash', 0.00, 0.00, 0.00, 150.00, 0.00, 'Due', NULL, 'NO_RETURN', '2026-12-09 07:18:48', '2026-12-09 07:18:48'),
+(868, 'WEB20261209075330661', 39, '2026-12-09 01:53:30', 'Cash', 0.00, 0.00, 0.00, 300.00, 0.00, 'Due', NULL, 'NO_RETURN', '2026-12-09 07:53:30', '2026-12-09 07:53:30');
 
 -- --------------------------------------------------------
 
@@ -773,7 +779,69 @@ INSERT INTO `sales_details` (`sales_details_id`, `sales_id`, `product_id`, `prod
 (1330, 863, 24, 1.00, 0.00, 14400.00, 14400.00, 0.00, '2026-12-08 05:38:13', '2026-12-08 05:38:13'),
 (1331, 864, 25, 1.00, 0.00, 150.00, 150.00, 0.00, '2026-12-08 06:22:52', '2026-12-08 06:22:52'),
 (1332, 865, 25, 1.00, 0.00, 150.00, 150.00, 0.00, '2026-12-08 06:28:38', '2026-12-08 06:28:38'),
-(1333, 866, 26, 1.00, 0.00, 325.00, 325.00, 0.00, '2026-12-08 10:52:48', '2026-12-08 10:52:48');
+(1333, 866, 26, 1.00, 0.00, 325.00, 325.00, 0.00, '2026-12-08 10:52:48', '2026-12-08 10:52:48'),
+(1334, 867, 25, 1.00, 0.00, 150.00, 150.00, 0.00, '2026-12-09 07:18:48', '2026-12-09 07:18:48'),
+(1335, 868, 25, 2.00, 0.00, 150.00, 300.00, 0.00, '2026-12-09 07:53:30', '2026-12-09 07:53:30');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `shop_customer_auth`
+--
+
+CREATE TABLE `shop_customer_auth` (
+  `auth_id` bigint UNSIGNED NOT NULL,
+  `customer_id` bigint UNSIGNED NOT NULL,
+  `mobile` varchar(20) DEFAULT NULL,
+  `email` varchar(150) DEFAULT NULL,
+  `password_hash` varchar(255) DEFAULT NULL,
+  `google_id` varchar(100) DEFAULT NULL,
+  `facebook_id` varchar(100) DEFAULT NULL,
+  `mobile_verified` tinyint(1) NOT NULL DEFAULT '0',
+  `email_verified` tinyint(1) NOT NULL DEFAULT '0',
+  `status` enum('active','inactive') NOT NULL DEFAULT 'active',
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `shop_customer_auth`
+--
+
+INSERT INTO `shop_customer_auth` (`auth_id`, `customer_id`, `mobile`, `email`, `password_hash`, `google_id`, `facebook_id`, `mobile_verified`, `email_verified`, `status`, `created_at`, `updated_at`) VALUES
+(1, 40, NULL, 'skabir85@gmail.com', NULL, NULL, NULL, 0, 1, 'active', '2026-12-10 16:08:33', NULL),
+(2, 41, NULL, 'srs.sakif@gmail.com', NULL, NULL, NULL, 0, 1, 'active', '2026-12-10 16:45:27', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `shop_login_otps`
+--
+
+CREATE TABLE `shop_login_otps` (
+  `otp_id` bigint UNSIGNED NOT NULL,
+  `mobile` varchar(20) DEFAULT NULL,
+  `email` varchar(150) DEFAULT NULL,
+  `otp_hash` varchar(255) NOT NULL,
+  `purpose` enum('register','login') NOT NULL,
+  `expires_at` datetime NOT NULL,
+  `attempts` tinyint UNSIGNED NOT NULL DEFAULT '0',
+  `verified_at` datetime DEFAULT NULL,
+  `created_at` datetime DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+--
+-- Dumping data for table `shop_login_otps`
+--
+
+INSERT INTO `shop_login_otps` (`otp_id`, `mobile`, `email`, `otp_hash`, `purpose`, `expires_at`, `attempts`, `verified_at`, `created_at`) VALUES
+(4, NULL, 'skabir85@gmail.com', '$2y$10$m/MSaXRwH7ree0/X04x.2OqkNMbtIPXLhsxwFYhS3n1HIx5L1Ibya', 'login', '2026-12-10 10:12:57', 0, '2026-12-10 10:08:32', '2026-12-10 16:07:57'),
+(5, NULL, 'srs.sakif@gmail.com', '$2y$10$XZwdG.OjicoL/7hl5kA1quDJRYrwt/.jQEpSJ93z2qB2UlgHheDkC', 'login', '2026-12-10 10:50:00', 0, '2026-12-10 10:45:27', '2026-12-10 16:45:00'),
+(7, NULL, 'skabir85@gmail.com', '$2y$10$XO7/S4oQ1uxg0dvjjB/hZO5fnt3.Mm08FQT17lBw1ws66mivKSuyi', 'login', '2026-12-10 11:07:29', 0, '2026-12-10 11:02:53', '2026-12-10 17:02:29'),
+(8, NULL, 'skabir85@gmail.com', '$2y$10$cDkmjJMP4mjFuoKYnwPPRuWjQvnyp78dY0D70z0W1gqhkW8Zia0Au', 'login', '2026-12-10 11:08:27', 0, '2026-12-10 11:03:50', '2026-12-10 17:03:27'),
+(9, NULL, 'skabir85@gmail.com', '$2y$10$.T1bbsQuQt/GsEVUNXXRYe7DEw3XFbOQ9laMuJANmbnkdul8EO2/y', 'login', '2026-12-10 11:11:07', 0, '2026-12-10 11:06:37', '2026-12-10 17:06:07'),
+(13, NULL, 'skabir85@gmail.com', '$2y$10$It96VqvefnpC63n7JwTaS.f9fnwN3ysO1ji.SP2ZUV37CPhTeyPS2', 'login', '2026-12-10 11:13:29', 0, NULL, '2026-12-10 17:08:29'),
+(14, NULL, 'weboutsourcebd2012@gmail.com', '$2y$10$cN8ep0B1WJl1KgdueXO.nuk.mSM1P.82eCB8iGFiOTvt.sCd/flKa', 'login', '2026-12-10 11:14:13', 0, NULL, '2026-12-10 17:09:13');
 
 -- --------------------------------------------------------
 
@@ -1161,6 +1229,27 @@ ALTER TABLE `sales_details`
   ADD KEY `idx_product_id` (`product_id`);
 
 --
+-- Indexes for table `shop_customer_auth`
+--
+ALTER TABLE `shop_customer_auth`
+  ADD PRIMARY KEY (`auth_id`),
+  ADD UNIQUE KEY `uq_customer` (`customer_id`),
+  ADD UNIQUE KEY `uq_mobile` (`mobile`),
+  ADD UNIQUE KEY `uq_email` (`email`),
+  ADD UNIQUE KEY `uq_google` (`google_id`),
+  ADD UNIQUE KEY `uq_facebook` (`facebook_id`);
+
+--
+-- Indexes for table `shop_login_otps`
+--
+ALTER TABLE `shop_login_otps`
+  ADD PRIMARY KEY (`otp_id`),
+  ADD KEY `idx_mobile_purpose` (`mobile`,`purpose`),
+  ADD KEY `idx_created_at` (`created_at`),
+  ADD KEY `idx_expires_at` (`expires_at`),
+  ADD KEY `idx_email_purpose` (`email`,`purpose`);
+
+--
 -- Indexes for table `stock_adjustment`
 --
 ALTER TABLE `stock_adjustment`
@@ -1222,7 +1311,7 @@ ALTER TABLE `currency`
 -- AUTO_INCREMENT for table `customer`
 --
 ALTER TABLE `customer`
-  MODIFY `customer_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=38;
+  MODIFY `customer_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=42;
 
 --
 -- AUTO_INCREMENT for table `customer_due`
@@ -1372,13 +1461,25 @@ ALTER TABLE `return_sales_details`
 -- AUTO_INCREMENT for table `sales`
 --
 ALTER TABLE `sales`
-  MODIFY `sales_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=867;
+  MODIFY `sales_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=869;
 
 --
 -- AUTO_INCREMENT for table `sales_details`
 --
 ALTER TABLE `sales_details`
-  MODIFY `sales_details_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1334;
+  MODIFY `sales_details_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1336;
+
+--
+-- AUTO_INCREMENT for table `shop_customer_auth`
+--
+ALTER TABLE `shop_customer_auth`
+  MODIFY `auth_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `shop_login_otps`
+--
+ALTER TABLE `shop_login_otps`
+  MODIFY `otp_id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT for table `stock_adjustment`
@@ -1508,6 +1609,12 @@ ALTER TABLE `return_sales_details`
 ALTER TABLE `sales`
   ADD CONSTRAINT `fk_sales_customer` FOREIGN KEY (`customer_id`) REFERENCES `customer` (`customer_id`) ON DELETE SET NULL ON UPDATE CASCADE,
   ADD CONSTRAINT `fk_sales_seller` FOREIGN KEY (`seller_id`) REFERENCES `user` (`user_id`) ON DELETE SET NULL ON UPDATE CASCADE;
+
+--
+-- Constraints for table `shop_customer_auth`
+--
+ALTER TABLE `shop_customer_auth`
+  ADD CONSTRAINT `fk_shop_auth_customer` FOREIGN KEY (`customer_id`) REFERENCES `customer` (`customer_id`) ON DELETE CASCADE ON UPDATE CASCADE;
 
 --
 -- Constraints for table `stock_adjustment_details`

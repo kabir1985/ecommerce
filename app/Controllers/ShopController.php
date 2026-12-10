@@ -38,6 +38,8 @@ class ShopController extends BaseController
         $this->db = \Config\Database::connect();
     }
 
+
+
     public function index()
     {
 
@@ -153,6 +155,37 @@ class ShopController extends BaseController
         ]);
     }
     
+   
     
+    public function checkout()
+{
+    $customerId = session()->get('shop_customer_id');
+
+    if (!$customerId) {
+        return redirect()->to(site_url('shop/login'));
+    }
+
+    $customer = $this->db
+        ->table('customer')
+        ->where('customer_id', $customerId)
+        ->where('status', 1)
+        ->get()
+        ->getRowArray();
+
+    if (!$customer) {
+        session()->remove([
+            'shop_customer_logged_in',
+            'shop_customer_id',
+            'shop_auth_id',
+            'shop_login_method'
+        ]);
+
+        return redirect()->to(site_url('shop/login'));
+    }
+
+    return view('shop/checkout', [
+        'customer' => $customer
+    ]);
+}
 
 }

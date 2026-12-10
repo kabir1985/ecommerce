@@ -515,7 +515,7 @@ foreach ($categories as $category) {
                     // Product details URL using slug
 
                     $productDetailUrl = !empty($productSlug)
-                        ? site_url('shop/' . rawurlencode($productSlug))
+                        ? site_url('shop/product/' . rawurlencode($productSlug))
                         : '';
 
                     ?>

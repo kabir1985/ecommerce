@@ -2209,3 +2209,143 @@ footer {
 .delivery-info-footer i {
     color: #26965b;
 }
+
+
+
+
+/* Gift Delivery */
+
+.gift-option-box {
+    margin: 25px 0;
+    padding: 18px;
+    background: #fffaf2;
+    border: 1px solid #f1dfbd;
+    border-radius: 14px;
+}
+
+.gift-checkbox {
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    margin: 0 !important;
+}
+
+.gift-checkbox input {
+    width: 18px;
+    height: 18px;
+    accent-color: #b7791f;
+    cursor: pointer;
+}
+
+.gift-icon {
+    font-size: 27px;
+}
+
+.gift-checkbox strong {
+    display: block;
+    color: #65451c;
+    font-size: 15px;
+}
+
+.gift-checkbox small {
+    display: block;
+    color: #927c5d;
+    margin-top: 4px;
+}
+
+.gift-details {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px dashed #dfc99f;
+}
+
+.gift-details h3 {
+    color: #65451c;
+    margin-bottom: 18px;
+}
+
+.gift-details > label:not(.gift-checkbox) {
+    display: block;
+    margin-bottom: 15px;
+}
+
+.gift-details input,
+.gift-details textarea {
+    width: 100%;
+    margin-top: 7px;
+}
+
+.gift-details[hidden] {
+    display: none !important;
+}
+.gift-payment-note {
+    background: #fff5f5;
+    color: #a61b35;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+#gift-payment .payment-option {
+    border: 1px solid #e8b6c0;
+    background: #fffafa;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+
+
+/* Customer Account Navigation */
+
+.customer-account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.account-link,
+.logout-link,
+.login-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-family: 'Nunito Sans', 'Hind Siliguri', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+.account-link,
+.login-link {
+    color: #333;
+    background: #f5f5f5;
+}
+
+.account-link:hover,
+.login-link:hover {
+    background: #eaeaea;
+}
+
+.logout-link {
+    color: #dc3545;
+    background: #fff;
+    border: 1px solid #dc3545;
+}
+
+.logout-link:hover {
+    background: #dc3545;
+    color: #fff;
+}
+
+.customer-account form {
+    margin: 0;
+}
+
+

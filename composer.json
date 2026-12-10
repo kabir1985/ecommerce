@@ -15,6 +15,9 @@
         "ext-mbstring": "*",
         "dompdf/dompdf": "^3.1",
         "laminas/laminas-escaper": "^2.17",
+        "league/oauth2-client": "^2.9",
+        "league/oauth2-facebook": "^2.3",
+        "league/oauth2-google": "^5.0",
         "picqer/php-barcode-generator": "^2.4",
         "psr/log": "^3.0"
     },
