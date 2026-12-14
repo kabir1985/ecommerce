@@ -5,6 +5,13 @@ use CodeIgniter\Router\RouteCollection;
  */
 //$routes->get('/', 'LoginController::index');
 
+
+$routes->get('privacy-policy', 'LegalController::privacyPolicy');
+$routes->get('terms-and-conditions', 'LegalController::terms');
+$routes->get('data-deletion', 'LegalController::dataDeletion');
+
+
+
 // ========================================
 // PUBLIC SHOP ROUTES
 // ========================================
@@ -22,6 +29,24 @@ $routes->get('shop/product/(:segment)', 'ShopController::productDetails/$1');
 $routes->group('shop', function ($routes) {
 
     $routes->get('login', 'ShopAuthController::login');
+        $routes->get('account', 'ShopAuthController::account');
+        
+        $routes->get(
+        'profile',
+        'ShopAuthController::profile'
+    );
+
+    $routes->post(
+        'profile/update',
+        'ShopAuthController::updateProfile'
+    );
+
+    $routes->post('login/google','ShopAuthController::googleLogin');
+
+    $routes->post(
+        'login/facebook',
+        'ShopAuthController::facebookLogin'
+    );
 
     // Mobile OTP
     $routes->post(
@@ -52,10 +77,20 @@ $routes->group('shop', function ($routes) {
     );
 });
 
+
+
+
+
+
 //Checkout
-$routes->group('shop', ['filter' => 'shopAuth'], function($routes) {
+$routes->group('shop', ['filter' => 'shopAuth'], function ($routes) {
     $routes->get('checkout', 'ShopController::checkout');
 });
+
+$routes->get(
+    'online-order/profile',
+    'OnlineOrderController::profile'
+);
 
 $routes->post(
     'online-order/place',
@@ -253,10 +288,14 @@ $routes->group('', ['filter' => 'auth'], function ($routes) {
 
         $routes->get('/', 'StockAdjustmentController::index');
 
-        $routes->post('create', 'StockAdjustmentController::createStockAdjustment'
+        $routes->post(
+            'create',
+            'StockAdjustmentController::createStockAdjustment'
         );
 
-        $routes->get('view/(:num)', 'StockAdjustmentController::edit/$1'
+        $routes->get(
+            'view/(:num)',
+            'StockAdjustmentController::edit/$1'
         );
 
     });

@@ -1136,6 +1136,7 @@ $(function () {
 
   }
 
+  
   // =====================================================
   // 18. HERO SLIDESHOW
   // Single Initialization

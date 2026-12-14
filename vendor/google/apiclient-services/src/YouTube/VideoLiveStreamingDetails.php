@@ -1,0 +1,194 @@
+<?php
+/*
+ * Copyright 2014 Google Inc.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
+ */
+
+namespace Google\Service\YouTube;
+
+class VideoLiveStreamingDetails extends \Google\Model
+{
+  /**
+   * The ID of the active live chat attached to this video. This field is
+   * populated only if the video is an active live broadcast with live chat
+   * enabled. Once the broadcast transitions to complete, this field is removed
+   * and the live chat closes. For persistent broadcasts, the live chat ID is no
+   * longer tied to this video, and instead moves to the new video displayed on
+   * the persistent page.
+   *
+   * @var string
+   */
+  public $activeLiveChatId;
+  /**
+   * The time that the broadcast actually ended. This value will not be
+   * available until the broadcast is over.
+   *
+   * @var string
+   */
+  public $actualEndTime;
+  /**
+   * The time that the broadcast actually started. This value will not be
+   * available until the broadcast begins.
+   *
+   * @var string
+   */
+  public $actualStartTime;
+  /**
+   * The number of viewers watching the broadcast at the time of the request.
+   * This count includes co-viewers when multiple people watch together on a
+   * television screen. The property and its value are present if the broadcast
+   * has active viewers and the broadcast owner hasn't hidden the viewcount for
+   * the video. YouTube stops tracking concurrent viewers when a broadcast ends,
+   * so this property isn't present for archived videos of completed broadcasts.
+   * The concurrent viewer counts that the YouTube Data API returns might differ
+   * from the processed, despammed concurrent viewer counts available through
+   * YouTube Analytics. Learn more about live streaming metrics in the [YouTube
+   * Help Center](https://support.google.com/youtube/answer/2853833).
+   *
+   * @var string
+   */
+  public $concurrentViewers;
+  /**
+   * The time that the broadcast is scheduled to end. If the value is empty or
+   * the property is not present, then the broadcast is scheduled to continue
+   * indefinitely.
+   *
+   * @var string
+   */
+  public $scheduledEndTime;
+  /**
+   * The time that the broadcast is scheduled to begin.
+   *
+   * @var string
+   */
+  public $scheduledStartTime;
+
+  /**
+   * The ID of the active live chat attached to this video. This field is
+   * populated only if the video is an active live broadcast with live chat
+   * enabled. Once the broadcast transitions to complete, this field is removed
+   * and the live chat closes. For persistent broadcasts, the live chat ID is no
+   * longer tied to this video, and instead moves to the new video displayed on
+   * the persistent page.
+   *
+   * @param string $activeLiveChatId
+   */
+  public function setActiveLiveChatId($activeLiveChatId)
+  {
+    $this->activeLiveChatId = $activeLiveChatId;
+  }
+  /**
+   * @return string
+   */
+  public function getActiveLiveChatId()
+  {
+    return $this->activeLiveChatId;
+  }
+  /**
+   * The time that the broadcast actually ended. This value will not be
+   * available until the broadcast is over.
+   *
+   * @param string $actualEndTime
+   */
+  public function setActualEndTime($actualEndTime)
+  {
+    $this->actualEndTime = $actualEndTime;
+  }
+  /**
+   * @return string
+   */
+  public function getActualEndTime()
+  {
+    return $this->actualEndTime;
+  }
+  /**
+   * The time that the broadcast actually started. This value will not be
+   * available until the broadcast begins.
+   *
+   * @param string $actualStartTime
+   */
+  public function setActualStartTime($actualStartTime)
+  {
+    $this->actualStartTime = $actualStartTime;
+  }
+  /**
+   * @return string
+   */
+  public function getActualStartTime()
+  {
+    return $this->actualStartTime;
+  }
+  /**
+   * The number of viewers watching the broadcast at the time of the request.
+   * This count includes co-viewers when multiple people watch together on a
+   * television screen. The property and its value are present if the broadcast
+   * has active viewers and the broadcast owner hasn't hidden the viewcount for
+   * the video. YouTube stops tracking concurrent viewers when a broadcast ends,
+   * so this property isn't present for archived videos of completed broadcasts.
+   * The concurrent viewer counts that the YouTube Data API returns might differ
+   * from the processed, despammed concurrent viewer counts available through
+   * YouTube Analytics. Learn more about live streaming metrics in the [YouTube
+   * Help Center](https://support.google.com/youtube/answer/2853833).
+   *
+   * @param string $concurrentViewers
+   */
+  public function setConcurrentViewers($concurrentViewers)
+  {
+    $this->concurrentViewers = $concurrentViewers;
+  }
+  /**
+   * @return string
+   */
+  public function getConcurrentViewers()
+  {
+    return $this->concurrentViewers;
+  }
+  /**
+   * The time that the broadcast is scheduled to end. If the value is empty or
+   * the property is not present, then the broadcast is scheduled to continue
+   * indefinitely.
+   *
+   * @param string $scheduledEndTime
+   */
+  public function setScheduledEndTime($scheduledEndTime)
+  {
+    $this->scheduledEndTime = $scheduledEndTime;
+  }
+  /**
+   * @return string
+   */
+  public function getScheduledEndTime()
+  {
+    return $this->scheduledEndTime;
+  }
+  /**
+   * The time that the broadcast is scheduled to begin.
+   *
+   * @param string $scheduledStartTime
+   */
+  public function setScheduledStartTime($scheduledStartTime)
+  {
+    $this->scheduledStartTime = $scheduledStartTime;
+  }
+  /**
+   * @return string
+   */
+  public function getScheduledStartTime()
+  {
+    return $this->scheduledStartTime;
+  }
+}
+
+// Adding a class alias for backwards compatibility with the previous class name.
+class_alias(VideoLiveStreamingDetails::class, 'Google_Service_YouTube_VideoLiveStreamingDetails');

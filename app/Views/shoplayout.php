@@ -122,13 +122,15 @@
 <div class="modal-backdrop" id="checkout-backdrop">
   <section class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title">
     <div class="checkout-head"><div><!--<h2 id="checkout-title">Checkout</h2>--><p>ডেলিভারির তথ্য দিন।</p></div><button class="icon-close" id="close-checkout">×</button></div>
-    <form id="checkout-form">
+    <form id="checkout-form"><?= csrf_field() ?>
       <div class="checkout-layout"><div class="checkout-fields">
         <!-- <h3>Delivery information</h3> -->
-        <label>আপনার নাম <input name="name" type="text" autocomplete="name" required placeholder="পূর্ণ নাম"></label>
-        <div class="form-row"><label>মোবাইল নম্বর <input name="phone" type="tel" autocomplete="tel" required pattern="[0-9+ -]{8,16}" placeholder="01XXXXXXXXX"></label><label>Email <input name="email" type="email" autocomplete="email" placeholder="name@example.com"></label></div>
-        <label>সম্পূর্ণ ঠিকানা <textarea name="address" rows="3" required placeholder="বাসা, রোড, এলাকা ও পরিচিত স্থান"></textarea></label>
-        <div class="form-row"><label>শহর / জেলা <input name="city" required placeholder="যেমন: ঢাকা"></label><label>Postcode <input name="postcode" placeholder="Postcode"></label></div>
+        <label>আপনার নাম <input  type="text" name="name" id="checkoutName" autocomplete="name" required placeholder="পূর্ণ নাম"></label>
+        <div class="form-row"><label>মোবাইল নম্বর <input type="text" name="phone" id="checkoutPhone" autocomplete="phone" required pattern="[0-9+ -]{8,16}" placeholder="01XXXXXXXXX"></label>
+        <label>Email <input name="email" type="email" id="checkoutEmail" autocomplete="email" placeholder="name@example.com"></label></div>
+        <label>সম্পূর্ণ ঠিকানা <textarea name="address" id="checkoutAddress" rows="3" required placeholder="বাসা, রোড, এলাকা ও পরিচিত স্থান"></textarea></label>
+        <div class="form-row"><label>শহর / জেলা <input name="city" type="text" id="checkoutCity" required placeholder="যেমন: ঢাকা"></label>
+        <label>Postcode <input name="postcode" type="text" id="checkoutPostcode" placeholder="Postcode"></label></div>
         <!-- <h3 class="payment-title">Payment method</h3> -->
         <!-- <label class="payment-option"><input type="radio" name="payment" value="Cash on Delivery" checked><span><b>Cash on Delivery</b><small>পণ্য হাতে পেয়ে মূল্য পরিশোধ করুন</small></span></label> -->
         <!-- <label class="payment-option"><input type="radio" name="payment" value="Mobile payment on confirmation"><span><b>bKash / Nagad</b><small>অর্ডার নিশ্চিত হলে পেমেন্টের তথ্য জানানো হবে</small></span></label> -->
@@ -246,14 +248,13 @@
 
 <script src="<?php echo base_url('assets/js/jquery-3.3.1.min.js') ?>"></script>
 
-<!-- <script>
-    window.ONLINE_ORDER_URL = "<?= site_url('online-order/place') ?>";
-    window.ONLINE_ORDER_SUCCESS_URL = "<?= site_url('online-order/success') ?>";
-</script> -->
 
 <script>
     window.ONLINE_ORDER_URL = "<?= site_url('online-order/place') ?>";
     window.ONLINE_ORDER_SUCCESS_URL = "<?= site_url('online-order/success') ?>";
+
+        // Customer Profile URL (Checkout Auto-fill)
+    window.ONLINE_ORDER_PROFILE_URL = "<?= site_url('online-order/profile') ?>";
 
     window.SHOP_CUSTOMER_LOGGED_IN = <?= session()->get('shop_customer_logged_in') ? 'true' : 'false' ?>;
 
@@ -266,6 +267,61 @@
 <script src="<?= base_url('assets/js/app.js') ?>"></script>
 
 <script>
+
+
+// ============================================
+// GHOR SAJI - CHECKOUT CUSTOMER PROFILE AUTO FILL
+// ============================================
+
+function loadCustomerDeliveryProfile() {
+
+    if (!window.SHOP_CUSTOMER_LOGGED_IN) {
+        return;
+    }
+
+    $.ajax({
+        url: window.ONLINE_ORDER_PROFILE_URL,
+        type: "GET",
+        dataType: "json",
+
+        success: function (response) {
+
+            if (!response.status || !response.profile) {
+                console.error("Customer profile not found.");
+                return;
+            }
+
+            const profile = response.profile;
+
+            // Auto-fill customer delivery information
+            $("#checkoutName").val(profile.name || "");
+            $("#checkoutPhone").val(profile.phone || "");
+            $("#checkoutEmail").val(profile.email || "");
+            $("#checkoutAddress").val(profile.address || "");
+            $("#checkoutCity").val(profile.city || "");
+            $("#checkoutPostcode").val(profile.postcode || "");
+
+        },
+
+        error: function (xhr) {
+
+            console.error(
+                "Customer profile loading failed:",
+                xhr.responseText
+            );
+
+        }
+    });
+}
+
+
+
+
+
+
+// ============================================
+// CHECKOUT LOGIN CHECK + PROFILE AUTO FILL
+// ============================================
 
 document.addEventListener('click', function (e) {
 
@@ -282,10 +338,14 @@ document.addEventListener('click', function (e) {
         e.stopPropagation();
         e.stopImmediatePropagation();
 
-        // Redirect to login page
         window.location.href = window.SHOP_LOGIN_URL;
 
+        return;
     }
+
+    // Customer is logged in
+    // Load saved delivery information from database
+    loadCustomerDeliveryProfile();
 
 }, true);
 
