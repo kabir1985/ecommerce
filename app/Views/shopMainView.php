@@ -48,101 +48,108 @@ foreach ($categories as $category) {
 
         <!-- Slide 01: Kitchen & Dining -->
 
+
         <article class="hero-slide slide-kitchen active">
 
-            <div class="hero-copy">
+<div class="hero-copy">
 
-                <span class="eyebrow light">
-                    A BETTER WAY TO LIVE
-                </span>
+    <span class="eyebrow light">
+        INSPIRED BY EVERYDAY LIVING
+    </span>
 
-                <h1>
-                    Make room for<br>
-                    <em>good living.</em>
-                </h1>
+    <h1>
+        Bring joy to<br>
+        <em>everyday moments.</em>
+    </h1>
 
-                <p>
-                    আপনার প্রতিদিনের রান্না ও ঘরের কাজকে আরও সহজ,
-                    সুন্দর ও আনন্দময় করতে বেছে নিন প্রয়োজনীয় পণ্য।
-                </p>
+    <p>
+        রান্নাঘরের প্রতিটি মুহূর্ত হোক আরও সহজ, সুন্দর
+        ও আনন্দময়। আপনার পছন্দের প্রয়োজনীয় পণ্য
+        খুঁজে নিন ঘরসাজিতে।
+    </p>
 
-                <a class="btn btn-light" href="#products">
-                    পণ্য দেখুন <span>→</span>
-                </a>
+    <a class="btn btn-light" href="#products"
+       data-category-link="Kitchen & Dining">
 
-                <div class="hero-note">
-                    <span class="hero-line"></span>
-                    CURATED FOR YOUR EVERYDAY
-                </div>
+        কালেকশন দেখুন <span>→</span>
+    </a>
 
-            </div>
+    <div class="hero-note">
+        <span class="hero-line"></span>
+        THOUGHTFULLY CHOSEN FOR YOUR HOME
+    </div>
 
-            <div class="hero-image-caption">
+</div>
 
-                <span>THE KITCHEN EDIT</span>
+<div class="hero-image-caption">
 
-                <b>
-                    Simple things.<br>
-                    Beautifully made.
-                </b>
+    <span>THE KITCHEN COLLECTION</span>
 
-            </div>
+    <b>
+        Everyday essentials.<br>
+        Exceptional moments.
+    </b>
 
-        </article>
+</div>
+
+</article>
+
 
 
         <!-- Slide 02: Home Appliances -->
 
+
         <article class="hero-slide slide-appliances"
-                 aria-hidden="true">
+         aria-hidden="true">
 
-            <div class="hero-copy">
+    <div class="hero-copy">
 
-                <span class="eyebrow light">
-                    SMARTER EVERYDAY LIVING
-                </span>
+        <span class="eyebrow light">
+            COMFORT MEETS CONVENIENCE
+        </span>
 
-                <h1>
-                    Make every day<br>
-                    <em>a little easier.</em>
-                </h1>
+        <h1>
+            Upgrade your home.<br>
+            <em>Elevate your living.</em>
+        </h1>
 
-                <p>
-                    ঘরের কাজের জন্য নির্ভরযোগ্য ও আধুনিক
-                    হোম অ্যাপ্লায়েন্স খুঁজে নিন এক জায়গায়।
-                </p>
+        <p>
+            আপনার দৈনন্দিন জীবনকে আরও সহজ ও স্বাচ্ছন্দ্যময়
+            করতে বেছে নিন আধুনিক ও নির্ভরযোগ্য হোম অ্যাপ্লায়েন্স।
+        </p>
 
-                <a class="btn btn-light"
-                   href="#products"
-                   data-category-link="Home Appliances">
+        <a class="btn btn-light"
+           href="#products"
+           data-category-link="Home Appliances">
 
-                    অ্যাপ্লায়েন্স দেখুন <span>→</span>
+            পছন্দের অ্যাপ্লায়েন্স দেখুন <span>→</span>
 
-                </a>
+        </a>
 
-                <div class="hero-note">
-                    <span class="hero-line"></span>
-                    THOUGHTFUL TOOLS FOR YOUR HOME
-                </div>
+        <div class="hero-note">
+            <span class="hero-line"></span>
+            SMART SOLUTIONS FOR EVERY HOME
+        </div>
 
-            </div>
+    </div>
 
-            <div class="hero-image-caption">
+    <div class="hero-image-caption">
 
-                <span>THE APPLIANCE EDIT</span>
+        <span>THE APPLIANCE COLLECTION</span>
 
-                <b>
-                    Everyday ease.<br>
-                    Thoughtfully chosen.
-                </b>
+        <b>
+            Smarter choices.<br>
+            Easier everyday living.
+        </b>
 
-            </div>
+    </div>
 
-        </article>
+</article>
+
 
 
         <!-- Slide 03: Home & Dining -->
-
+<!-- 
         <article class="hero-slide slide-baby-kids"
                  aria-hidden="true">
 
@@ -184,7 +191,7 @@ foreach ($categories as $category) {
 
             </div>
 
-        </article>
+        </article> -->
 
     </div>
 
@@ -214,11 +221,11 @@ foreach ($categories as $category) {
                     aria-label="Slide 2">
             </button>
 
-            <button class="hero-dot"
+            <!-- <button class="hero-dot"
                     type="button"
                     data-slide="2"
                     aria-label="Slide 3">
-            </button>
+            </button> -->
 
         </div>
 
